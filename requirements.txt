@@ -1,0 +1,12 @@
+cn2an==0.5.24
+faster-whisper==1.2.1
+jieba==0.42.1
+misaki==0.7.4
+numpy
+onnxruntime
+ordered-set==4.1.0
+pyloudnorm==0.2.0
+pypinyin==0.56.0
+scipy
+skia-python==144.1
+soundfile

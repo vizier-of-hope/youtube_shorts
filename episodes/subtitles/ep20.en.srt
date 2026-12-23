@@ -1,0 +1,72 @@
+1
+00:00:00,860 --> 00:00:03,691
+23:59. No message.
+
+2
+00:00:04,144 --> 00:00:05,798
+Midnight. Still nothing.
+
+3
+00:00:06,252 --> 00:00:08,857
+For the first time, I was truly alone.
+
+4
+00:00:09,310 --> 00:00:12,276
+No one to tell me what to do next.
+
+5
+00:00:12,730 --> 00:00:16,494
+Worse: the next morning, the door was locked from outside.
+
+6
+00:00:16,947 --> 00:00:20,865
+Dr. Xu says your sleepwalking is getting worse. It's for your own good.
+
+7
+00:00:21,318 --> 00:00:23,292
+Be good. Wait for me to come home.
+
+8
+00:00:23,745 --> 00:00:27,256
+The lock turned twice, like a coffin closing.
+
+9
+00:00:27,710 --> 00:00:30,674
+He took my phones and pulled out the network cable.
+
+10
+00:00:31,127 --> 00:00:33,438
+He said it would help me rest and recover.
+
+11
+00:00:33,891 --> 00:00:35,601
+The window is on the eighteenth floor.
+
+12
+00:00:36,454 --> 00:00:38,217
+He'd thought of everything.
+
+13
+00:00:38,671 --> 00:00:40,353
+But he forgot one thing.
+
+14
+00:00:41,207 --> 00:00:42,778
+I'm a programmer.
+
+15
+00:00:43,232 --> 00:00:48,043
+The smart panel on the wall has its own SIM. And I wrote the reminder app on it.
+
+16
+00:00:49,296 --> 00:00:51,822
+New reminder. Send to: Xiao Ma.
+
+17
+00:00:52,275 --> 00:00:54,458
+Message: restore that job. Hurry.
+
+18
+00:00:54,911 --> 00:00:57,164
+Xiao Ma, please, check your phone.
+

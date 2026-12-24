@@ -64,7 +64,6 @@ def synth(who, text):
     a = a[max(0, idx[0] - 1200): idx[-1] + 3600]
     f = min(240, len(a) // 4); a[:f] *= np.linspace(0, 1, f); a[-1200:] *= np.linspace(1, 0, 1200)
     rms = np.sqrt(np.mean(a[np.abs(a) > 0.02 * np.abs(a).max()] ** 2)); a = a * (0.11 / rms)
-    a = np.tanh(a * 1.1) / 1.1
     os.makedirs(CACHE, exist_ok=True); np.save(p + ".tmp.npy", a.astype(np.float32)); os.replace(p + ".tmp.npy", p)
     return a
 

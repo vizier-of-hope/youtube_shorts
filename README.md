@@ -41,6 +41,12 @@ Render one or more episodes. Changed lines are re-voiced automatically.
 .venv/bin/python -m engine.film 1 2 3
 ```
 
+Replace only the sound of finished episodes, after changing the music, effects or mix. Delete `build/score` first if the music changed.
+
+```bash
+.venv/bin/python -m engine.film --audio 1 2 3
+```
+
 Rebuild the covers and `posts.csv`.
 
 ```bash

@@ -126,7 +126,7 @@ def build(n, g=1.0):
     F.rains = []
     for s in F.shots:
         nm = s.get("bg") if s["type"] == "face" else s.get("name"); o = s["o"]; g = 0
-        if nm in RAINY and s["type"] in ("scene", "face"): g = .085 if nm == "reservoir" else .045
+        if nm in RAINY - {"bedroom"} and s["type"] in ("scene", "face"): g = .10 if nm == "reservoir" else .06
         if nm in ("rail", "mirror"): g = .06
         if g:
             if F.rains and abs(F.rains[-1][1] - s["t"]) < .01 and F.rains[-1][2] == g: F.rains[-1][1] = s["t"] + s["d"]
@@ -227,7 +227,7 @@ def srt(F, path, lang):
 def mixdown(F):
     """Mix, encode to AAC, and lower the limiter ceiling until the encoded true peak is under -1 dBTP."""
     import soundfile as sf
-    os.makedirs(f"{ROOT}/build/wav", exist_ok=True); wav = f"{ROOT}/build/wav/ep{F.n:02d}.wav"; m4a = wav[:-3] + "m4a"; pk = .70
+    os.makedirs(f"{ROOT}/build/wav", exist_ok=True); wav = f"{ROOT}/build/wav/ep{F.n:02d}.wav"; m4a = wav[:-3] + "m4a"; pk = .82
     for _ in range(6):
         sf.write(wav, audio.mix(F.T, F.voices, F.fx, F.music, F.rains, pk), audio.SR, subtype="FLOAT"); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-c:a", "aac", "-b:a", "192k", m4a], check=True)
         e = subprocess.run(["ffmpeg", "-hide_banner", "-i", m4a, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr; tp = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", e)[-1])

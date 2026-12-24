@@ -1,9 +1,9 @@
 """Phone, CCTV, document and terminal screens. All fictional interfaces."""
 import random, functools
 from .gfx import *
-from .scenes import scene, vig, backdrop, city, glow, rain
-from .figures import staged, woman, C
-from .portrait import portrait
+from .scenes import scene, vig, backdrop, rain
+from .photo import headshot
+from .scenes import doorway, standing, WRIST
 NAME = dict(wan="我", yuan="周予安", suhe="苏禾", xuman="许曼", chen="陈警官", mom="妈妈", xiaoma="小马", xiaoman="小满", past="我")
 import re
 CJK = re.compile(r"[\u2e80-\u9fff\u3000-\u303f\uff00-\uffef“”‘’…—·♥]")
@@ -15,8 +15,8 @@ def mtext(c, s, x, y, size, color, a=1.0, cjk="reg"):
 
 @functools.lru_cache(64)
 def avatar(who, r=52):
-    key = {"yuan": "#f0b566", "suhe": "#ffb266"}.get(who, "#f3c98b"); bgc = dict(wan="#2f4d54", yuan="#3b3226", suhe="#5a3420", xuman="#56706a", chen="#22323f", mom="#5c3a45", xiaoma="#24463c", xiaoman="#57384a")[who]
-    def f(c): c.clipPath(skia.Path().addOval(skia.Rect.MakeWH(2 * r, 2 * r)), True); c.drawPaint(fill(bgc)); c.scale(2 * r / 560, 2 * r / 560); c.translate(-260, -250); c.drawImage(portrait(who, "calm", hard=.35, key=key), 0, 0, SO)
+    bgc = dict(wan="#2f4d54", yuan="#3b3226", suhe="#5a3420", xuman="#56706a", chen="#22323f", mom="#5c3a45", xiaoma="#24463c", xiaoman="#57384a")[who]
+    def f(c): c.clipPath(skia.Path().addOval(skia.Rect.MakeWH(2 * r, 2 * r)), True); c.drawImageRect(headshot(who, 4 * r, bgc), skia.Rect.MakeWH(2 * r, 2 * r), SO)
     return layer(f, 2 * r, 2 * r)
 
 def statusbar(c, t="", a=.8): text(c, t, 70, 92, "bold", 34, BONE, a); rrect(c, 930, 66, 62, 30, 9, fill(BONE, a, stroke=4)); rrect(c, 936, 72, 34, 18, 4, fill(BONE, a))
@@ -98,16 +98,13 @@ def call(c, t, o, level=0.0):
     circ(c, 540, 1210, 66, fill(RED)); c.save(); c.translate(540, 1212); c.rotate(135); c.drawPath(svg("M -26 -30 C -34 -20 -30 10 -8 26 C 12 40 30 36 34 26 L 20 10 L 8 16 C -4 8 -12 0 -14 -10 L -6 -20 L -18 -38 Z"), fill("#ffffff")); c.restore(); [(circ(c, x, 1210, 52, fill("#ffffff", .14))) for x in (300, 780)]; c.drawPath(svg("M 284 1190 L 284 1222 C 284 1240 316 1240 316 1222 L 316 1190 M 300 1236 L 300 1246"), fill(BONE, 1, stroke=6)); c.drawPath(svg("M 760 1200 L 774 1200 L 792 1186 L 792 1234 L 774 1220 L 760 1220 Z"), fill(BONE))
 
 # ------------------------------------------------------------------ cctv
-GRAY = skia.ColorFilters.Matrix([.24, .55, .12, 0, -.02, .28, .62, .14, 0, .01, .25, .56, .13, 0, .0, 0, 0, 0, 1, 0])
-@functools.lru_cache(8)
-def cctvplate(_=0): s = scene("corridor", None); return layer(lambda c: c.drawImage(layer(lambda q: s.draw(q, .3, 9)), 0, 0, SO, skia.Paint(ColorFilter=GRAY)))
-@functools.lru_cache(4)
-def gownfig():
-    def f(c): woman(c, "gown", dress=True); c.drawOval(skia.Rect.MakeLTRB(-130, -516, -94, -500), fill("#ffffff", 1, stroke=9))
-    im = staged(f, 540, 1262, .795, "#cfd8d0", "#ffffff", 5, 3, .12); return layer(lambda c: c.drawImage(im, 0, 0, SO, skia.Paint(ColorFilter=GRAY)))
+@functools.lru_cache(2)
+def cctvplate(_=0): return layer(lambda c: doorway(c, None, color=False))
+@functools.lru_cache(2)
+def gownfig(): return layer(lambda c: standing(c, "gown", 175, color=False))
 def cctv(c, t, o):
     mk = o.get("mark"); c.save()
-    if mk == 2: u = eio((t - .2) / .9); z = 1.25 + 3.4 * u; c.translate(540, 800); c.scale(z, z); c.translate(-(540 - 88 * u), -(800 + 62 * u))
+    if mk == 2: u = eio((t - .2) / .9); z = 1.25 + 3.4 * u; c.translate(540, 800); c.scale(z, z); c.translate(-(540 + (WRIST[0] - 540) * u), -(800 + (WRIST[1] - 800) * u))
     elif mk == 1: z = 1.35; c.translate(540, 640); c.scale(z, z); c.translate(-540, -640)
     elif o.get("zoom"): z = 1.15 + .05 * t; c.translate(540, 800); c.scale(z, z); c.translate(-540, -780)
     c.drawImage(cctvplate(), 0, 0)
@@ -115,8 +112,8 @@ def cctv(c, t, o):
     if not mk: k = t if not o.get("zoom") else t * .5; c.translate(540 + 7 * math.sin(k * 5), 1262); q = (.98 + .035 * k); c.scale(q, q); c.translate(-540, -1262 + 3 * abs(math.sin(k * 5)))
     c.drawImage(gownfig(), 0, 0); c.restore()
     if mk == 1:
-        a = ease((t - .3) / .5); y0 = 1262 - 795; [c.drawLine(540 - 240 * a, y, 540 + 240 * a, y, fill(RED, 1, stroke=5)) for y in (y0,)]; c.drawRect(skia.Rect.MakeXYWH(454, 442, 172, 84), fill(RED, a, stroke=5)); c.drawLine(250, y0, 250, 1262, fill(RED, a, stroke=5)); [c.drawLine(236, y, 264, y, fill(RED, a, stroke=5)) for y in (y0, 1262)]; text(c, "≈175 cm", 268, 1010, "bold", 38, RED, a)
-    if mk == 2: a = ease((t - 1.0) / .4); c.drawOval(skia.Rect.MakeLTRB(451 - 34, 858 - 26, 451 + 34, 858 + 22), fill(RED, a, stroke=3))
+        a = ease((t - .3) / .5); y0 = 1262 - 795; [c.drawLine(540 - 240 * a, y, 540 + 240 * a, y, fill(RED, 1, stroke=5)) for y in (y0,)]; c.drawRect(skia.Rect.MakeXYWH(446, 434, 188, 92), fill(RED, a, stroke=5)); c.drawLine(250, y0, 250, 1262, fill(RED, a, stroke=5)); [c.drawLine(236, y, 264, y, fill(RED, a, stroke=5)) for y in (y0, 1262)]; text(c, "≈175 cm", 268, 1010, "bold", 38, RED, a)
+    if mk == 2: a = ease((t - 1.0) / .4); c.drawOval(skia.Rect.MakeLTRB(WRIST[0] - 36, WRIST[1] - 26, WRIST[0] + 36, WRIST[1] + 26), fill(RED, a, stroke=3))
     c.restore()
     p = fill("#000000", .20); [rect(c, 0, y, W, 3, p) for y in range(0, H, 8)]; r = random.Random(int(t * 24))
     for _ in range(80): rect(c, r.uniform(0, W), r.uniform(0, H), r.uniform(4, 60), 2, fill("#e9fff2", r.uniform(.05, .22)))

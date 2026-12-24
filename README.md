@@ -16,7 +16,7 @@ A 30-episode Mandarin suspense micro-drama for YouTube Shorts, TikTok and Douyin
 1. Upload in order. Every episode ends on a hook that the next one picks up, so put them in a playlist or 合集.
 2. Copy the caption and pinned comment from `posts.csv`, and set the matching cover.
 3. On YouTube, add `epNN.en.srt` as English subtitles to reach viewers outside China.
-4. **Turn on the "AI-generated" label.** The voices are synthetic and the pictures are drawn by code.
+4. **Turn on the "AI-generated" label.** The faces, locations and voices are all generated. The people look real, so platforms require the label, and leaving it off can get a video limited or removed.
 5. **Douyin and other mainland platforms:** serialized micro-dramas can need registration (微短剧备案) before release. Check the platform's current rules first.
 
 Episodes run just over a minute because TikTok's creator payouts have required videos longer than one minute. Check the current terms for your region.
@@ -57,13 +57,17 @@ Check every voice line against the script with speech recognition.
 |---|---|
 | `engine/dsl.py` | Screenplay vocabulary |
 | `engine/tts.py` | Voice casting and synthesis |
-| `engine/portrait.py`, `figures.py`, `scenes.py`, `inserts.py`, `ui.py` | Characters, locations, props, phone screens |
+| `engine/photo.py`, `scenes.py`, `inserts.py`, `ui.py` | Acting and lighting the cast photos, locations, props, phone screens |
+| `assets/photo/` | The cast (one photo per person, with every expression, mouth shape and blink), places, scenes and props |
+| `studio/` | How those photos were made. Needed only to recast someone or reshoot a location |
 | `engine/audio.py` | Synthesized score, sound effects and mix (−14 LUFS) |
 | `engine/film.py` | Timeline, captions, encoding |
 
 ## Rights
 
-- Story, artwork, music and sound effects are original to this project. No stock footage, samples or licensed songs are used.
+- Story, music and sound effects are original to this project. No stock footage, samples or licensed songs are used.
+- The cast does not exist. Every face was generated from a written description in `studio/cast.py`; no photo of a real person was used as a source. If a face happens to resemble someone, recast it with `studio/`.
+- Pictures: [RealVisXL V5.0 Lightning](https://huggingface.co/SG161222/RealVisXL_V5.0_Lightning), CreativeML OpenRAIL++, which allows commercial use within its use restrictions. The cast's faces in staged scenes: [IP-Adapter](https://huggingface.co/h94/IP-Adapter), Apache-2.0. Acting: [LivePortrait](https://github.com/KwaiVGI/LivePortrait), MIT. Finishing: Real-ESRGAN, BSD-3; MediaPipe, Apache-2.0.
 - Voices: [Kokoro-82M](https://github.com/hexgrad/kokoro), Apache-2.0. Speech check: Whisper small, MIT.
 - Fonts: Noto Sans SC, Noto Serif SC, Ma Shan Zheng, JetBrains Mono, all SIL Open Font License.
 - The story is fiction. Episode 30 closes with real mainland China helplines: 110 (police) and 12338 (women's rights).

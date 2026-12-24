@@ -6,7 +6,7 @@ import story.all
 from engine.dsl import EPISODES
 from engine import tts, audio
 from engine.gfx import *
-from engine.portrait import portrait
+from engine.photo import figure, grain, closer
 from engine.scenes import scene, backdrop, LIGHT, rain, vig
 from engine.inserts import INS
 from engine.ui import UIS, big, avatar, NAME
@@ -140,23 +140,27 @@ def build(n, g=1.0):
     return F
 
 # ------------------------------------------------------------------ frames
+def speech(F, fr):
+    """mouth position 0..4 from the voice envelope: quick to open, slower to close, with a rounded shape now and then"""
+    lv = F.lv; g = lambda i: float(lv[min(max(i, 0), len(lv) - 1)]); v = max(g(fr + 1), .72 * g(fr), .40 * g(fr - 1)); o = 0 if v < .10 else min(3.0, .55 + 2.1 * (v - .10) ** .8)
+    k = (fr // 5) * 7919 % 11                                                   # a new shape about every syllable
+    if k in (2, 7) and .9 < o < 2.2: return 4.0
+    return min(2.5, o * (.72 + .04 * k))
+def wob(t, seed, f=1.0): return .55 * math.sin(t * .83 * f + seed) + .30 * math.sin(t * 1.47 * f + seed * 2.3) + .15 * math.sin(t * 2.9 * f + seed * 4.1)
 def face(c, F, s, t, fr):
-    bgn = s["bg"]; key, amb, side, hard = LIGHT[bgn]; o = s["o"]; u = t / max(.1, s["d"]); sd = side * (-1 if s.get("flip") else 1)
-    if s["e"] in ("cold", "fear", "shock"): hard = min(.8, hard + .14)
-    z = 1.04 + .05 * u; c.save(); c.translate(540, 760); c.scale(z, z); c.translate(-540 + 10 * u * sd, -760); c.drawImage(backdrop(bgn), 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear)); c.restore()
-    if o.get("police"): on = math.sin((s["t"] + t) * 9) > 0; glow(c, 100 if on else 980, 700, 900, RED if on else "#2f6bff", .5)
-    lv = F.lv[min(fr, len(F.lv) - 1)] if not s["vo"] else 0; m = 0 if lv < .32 else 1 if lv < .95 else 2
-    if m == 2 and fr % 5 == 0: m = 1
-    bl = 1 if ((s["t"] + t) * 1.0 + hash(s["who"]) % 7 * .3) % 3.1 < .11 and s["e"] not in ("shock",) else 0
-    kw = dict(key=key, amb=amb, side=sd, hard=hard, police=1 if o.get("police") else 0); tg = int(s.get("tight") or 0); z = (1.02, 1.30, 1.78)[tg] + (.045, .05, .09)[tg] * u; ox = (62, 20, -30)[tg] * sd * (-1 if s["who"] == "wan" else 1) + 10 * u; oy = (720, 742, 800)[tg]; br = 3.5 * math.sin((s["t"] + t) * 1.9)
-    jit = 2.2 * math.sin(t * 41) if s["e"] in ("fear", "shock") else 0
-    c.save(); c.translate(540 + ox + jit, oy + br); c.scale(z, z); c.translate(-540, -520 - (0, 0, 10)[tg]); im = portrait(s["who"], s["e"], bl, m, 0, **kw); c.drawImage(im, 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear))
-    if o.get("glare"):
-        a = ease((t - min(.55, s["d"] * .3)) / .28)
-        if a > 0: c.drawImage(portrait(s["who"], s["e"], 0, m, 1, **kw), 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear), skia.Paint(Alphaf=a))
-    c.restore()
-    if bgn in ("reservoir",): RAINFG(c, s["t"] + t)
-    rect(c, 0, 1180, W, 740, skia.Paint(Shader=lin(0, 1180, 0, 1700, [(0, ("#04090b", 0)), (.55, ("#04090b", .80)), (1, ("#04090b", 1))])))
+    bgn = s["bg"]; key, amb, side, hard = LIGHT[bgn]; o = s["o"]; u = t / max(.1, s["d"]); sd = side * (-1 if s.get("flip") else 1); T = s["t"] + t; who, e = s["who"], s["e"]; sid = sum(map(ord, who)) % 7
+    if e in ("cold", "fear", "shock"): hard = min(.8, hard + .14)
+    z = 1.04 + .05 * u; c.save(); c.translate(540, 760); c.scale(z, z); c.translate(-540 + (10 * u + 5 * wob(T, 1, .6)) * sd, -760 + 4 * wob(T, 3, .6)); c.drawImage(backdrop(bgn), 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear)); c.restore()
+    if o.get("police"): on = math.sin(T * 9) > 0; glow(c, 100 if on else 980, 700, 900, RED if on else "#2f6bff", .5)
+    m = 0.0 if s["vo"] else speech(F, fr); talk = min(1, m / 2)
+    bt = (T + sid * .43) % (2.6 + .9 * math.sin(int(T / 3.1) * 1.7 + sid)); bl = 0 if e in ("shock", "sleep") or bt > .24 else math.sin(math.pi * bt / .24) ** .7
+    tg = int(s.get("tight") or 0); z = (1.02, 1.30, 1.78)[tg] + (.045, .05, .09)[tg] * u; z *= closer(who) if not tg else 1; ox = (46, 16, -20)[tg] * sd * (-1 if who == "wan" else 1) + 10 * u; oy = (712, 735, 790)[tg]
+    jit = 2.0 * math.sin(t * 41) if e in ("fear", "shock") else 0; amp = 1.25 if e in ("fear", "cry") else .55 if e in ("cold", "sleep") else 1
+    turn = dict(yaw=amp * wob(T, sid) + .5 * talk * math.sin(T * 5.1), nod=amp * .8 * wob(T, sid + 2) + 1.0 * talk * math.sin(T * 6.7 + 1), tilt=amp * .7 * wob(T, sid + 4, .8), breath=math.sin(T * (2.9 if e in ("fear", "shock", "cry") else 1.7)))
+    gl = ease((t - min(.55, s["d"] * .3)) / .28) if o.get("glare") else 0
+    c.save(); c.translate(540 + ox + jit + 5 * wob(T, 5, .5), oy + 4 * wob(T, 6, .5)); c.scale(z, z); figure(c, who, e, m, bl, max(0, gl), T, key=key, amb=amb, side=sd, hard=hard, police=1 if o.get("police") else 0, **turn); c.restore()
+    if bgn in ("reservoir",): RAINFG(c, T)
+    rect(c, 0, 1160, W, 760, skia.Paint(Shader=lin(0, 1160, 0, 1920, [(0, ("#04090b", 0)), (.36, ("#04090b", .52)), (1, ("#04090b", .93))])))
 RAINFG = rain(120, a=.30)
 
 def balance(s, f, size, maxw):
@@ -197,13 +201,14 @@ def frame(c, F, fr, clean=False):
         if 0 <= t - pt < .34:
             k = (1 - (t - pt) / .34) ** 2 * g; z = 1 + .045 * k; c.translate(540 + 15 * k * math.sin(t * 95), 800 + 11 * k * math.cos(t * 83)); c.scale(z, z); c.translate(-540, -800)
     ty = s["type"]; c.save()
-    if ty == "scene": o = s["o"]; q = scene(s["name"], o.get("fig"), bool(o.get("day")), bool(o.get("warm")), bool(o.get("dark"))); pz = (1, 1.34, 1.14)[s.get("punch", 0)]; fx_, fy_ = q.focus; c.translate(540, 800); c.scale(pz, pz); c.translate(-540 - (fx_ - 540) * (pz - 1) * 1.2, -800 - (fy_ - 800) * (pz - 1) * .9); q.draw(c, lt + s.get("off", 0) * .25, s["d"] + s.get("off", 0) * .25)
+    if ty == "scene": o = s["o"]; q = scene(s["name"], o.get("fig"), bool(o.get("day")), bool(o.get("warm")), bool(o.get("dark"))); pz = (1, 1.34, 1.14)[s.get("punch", 0)]; fx_, fy_ = q.focus; c.translate(540, 800); c.scale(pz, pz); c.translate(-min(max(540 + (fx_ - 540) * (pz - 1) * 1.2, 540 / pz), 1080 - 540 / pz), -min(max(800 + (fy_ - 800) * (pz - 1) * .9, 800 / pz), 1920 - 1120 / pz)); q.draw(c, lt + s.get("off", 0) * .25, s["d"] + s.get("off", 0) * .25)
     elif ty == "insert": INS[s["name"]](c, lt, s["o"])
     elif ty == "ui": (UIS[s["name"]](c, lt, s["o"], min(1.2, F.lv[min(fr, len(F.lv) - 1)])) if s["name"] == "call" else UIS[s["name"]](c, lt, s["o"]))
     elif ty == "big": big(c, lt, s["o"])
     elif ty == "face": face(c, F, s, lt, fr)
     else: endcard(c, F, lt)
     c.restore(); c.restore()
+    if ty in ("scene", "insert", "face"): grain(c, fr)
     if ty == "end":
         if F.T - t < .12: c.drawPaint(fill("#000000", 1 - (F.T - t) / .12))
         return

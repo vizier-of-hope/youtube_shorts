@@ -2,14 +2,14 @@
 PORTRAIT = "film still, waist up shot, upper body, arms down, {}, facing camera, neutral, mouth closed, soft side light, plain grey backdrop, space around"
 STAGED = "cinematic film still, cold teal light, deep shadows, {}, photorealistic, film grain"
 PEOPLE = {
- 'yu': '26 year old Chinese woman, black hair in a loose low ponytail with wispy side fringe, pale oval face, sharp watchful eyes, bare natural face, charcoal grey wool coat over black turtleneck',
- 'qing': '26 year old Chinese woman, long wavy dark brown hair, warm bright eyes, gentle natural face, bright red wool coat, cream knitted scarf',
- 'shen': '42 year old Chinese woman, neat jaw length black hair with side part, elegant calm kind face, faint smile lines, beige trench coat, light blue shirt, thin silver chain necklace',
- 'tao': '25 year old Chinese woman, honey brown dyed hair in two loose low pigtails, rosy makeup, big round eyes, fluffy pink jacket, white top',
- 'bei': '22 year old Chinese man, soft messy black hair with fringe, gentle tired eyes, slim boyish face, bright yellow windbreaker jacket, grey hoodie',
- 'gu': '34 year old Chinese man, slicked back black hair, sharp jaw, arrogant handsome face, black tailored suit, burgundy shirt, open collar',
+ 'yu': '26 year old Chinese woman, black hair tied back in a low ponytail, pale oval face, sharp watchful eyes, bare natural face, charcoal grey wool coat over black turtleneck',
+ 'qing': '26 year old Chinese woman, long wavy dark brown hair, warm bright eyes, gentle natural face, deep red wool coat, cream knitted scarf',
+ 'shen': '42 year old Chinese woman, neat jaw length black hair with side part, elegant calm kind face, faint smile lines, beige trench coat, silver chain necklace',
+ 'tao': '25 year old Chinese woman, honey brown dyed hair in two loose low pigtails, rosy makeup, big round eyes, pink jacket with cream fluffy collar, white top',
+ 'bei': '22 year old Chinese man, soft messy black hair with fringe, gentle tired eyes, slim boyish face, yellow hooded rain jacket, grey shirt',
+ 'gu': '34 year old Chinese man, slicked back black hair, sharp jaw, arrogant handsome face, dark grey tailored suit, burgundy shirt, open collar',
  'zhou': '54 year old Chinese man, greying buzz cut, heavy bags under eyes, ruddy weathered broad face, stubble, worn brown leather jacket, dark sweater',
- 'qin': '63 year old Chinese man, thin grey hair combed back, kind deeply wrinkled narrow face, old navy blue railway uniform jacket, light blue shirt, dark tie',
+ 'qin': '63 year old Chinese man, thin grey hair combed back, kind deeply wrinkled narrow face, navy blue railway uniform jacket, white shirt, dark tie, small badge',
 }
 CAR = "modern subway train car interior at night, steel poles, blue bench seats along both sides"
 PLACES = {
@@ -36,9 +36,9 @@ PLACES = {
 YU = "young Chinese woman with black low ponytail, charcoal grey wool coat"
 QING = "young woman with long wavy brown hair, bright red wool coat"
 SHEN = "middle aged Chinese woman with short jaw length black hair, beige trench coat"
-TAO = "young Chinese woman with light brown pigtails, fluffy pink jacket"
-BEI = "young Chinese man with messy black hair, bright yellow windbreaker"
-GU = "Chinese man with slicked back hair, black suit"
+TAO = "young Chinese woman with brown pigtails, pink jacket with cream fluffy collar"
+BEI = "young Chinese man with messy black hair, yellow hooded rain jacket"
+GU = "Chinese man with slicked back black hair, dark grey suit, burgundy shirt"
 ZHOU = "older Chinese man with grey buzz cut, brown leather jacket"
 QIN = "old Chinese man with grey hair, navy blue uniform"
 SCENES = {
@@ -108,3 +108,6 @@ PROPS = {
  'hand_rail': "a pale thin woman's hand resting on the metal side rail of a hospital bed, white blanket, soft golden dawn light, close up, macro",
 }
 AVOID = "illustration, cartoon, anime, 3d render, painting, plastic skin, airbrushed, deformed, extra fingers, text, watermark, logo, celebrity, nude, revealing clothes, blood, gore"
+# whose generated face guides a scene. Two people: [name, x0, y0, x1, y1] in fractions of the frame
+FACES = dict(handle='gu', tao_live='tao', gu_smash='gu', yu_stand='yu', booth='qing', qing_cake='qing', gu_drunk='gu', shen_kneel='shen', red_eyes='qing', qin_floor='qin', bei_tied='bei', yu_dark='yu', yu_knock='yu', untie='tao', shen_cab='shen', handle_line='zhou', police_shen='shen', bei_carry='bei',
+             sisters=[['qing', 0, 0, .5, 1], ['yu', .5, 0, 1, 1]], qin_meet=[['qin', 0, 0, .5, 1], ['yu', .5, 0, 1, 1]], whisper=[['bei', 0, 0, .5, 1], ['yu', .5, 0, 1, 1]], hospital_bed=[['qing', 0, .45, 1, 1], ['yu', 0, 0, 1, .45]])

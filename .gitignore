@@ -1,0 +1,5 @@
+models
+build/
+assets/fonts/
+__pycache__/
+.venv/

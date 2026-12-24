@@ -6,10 +6,10 @@ from lasttrain.look import sway, lamps, flicker, plate
 from lasttrain.dsl import RULES
 
 # where things are in each photo (1080x1920)
-AT = dict(bag=(470, 1265), rules=(540, 760, 760, 1020, 0), ticket=(512, 1226, 400, 252, 4.6), badge=(487, 1276, 262, 330, .4), schedule=(530, 1022, 505, 755, -.3), wristband=(540, 790, 860, 130, -9), cake=(425, 1080), scratch=(540, 760), chain_floor=(560, 1010), chain_hand=(540, 800),
+AT = dict(bag=(470, 1265), rules=(540, 760, 760, 1020, 0), ticket=(512, 1226, 400, 252, 4.6), badge=(487, 1276, 262, 330, .4), schedule=(530, 1022, 505, 755, -.3), wristband=(540, 790, 860, 130, -9), cake=(425, 1080), scratch=(540, 760), chain_floor=(540, 800),
           handle_in=(560, 1400), hand_rail=(520, 1400), speaker=(500, 1180), coat=(465, 480), recorder=(540, 962), cake2=(560, 790))          # where things are in the photos
 INKC = "#1a1512"
-NEAR = dict(ticket=2.05, badge=2.1, schedule=1.38, handle_in=1.5, speaker=1.6, recorder=1.45, cake2=1.3, hand_rail=1.4, chain_floor=1.3, cake=1.46, cap=1.2, coat=1.06, hands=1.08, statements=1.05, phone_broken=1.15, panel=1.08)          # how close the camera stands
+NEAR = dict(ticket=2.05, badge=2.1, schedule=1.38, handle_in=1.5, speaker=1.6, recorder=1.45, cake2=1.3, hand_rail=1.4, cake=1.46, cap=1.2, coat=1.06, hands=1.08, statements=1.05, phone_broken=1.15, panel=1.08)          # how close the camera stands
 def shot(c, name, t, k=.028, z0=1.03, v=.5, x=None, y=None, train=True):
     """photo with a slow push towards its subject, held above the captions; leaves the camera transform on so overlays stick to the prop"""
     a = AT.get(name, (540, 780)); x = a[0] if x is None else x; y = a[1] if y is None else y; z = NEAR.get(name, 1.03) * z0 / 1.03 + k * t; dx, dy, r = sway(t, .8) if train else (0, 0, 0); m = 16 if train else 0
@@ -60,14 +60,14 @@ def rules(c, t, o):
     n = o.get("focus", 0); tk = tuple(o.get("ticks") or o.get("base") or ()); new = set(o.get("ticks") or ()) - set(o.get("base") or ()); eight = o.get("eight") or n == 9
     x, y, w, h, rot = AT["rules"]; k = min(w / 960, h / 1290); fy = dict([(8, 1080), (9, 1170)]).get(n) or (ypos(n - 1) + (24 if len(rule_lines(n - 1)) > 1 else -12) if n else 615); u = ease(t / .45) if n else 0; z = 1.0 + .012 * t + (.52 * u if n else 0)
     cy = min(max(y + (fy - 615) * k, 800 / z), 1905 - 1130 / z);          # never past the edge of the photo
-    dx, dy, r = sway(t, .8); c.translate(540 + dx, 790 + dy); c.rotate(r + .5 * u); c.scale(z, z); c.translate(-(540 + (x - 540) * u), -(790 + (cy - 790) * u)); c.drawImage(plate("props/rules.jpg"), 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear))
+    dx, dy, r = sway(t, .8); M = c.getTotalMatrix(); c.translate(540 + dx, 790 + dy); c.rotate(r + .5 * u); c.scale(z, z); c.translate(-(540 + (x - 540) * u), -(790 + (cy - 790) * u)); c.drawImage(plate("props/rules.jpg"), 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear))
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(k, k); c.translate(-450, -615)
     c.drawImage(page(), -30, -30, SO)
     if n and n < 8:
         L = rule_lines(n - 1); y0 = ypos(n - 1); ww = max(tw(l, "brush", 59) for l in L); rrect(c, 130, y0 - 58, (ww + 26) * ease((t - .3) / .5), 71 * len(L) + 8, 8, skia.Paint(Color=col("#e3a13a", .42), BlendMode=skia.BlendMode.kMultiply))
     c.drawImage(sheet(tuple(sorted(set(tk) - new)), eight), 0, 0, SO, skia.Paint(BlendMode=skia.BlendMode.kMultiply))
     for j, i in enumerate(sorted(new)): tick(c, 836, ypos(i) - 104 + (0 if len(rule_lines(i - 1)) == 1 else -34), 66, (t - .35 - .1 * j) / .3)
-    c.restore(); lamps(c, t, .10); vig(c, .62)
+    c.restore(); lamps(c, t, .10); vig(c, .62); c.setMatrix(M); rect(c, 0, 1090, W, 830, skia.Paint(Shader=lin(0, 1090, 0, 1920, [(0, ("#04090b", 0)), (.24, ("#04090b", .80)), (.50, ("#04090b", .86)), (1, ("#04090b", .92))])))          # captions sit on the lower third
 
 # ------------------------------------------------------------------ writing on other props
 def on(c, name, fn, unit):
@@ -136,12 +136,26 @@ def metal(c, t, zoom, at, dark=.0):
     c.save(); c.scale(zoom, zoom); c.drawImage(plate("places/door4.jpg"), -at[0], -at[1], SO); c.restore(); c.drawPaint(fill("#05090b", dark))
 def key(c, t, o):
     dx, dy, r = sway(t, .8); z = 1 + .05 * t; c.translate(540 + dx, 780 + dy); c.scale(z, z); c.rotate(r - 24 + 2.4 * math.sin(t * 1.1)); c.save(); c.rotate(24); c.translate(-640, -860); metal(c, t, 2.4, (400, 980), .30); c.restore(); c.scale(.92, .92); c.drawImage(keyimg(), -350, -560, SO); u = (t * .7) % 1.5; glint(c, 8, 300, 60 * math.sin(u * 3.14)) if u < 1 else None; c.scale(1 / .92, 1 / .92); c.rotate(24); c.translate(-540, -780); vig(c, .7)
-def chain(name):
-    def f(c, t, o):
-        n = o.get("focus"); shot(c, name, t, .05, 1.4 if n else 1.03); u = (t * .8) % 1.6; x, y = AT[name]
-        if u < 1: glint(c, x, y, 54 * math.sin(u * 3.14))
-        if name == "chain_floor" and flicker(t): c.drawPaint(fill("#000000", flicker(t)))
-    return f
+@functools.lru_cache(1)
+def necklace():
+    """the plain silver curb chain she always wears, torn open: 1000 x 1000"""
+    def f(c):
+        q = random.Random(12); path = skia.Path(); path.moveTo(170, 250); path.cubicTo(330, 90, 560, 170, 640, 330); path.cubicTo(720, 500, 420, 520, 400, 680); path.cubicTo(384, 830, 640, 880, 830, 740)
+        m = skia.PathMeasure(path, False); L = m.getLength(); n = int(L / 23); P = [m.getPosTan(k * L / n) for k in range(n + 1)]; P = [(p.x(), p.y(), math.degrees(math.atan2(v.y(), v.x()))) for p, v in P]
+        c.save(); c.translate(11, 17); c.drawPath(path, fill("#000000", .62, stroke=24, blur=9)); c.restore()
+        def link(x, y, a, k, open_=False):
+            b = max(.10, min(1, .58 + .34 * math.sin(math.radians(2 * a + 60)) + q.gauss(0, .20))); h = q.random() > .80; tone = lambda v: skia.Color(*[int(max(0, min(255, 255 * v * m))) for m in (.93, .98, 1.0)])          # every link catches the light differently
+            c.save(); c.translate(x, y); c.rotate(a + (40 if k % 2 else 29) + q.uniform(-4, 4)); r = skia.Rect.MakeLTRB(-20, -11, 20, 11); arc = (30, 285, False) if open_ else (0, 360, False)
+            c.drawArc(r, *arc, fill("#06090a", .75, stroke=9.6, blur=.6)); c.drawArc(r, *arc, skia.Paint(Shader=skia.GradientShader.MakeLinear([skia.Point(-16, -14), skia.Point(16, 14)], [tone(.50 + .52 * b), tone(.30 + .50 * b), tone(.13 + .22 * b), tone(.34 + .46 * b)], [0, .38, .72, 1]), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=7.5))
+            c.drawArc(skia.Rect.MakeLTRB(-21, -12, 19, 10), 195 + q.uniform(-15, 15), 46, False, fill("#ffffff", .95 if h else .55 * b, stroke=2.6, blur=.8)); circ(c, -13, -9, 5, fill("#ffffff", .55, blur=5)) if h else None; c.restore()
+        [link(x, y, a, k, k in (0, n)) for k, (x, y, a) in enumerate(P)]; link(888, 812, 65, 1, True)          # the link that gave way, a little apart
+        c.save(); c.translate(P[0][0] - 34, P[0][1] + 34); c.rotate(-48); rrect(c, -40, -13, 58, 26, 13, fill("#06090a", .9, stroke=10)); rrect(c, -40, -13, 58, 26, 13, fill("#8d979a", 1, stroke=7)); rrect(c, -41, -15, 58, 26, 13, fill("#ffffff", .5, stroke=2, blur=.6)); c.restore()
+        c.drawPaint(skia.Paint(Shader=lin(100, 100, 900, 900, [(0, ("#000000", 0)), (1, ("#000000", .28))]), BlendMode=skia.BlendMode.kSrcATop))
+    return blurred(layer(f, 1000, 1000), .5)
+def chain_floor(c, t, o):
+    n = o.get("focus"); shot(c, "chain_floor", t, .05, 1.42 if n else 1.03); x, y = AT["chain_floor"]; c.save(); c.translate(x, y); c.scale(.80, .80); c.drawImage(necklace(), -510, -500, SO); c.restore(); u = (t * .8) % 1.6
+    if u < 1: glint(c, x + 304, y + 246, 54 * math.sin(u * 3.14))
+    if flicker(t): c.drawPaint(fill("#000000", flicker(t)))
 # the scratched words: a brush glyph filled with short hard hairpin strokes, bright metal where the paint is gone
 @functools.lru_cache(4)
 def scratched(s, size=168):
@@ -197,5 +211,5 @@ def hand_rail(c, t, o):
         u = (t - a) / .9
         if 0 < u < 1: circ(c, x, y, 40 + 230 * u, fill("#fff1cf", .34 * (1 - u) ** 2, stroke=4, blur=2))
 def plain(name, k=.03, train=True): return lambda c, t, o: shot(c, name, t, k, train=train)
-INS = dict(rules=rules, ticket=ticket, badge=badge, schedule=schedule, wristband=wristband, recorder=recorder, key=key, chain_floor=chain("chain_floor"), chain_hand=chain("chain_hand"), scratch=scratch, coat=coat, panel=panel, handle_in=handle_in, cake2=cake2, hand_rail=hand_rail,
+INS = dict(rules=rules, ticket=ticket, badge=badge, schedule=schedule, wristband=wristband, recorder=recorder, key=key, chain_floor=chain_floor, scratch=scratch, coat=coat, panel=panel, handle_in=handle_in, cake2=cake2, hand_rail=hand_rail,
            speaker=plain("speaker", .05), cap=plain("cap"), bag=bag, cake=cake, lock=lock, statements=plain("statements", train=False), phone_broken=plain("phone_broken", .04), hands=plain("hands", .05))

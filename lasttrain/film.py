@@ -5,7 +5,7 @@ import numpy as np, skia
 from engine import audio
 from engine.film import chunks, speech, wob, balance
 from engine.gfx import *
-from lasttrain.look import HERE, LIGHT, MOVING, backdrop, scene, sway, lamps, flicker
+from lasttrain.look import HERE, LIGHT, MOVING, WIDE, backdrop, scene, sway, lamps, flicker
 from engine.photo import figure, grain, closer
 from lasttrain.dsl import EPISODES
 import lasttrain.story1, lasttrain.story2, lasttrain.story3
@@ -70,6 +70,7 @@ def build(n, g=1.0):
             if ty == "big": shot(type="big", o=dict(zh=b["zh"])); F.subs.append((T, T + 1.2, b["zh"], b["en"]))
             elif ty == "face": flip += 1; shot(type="face", who=b["who"], e=b["e"], bg=b.get("bg", bg), o=o, vo=True, flip=flip % 2)
             else:
+                if n >= 20 and b.get("name") in ("group", "surround"): b = dict(b, name=b["name"] + "_b")          # her chain is gone by now
                 if b.get("name") == "rules": o = dict(base=ep["ticks"], eight=ep["eight"], **o)
                 shot(type=ty, name=b["name"], o=o)
         elif k == "line":
@@ -153,7 +154,7 @@ def frame(c, F, fr, clean=False):
         if 0 <= t - pt < .34: k = (1 - (t - pt) / .34) ** 2 * g; z = 1 + .045 * k; c.translate(540 + 15 * k * math.sin(t * 95), 800 + 11 * k * math.cos(t * 83)); c.scale(z, z); c.translate(-540, -800)
     ty = s["type"]; c.save()
     if ty == "scene":
-        q = scene(s["name"], int(bool(s["o"].get("go"))), s["past"]); pz = (1, 1.34, 1.14)[s.get("punch", 0)]; fx_, fy_ = q.focus
+        q = scene(s["name"], int(bool(s["o"].get("go"))), s["past"]); pz = ((1, 1.13, 1.06) if s["name"] in WIDE else (1, 1.34, 1.14))[s.get("punch", 0)]; fx_, fy_ = q.focus
         if s["name"] in MOVING: dx, dy, rot = sway(t, .9); c.translate(540 + dx, 800 + dy); c.rotate(rot); c.scale(1.012, 1.012); c.translate(-540, -800)
         c.translate(540, 800); c.scale(pz, pz); c.translate(-min(max(540 + (fx_ - 540) * (pz - 1) * 1.2, 540 / pz), 1080 - 540 / pz), -min(max(800 + (fy_ - 800) * (pz - 1) * .9, 800 / pz), 1920 - 1120 / pz)); q.draw(c, lt + s.get("off", 0) * .25, s["d"] + s.get("off", 0) * .25)
     elif ty == "insert": INS[s["name"]](c, lt, s["o"])

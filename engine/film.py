@@ -179,10 +179,10 @@ def endcard(c, F, t):
 
 @functools.lru_cache(4)
 def titleimg(n):
-    ep = EPISODES[n]; L = wrap(ep["title"], "serif", 104, 900)
+    ep = EPISODES[n]; w1 = tw(ep["title"], "serif", 104); sz = 104 * 900 / w1 if 900 < w1 < 1060 else 104; L = wrap(ep["title"], "serif", sz, 902)          # just too long for a line: shrink rather than leave one character behind
     def f(c):
         h = 96 + len(L) * 124; c.drawPaint(skia.Paint(Shader=lin(0, 0, 0, 520, [(0, ("#04090b", 0)), (.35, ("#04090b", .55)), (.8, ("#04090b", .55)), (1, ("#04090b", 0))])))
-        y = 120; rect(c, 80, y, 12, h - 20, fill(RED)); text(c, f"第{n}集", 124, y + 52, "bold", 50, AMBER); text(c, SERIES, 124 + tw(f"第{n}集", "bold", 50) + 26, y + 50, "serifm", 42, BONE, .75); [text(c, l, 120, y + 172 + i * 124, "serif", 104, BONE) for i, l in enumerate(L)]
+        y = 120; rect(c, 80, y, 12, h - 20, fill(RED)); text(c, f"第{n}集", 124, y + 52, "bold", 50, AMBER); text(c, SERIES, 124 + tw(f"第{n}集", "bold", 50) + 26, y + 50, "serifm", 42, BONE, .75); [text(c, l, 120, y + 172 + i * 124, "serif", sz, BONE) for i, l in enumerate(L)]
     return layer(f, W, 540)
 @functools.lru_cache(8)
 def tagimg(pre, num, post):

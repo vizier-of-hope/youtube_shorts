@@ -101,6 +101,7 @@ def build(n, g=1.0):
 def face(c, F, s, t, fr):
     bgn = s["bg"]; key, amb, side, hard = LIGHT[bgn]; o = s["o"]; u = t / max(.1, s["d"]); sd = side * (-1 if s.get("flip") else 1); T = s["t"] + t; who, e = s["who"], s["e"]; sid = sum(map(ord, who)) % 7; tr = bgn in MOVING
     if s["past"]: key, amb = "#ffce8c", "#6a5a48"
+    if who == "shen" and F.n >= 20 and not s["past"]: who = "shen2"          # the chain she always wore is gone, before anyone finds it
     if e in ("cold", "fear", "shock"): hard = min(.8, hard + .14)
     dx, dy, _ = sway(T, 1) if tr else (0, 0, 0)
     z = 1.05 + .05 * u; c.save(); c.translate(540, 760); c.scale(z, z); c.translate(-540 + (10 * u + 5 * wob(T, 1, .6)) * sd + 1.6 * dx, -760 + 1.6 * dy); c.drawImage(backdrop(bgn, s["past"]), 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear)); c.restore()

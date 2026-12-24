@@ -12,10 +12,12 @@ LIGHT = {  # portrait lighting per location: key colour, ambient colour, side of
 BACK = dict(traindark="traindark", platformday="platformday")
 MOVING = {"train", "traindark", "car4", "cab", "seven", "group", "empty", "surround", "yu_stand", "run", "handle", "qin_walk", "tao_live", "gu_smash", "whisper", "bei_tied", "untie", "yu_enter", "yu_dark", "yu_knock", "door4", "door4_open", "door4_shut",
           "qing_cake", "gu_drunk", "group_past", "gu_shove", "red_fall", "shen_kneel", "red_eyes", "qin_floor", "shen_cab", "handle_line", "light_gap", "dark"}
-ALIAS = dict(tunnel="places/tunnel", tunnel_go="places/tunnel_go", door4="places/door4", door4_open="places/door4_open", door4_shut="places/door4", dark="places/traindark", car4="places/car4", cab="places/cab", ghost="places/ghost", depot="places/depot", police_room="places/police_room",
+ALIAS = dict(tunnel="places/headlight", tunnel_go="places/tunnel_go", door4="places/door4", door4_open="places/door4_open", door4_shut="places/door4", dark="places/traindark", car4="places/car4", cab="places/cab", ghost="places/ghost", depot="places/depot", police_room="places/police_room",
              headlight="places/headlight", stopped="places/stopped", clinic_road="places/clinic_road", hospital_window="places/hospital_window", **{"pass": "places/pass"})
 FOCUS = {}          # where the camera pushes in, and how far: name -> (x, y, zoom from, zoom to). Filled in at the end
 PASTGRADE = skia.ColorFilters.Matrix([.86, .16, .05, 0, .030, .10, .80, .06, 0, .012, .06, .16, .62, 0, -.004, 0, 0, 0, 1, 0])          # three years ago: warm, a little faded
+
+DIM = dict(dark="#23282e", traindark="#4a4f58", car4="#99a3a8", door4="#a9b2b6", door4_open="#a9b2b6", door4_shut="#8d979c")          # how much light is left in the photo
 
 def sway(t, a=1.0):
     """(dx, dy, degrees) of a car on rails, with a kick at each joint"""
@@ -32,7 +34,7 @@ def scene(name, go=0, past=0):
     key = "tunnel_go" if name == "tunnel" and go else name; im = plate(f"{ALIAS.get(key, 'scenes/' + key)}.jpg"); fx, fy, z0, z1 = FOCUS.get(key, (540, 800, 1.05, 1.15)); black = name == "dark"
     def f(c):
         c.drawImage(im, 0, 0, SOF, skia.Paint(ColorFilter=PASTGRADE) if past else None)
-        if black: c.drawPaint(skia.Paint(Color=col("#2a2f36"), BlendMode=skia.BlendMode.kModulate))
+        if name in DIM: c.drawPaint(skia.Paint(Color=col(DIM[name]), BlendMode=skia.BlendMode.kModulate))
         floorfade(c, 1240); vig(c, .55)
     top = []
     if name in MOVING and not black: top.append(lambda c, t: lamps(c, t, .10 if past else .13, color="#ffe2b4" if past else "#cfe9ea"))
@@ -41,7 +43,8 @@ def scene(name, go=0, past=0):
     if name == "tunnel" and go or name == "pass": top.append(lambda c, t: lamps(c, t, .30, .55, "#fff0cf"))
     if name in ("bei_carry", "bei_deliver"): top.append(rain(130, a=.28))
     if name in ("sisters", "booth", "hospital_window", "hospital_bed", "clinic_road"): top.append(dust())
-    if name in ("headlight", "stopped"): top.append(lambda c, t: glow(c, 540, 820, 520 + (260 * t if name == "headlight" else 30 * math.sin(t * 2)), "#fff4d8", min(.75, .30 + (.16 * t if name == "headlight" else 0))))
+    if name == "headlight": top.append(lambda c, t: [glow(c, 548 + d, 950, 60 + 95 * t, "#fff4d8", min(.95, .55 + .12 * t)) for d in (-34 - 9 * t, 34 + 9 * t)] + [glow(c, 548, 950, 420 + 260 * t, "#ffe9c0", min(.55, .16 + .10 * t))])          # the works train coming closer
+    if name == "stopped": top.append(lambda c, t: glow(c, 540, 820, 620 + 24 * math.sin(t * 2), "#fff0d0", .22))
     if name == "police_shen": top.append(lambda c, t: c.drawPaint(fill(RED if math.sin(t * 8) > 0 else "#2f6bff", .10)))
     return Scene([(layer(f), 1)], (), (fx, fy), top, z=(z0, z1))
 
@@ -50,4 +53,4 @@ def backdrop(name, past=0):
     """the location far out of focus, behind an actor"""
     im = plate(f"places/{name}.jpg"); z = layer(lambda c: (c.translate(540, 800), c.scale(1.14, 1.14), c.translate(-540, -800), c.drawImage(im, 0, 0, SO, skia.Paint(ColorFilter=PASTGRADE) if past else skia.Paint())))
     b = blurred(z, 14); d = .22 if name in ("hospital", "platformday") else .12
-    return layer(lambda c: (c.drawImage(b, 0, 0), c.drawPaint(fill("#061014", d)), vig(c, .7)))
+    return layer(lambda c: (c.drawImage(b, 0, 0), c.drawPaint(skia.Paint(Color=col(DIM.get(name, "#ffffff")), BlendMode=skia.BlendMode.kModulate)), c.drawPaint(fill("#061014", d)), vig(c, .7)))

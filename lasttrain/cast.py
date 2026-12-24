@@ -1,6 +1,6 @@
 """Who and what is in the pictures of 末班车守则. Everyone is an invented adult described in words; no real person is named or used as a reference."""
 PORTRAIT = "film still, waist up shot, upper body, arms down, {}, facing camera, neutral, mouth closed, soft side light, plain grey backdrop, space around"
-STAGED = "cinematic film still, cold teal light, deep shadows, {}, photorealistic, film grain"
+STAGED = "cinematic film still, {}, dim cold white light, deep shadows, photorealistic, film grain"
 PEOPLE = {
  'yu': '26 year old Chinese woman, black hair tied back in a low ponytail, pale oval face, sharp watchful eyes, bare natural face, charcoal grey wool coat over black turtleneck',
  'qing': '26 year old Chinese woman, long wavy dark brown hair, warm bright eyes, gentle natural face, deep red wool coat, cream knitted scarf',
@@ -18,17 +18,17 @@ PLACES = {
  'car4': f'empty old {CAR}, dark, one flickering tube light at the far end, dirty floor, eerie',
  'cab': 'driver cab of a modern subway train, control desk with small glowing buttons, dark tunnel ahead through windscreen, empty',
  'platform': 'modern Chinese subway platform at night, empty, train with open doors, warm light inside',
- 'platformday': 'elevated subway platform at early dawn, pale pink and blue sky, empty, soft light',
+ 'platformday': 'open air train station platform at sunrise, pale pink and blue sky, wide view, city skyline, empty, soft light',
  'hospital': 'small simple nursing home room, one bed, pale green wall, window, soft early morning light, empty',
- 'tunnel': 'view from the front window of a subway train into a long dark round tunnel, rails, small lamps along the wall',
+ 'tunnel': 'long dark round concrete subway tunnel, two rails, small lamps along the wall, empty, nobody',
  'tunnel_go': 'view from the front of a speeding subway train in a dark tunnel, motion blur, streaks of light, rails',
  'pass': 'bright empty subway platform seen through a train window, strong horizontal motion blur, nobody',
  'ghost': 'abandoned dark subway station platform seen through a train window, dust, broken tiles, old benches, dim green light, nobody',
  'depot': 'subway train depot hall at night, rows of parked trains, wet floor, dim lamps, nobody',
  'police_room': 'bare police interview room, table with papers and a pen, two chairs, single lamp, nobody',
  'headlight': 'dark round subway tunnel, two blinding bright white headlights of an oncoming works train far ahead, lens flare, rails',
- 'stopped': 'dark subway tunnel, front of a subway train stopped a few metres from the bright headlights of a yellow maintenance train, smoke',
- 'clinic_road': 'small old two storey nursing home building on a quiet street at dawn, plane trees, pale light, nobody',
+ 'stopped': 'dark round subway tunnel, no platform, a yellow maintenance train with two bright headlights standing very close, front view, smoke, rails',
+ 'clinic_road': 'narrow street in a small Chinese town at dawn, old white tiled three storey clinic building, tangled electric wires, parked scooters, pale light, nobody',
  'hospital_window': 'sunrise seen through a window with thin white curtains, dark room, warm golden first light, small Chinese town rooftops',
  'door4': 'closed grey metal door with a small dark window at the end of a subway train car, number 4 on the wall, dim cold light, nobody',
  'door4_open': 'half open metal door at the end of a subway train car, pitch black darkness beyond it, dim cold light, nobody',
@@ -85,24 +85,21 @@ SCENES = {
 PROPS = {
  'rules': 'one blank sheet of old white paper taped with four strips of tape to a grey metal train door, front view, centered, flat, dim cold light',
  'speaker': 'round metal loudspeaker grille in the ceiling of a subway train car, close up, dim cold light, dust',
- 'cap': 'one old navy blue railway uniform cap lying on the grey floor of a subway train car, close up, low angle, dim light',
- 'ticket': 'one small blank old beige cardboard train ticket held between two fingers, close up, dark blurred train background',
- 'bag': 'contents of a black handbag spilled on the grey floor of a train, a lipstick, a bunch of keys, a red marker pen, seen from above, close up',
- 'badge': 'blank white plastic employee ID card on a blue lanyard lying on a grey floor, close up, seen from above',
- 'coat': 'bright red wool coat and long wig on a faceless shop mannequin standing on a dark abandoned subway platform, close up',
- 'cake': 'two empty white plates, two forks and a small box of birthday candles on a dark home dining table at dawn, nobody, lonely, soft blue light, close up',
+ 'cap': 'one old navy blue peaked railway conductor cap with black shiny visor and gold band lying on the grey floor of a subway train car, close up, low angle',
+ 'ticket': 'one plain blank beige cardboard card held between finger and thumb, nothing printed on it, empty surface, front view, close up, dark blurred subway train interior background',
+ 'bag': 'personal things spilled on a grey floor, one red lipstick, a bunch of silver keys, one red marker pen, a pack of tissues, seen from above, close up',
+ 'badge': 'one blank white plastic ID card with a navy neck strap lying on a grey floor, the card large in the centre, seen from above, close up',
+ 'coat': 'bright red long wool coat on a white faceless shop mannequin with a long black wig, standing on a dark abandoned subway platform',
+ 'cake': 'two empty white dinner plates on a bare dark wooden kitchen table beside a window, cold blue early dawn light, nothing else on the table, lonely, close up',
  'cake2': 'small white birthday cake with one lit candle on a bedside table in a hospital room, soft dawn light, close up',
- 'lock': 'close up of a steel triangular keyhole lock on a grey metal train door, scratched, cold light, macro',
  'statements': 'a stack of old typed paper documents in a brown folder on a noodle shop table, warm lamp light, close up',
- 'panel': 'smashed train control panel, broken buttons, torn wires, sparks, dark, close up',
+ 'panel': 'smashed train control desk, cracked plastic, broken buttons, torn cables hanging out, burnt, close up',
  'schedule': 'blank white paper sheet on a clipboard hanging on a metal wall in a train cab, front view, centered, dim light',
- 'wristband': 'white plastic hospital patient wristband with blank label lying on a grey metal floor, close up, macro, cold light',
+ 'wristband': 'white plastic hospital wristband with a wide blank white label lying flat on a grey metal floor, seen from above, close up',
  'phone_broken': 'smashed smartphone with shattered black screen lying on the grey floor of a train, close up, seen from above',
- 'chain_floor': 'thin broken silver necklace chain lying on a dark dirty metal floor, glinting in a phone flashlight beam, macro',
- 'chain_hand': "thin broken silver necklace chain hanging from a young woman's fingers, charcoal coat sleeve, blurred train background, close up",
- 'scratch': 'bottom corner of an old grey painted metal train door, dark, scuffed paint, dust, lit by a phone flashlight, macro, front view',
+ 'chain_floor': 'thin snapped silver chain without pendant lying loose on a dark dirty metal floor, glinting in a flashlight beam, macro',
+ 'chain_hand': 'macro close up of an open palm of one hand, a thin delicate broken silver necklace chain lying loosely across the palm, dark blurred subway train background',
  'hands': 'many hands of different people together prying at the edge of a grey metal train door, close up, one pink sleeve, one yellow sleeve, one black suit sleeve, one brown leather sleeve',
- 'key': "small old steel triangular socket key on a woman's open palm, beige coat sleeve, close up, cold light, macro",
  'handle_in': 'red emergency brake handle in a small box on the wall of a subway train car, close up, dramatic light',
  'recorder': "small black digital voice recorder in an old man's wrinkled hand, navy blue uniform sleeve, close up, dim light",
  'hand_rail': "a pale thin woman's hand resting on the metal side rail of a hospital bed, white blanket, soft golden dawn light, close up, macro",
@@ -111,3 +108,6 @@ AVOID = "illustration, cartoon, anime, 3d render, painting, plastic skin, airbru
 # whose generated face guides a scene. Two people: [name, x0, y0, x1, y1] in fractions of the frame
 FACES = dict(handle='gu', tao_live='tao', gu_smash='gu', yu_stand='yu', booth='qing', qing_cake='qing', gu_drunk='gu', shen_kneel='shen', red_eyes='qing', qin_floor='qin', bei_tied='bei', yu_dark='yu', yu_knock='yu', untie='tao', shen_cab='shen', handle_line='zhou', police_shen='shen', bei_carry='bei',
              sisters=[['qing', 0, 0, .5, 1], ['yu', .5, 0, 1, 1]], qin_meet=[['qin', 0, 0, .5, 1], ['yu', .5, 0, 1, 1]], whisper=[['bei', 0, 0, .5, 1], ['yu', .5, 0, 1, 1]], hospital_bed=[['qing', 0, .45, 1, 1], ['yu', 0, 0, 1, .45]])
+# three years ago is warm, and the morning is soft: these are not lit like the train
+WARM = "cinematic film still, {}, photorealistic, film grain"
+WARMSET = "platformday clinic_road hospital_window sisters booth qing_cake gu_drunk group_past gu_shove red_fall shen_kneel qin_meet dawn_doors police_shen bei_carry bei_deliver hospital_bed cake cake2 hand_rail statements".split()

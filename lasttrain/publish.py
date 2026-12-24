@@ -3,10 +3,11 @@ import csv, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lasttrain.film import *
 from lasttrain.posts import POSTS, TAGS
-LIFT = {}          # move the picture up where its subject would sit behind the title
+LIFT = {1: 250, 5: 250, 6: 250, 8: 250, 9: 250, 13: 130, 23: 300}          # move the picture up where its subject would sit behind the title
+WHEN = {15: .35, 20: .3, 28: .12}          # which moment of the shot, 0 to 1
 AI = "本片由AI辅助制作（人物画面与配音均为AI生成，并非真人），故事纯属虚构。"
 def cover(n):
-    F = build(n); a, b, i, *_ = POSTS[n]; s = next(x for x in F.shots if i in (x.get("name"), f"{x.get('who')}/{x.get('e')}")); fr = int((s["t"] + s["d"] * .8) * FPS); size = min(190, 940 / max(tw(x, "serif", 100) / 100 for x in (a, b)))
+    F = build(n); a, b, i, *_ = POSTS[n]; s = next(x for x in F.shots if i in (x.get("name"), f"{x.get('who')}/{x.get('e')}")); fr = int((s["t"] + s["d"] * WHEN.get(n, .8)) * FPS); size = min(190, 940 / max(tw(x, "serif", 100) / 100 for x in (a, b)))
     def f(c):
         up = LIFT.get(n, 0); c.drawPaint(fill("#04090b")); c.save(); c.translate(540, 700 - up); c.scale(1.06, 1.06); c.translate(-540, -700); frame(c, F, fr, clean=True); c.restore(); e = 1960 - up
         if up: rect(c, 0, e - 330, W, 1920, skia.Paint(Shader=lin(0, e - 330, 0, e - 10, [(0, ("#04090b", 0)), (1, ("#04090b", 1))])))

@@ -20,3 +20,5 @@ def PO(zh, en, **k): return _line("cop", zh, en, **k)
 def CLOCK(s): return dict(k="clock", s=s)                          # the time in the corner changes
 def PAST(on=1): return dict(k="past", on=on)                       # three years ago: corner tag and faded colours
 RULES = ["车上只有六个人。", "四号车厢的灯坏了，里面什么也没有。", "那不是敲门声，是风。", "列车中途没有停过。", "穿红衣服的女孩，已经下车了。", "没有人喊救命。", "天亮之前，门会开的。"]
+
+def CL(name, **o): return dict(k="shot", type="clip", name=name, **o)     # a moving, acted shot: clips/NAME.mp4 (see acted.py)

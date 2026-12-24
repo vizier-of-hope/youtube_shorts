@@ -14,7 +14,7 @@ from lasttrain.voices import tts
 from lasttrain.props import INS
 from lasttrain.screens import UIS, LEVEL, led, ledmask
 FPS = 30; SERIES = "末班车守则"; TOTAL = 30; MINLEN = 62.0
-MINDUR = dict(scene=1.25, insert=1.15, ui=1.0, face=.5, big=.7)
+MINDUR = dict(clip=1.2, scene=1.25, insert=1.15, ui=1.0, face=.5, big=.7)
 
 def label(who, n):
     """names appear only once the heroine has a reason to know them"""
@@ -148,6 +148,16 @@ def tagimg(hhmm, past, colon):
     return layer(f, W, 80)
 def bigword(c, t, o): c.drawPaint(fill("#050708")); z = 1.25 - .25 * ease(t / .14); c.save(); c.translate(540, 800); c.scale(z, z); text(c, o["zh"], 0, 130, "serif", 420, RED, align="c"); c.restore()
 
+@functools.lru_cache(2)
+def footage(path):
+    """every frame of an acted shot"""
+    w, h = 1080, 1920; raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}", "-f", "rawvideo", "-pix_fmt", "rgba", "-"], capture_output=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(-1, h, w, 4)
+def clip(c, F, s, lt):
+    A = footage(f"{F.clips}/{s['name']}.mp4"); a0 = s["o"].get("start", max(0, min(6, len(A) - 1 - int(s["d"] * FPS))))          # the first frames of a clip are duller than the rest
+    i = a0 + int(lt * FPS + .5) * s["o"].get("speed", 1); i = min(int(i), len(A) - 1)
+    c.drawImage(skia.Image.fromarray(A[i], colorType=skia.kRGBA_8888_ColorType), 0, 0)
+
 def frame(c, F, fr, clean=False):
     t = fr / FPS; s = next((x for x in reversed(F.shots) if x["t"] <= t + 1e-6), F.shots[0]); lt = t - s["t"]; c.save()
     for pt, g in F.punch:
@@ -157,13 +167,14 @@ def frame(c, F, fr, clean=False):
         q = scene(s["name"], int(bool(s["o"].get("go"))), s["past"]); pz = ((1, 1.13, 1.06) if s["name"] in WIDE else (1, 1.34, 1.14))[s.get("punch", 0)]; fx_, fy_ = q.focus
         if s["name"] in MOVING: dx, dy, rot = sway(t, .9); c.translate(540 + dx, 800 + dy); c.rotate(rot); c.scale(1.012, 1.012); c.translate(-540, -800)
         c.translate(540, 800); c.scale(pz, pz); c.translate(-min(max(540 + (fx_ - 540) * (pz - 1) * 1.2, 540 / pz), 1080 - 540 / pz), -min(max(800 + (fy_ - 800) * (pz - 1) * .9, 800 / pz), 1920 - 1120 / pz)); q.draw(c, lt + s.get("off", 0) * .25, s["d"] + s.get("off", 0) * .25)
+    elif ty == "clip": clip(c, F, s, lt)
     elif ty == "insert": INS[s["name"]](c, lt, s["o"])
     elif ty == "ui": UIS[s["name"]](c, lt, s["o"], min(1.2, F.lv[min(fr, len(F.lv) - 1)])) if s["name"] in LEVEL else UIS[s["name"]](c, lt, s["o"])
     elif ty == "big": bigword(c, lt, s["o"])
     elif ty == "face": face(c, F, s, lt, fr)
     else: endcard(c, F, lt)
     c.restore(); c.restore()
-    if ty in ("scene", "insert", "face"): grain(c, fr)
+    if ty in ("scene", "insert", "face", "clip"): grain(c, fr)
     if ty == "end":
         if F.T - t < .12: c.drawPaint(fill("#000000", 1 - (F.T - t) / .12))
         return
@@ -192,8 +203,8 @@ def mixdown(F):
 def remux(n):
     F = build(n); m = mixdown(F); mp4 = f"{HERE}/episodes/ep{n:02d}.mp4"; tmp = mp4 + ".tmp.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp4, "-i", m, "-map", "0:v", "-map", "1:a", "-c", "copy", "-movflags", "+faststart", tmp], check=True); os.replace(tmp, mp4)
-def render(n, crf=21, preset="medium"):
-    F = build(n); m4a = mixdown(F); d = f"{HERE}/episodes"; os.makedirs(d + "/subtitles", exist_ok=True); [srt(F, f"{d}/subtitles/ep{n:02d}.{l}.srt", l) for l in ("zh", "en")]; mp4 = f"{d}/ep{n:02d}.mp4"; tmp = mp4 + ".tmp.mp4"
+def render(n, crf=21, preset="medium", F=None, d=None):
+    F = F or build(n); m4a = mixdown(F); d = d or f"{HERE}/episodes"; os.makedirs(d + "/subtitles", exist_ok=True); [srt(F, f"{d}/subtitles/ep{n:02d}.{l}.srt", l) for l in ("zh", "en")]; mp4 = f"{d}/ep{n:02d}.mp4"; tmp = mp4 + ".tmp.mp4"
     arr = np.zeros((H, W, 4), np.uint8); sfc = skia.Surface(arr, colorType=skia.kRGBA_8888_ColorType); c = sfc.getCanvas()
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", m4a, "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-threads", "2", "-g", "60",
                           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "copy", "-shortest", "-movflags", "+faststart", tmp], stdin=subprocess.PIPE)

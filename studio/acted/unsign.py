@@ -4,7 +4,7 @@ import sys,json,numpy as np; from PIL import Image,ImageDraw,ImageFilter
 S="/home/user/youtube_shorts/build/work/wan/"; rng=np.random.default_rng(1)
 J=dict(pound=[(212,72,326,110),(398,72,417,106)],pound2=[[(100,24),(196,20),(240,84),(226,104),(200,104),(122,62)]],doze=[(252,73,286,114),(234,192,274,248),[(292,2),(332,0),(326,28),(290,26)]],touch=[[(58,22),(192,52),(190,96),(152,99),(58,60)]],phone=[[(0,36),(60,64),(77,82),(77,128),(56,116),(0,84)],(6,148,52,200)])
 SRC,OUT=S+'start2_before/{}.png',S+'start2/{}.png'
-if len(sys.argv)>1: SRC,OUT=sys.argv[1],sys.argv[2]; J={'x':[tuple(b) for b in json.loads(sys.argv[3])]}      # IN OUT '[[x0,y0,x1,y1],..]' in 420-wide units
+if len(sys.argv)>1: SRC,OUT=sys.argv[1],sys.argv[2]; J={'x':[b if isinstance(b[0],list) else tuple(b) for b in json.loads(sys.argv[3])]}      # IN OUT '[[x0,y0,x1,y1],..]' in 420-wide units
 for n,B in J.items():
     I=Image.open(SRC.format(n)).convert("RGB"); k=I.width/420; A=np.asarray(I).astype(np.float32); m=Image.new("L",I.size,0); d=ImageDraw.Draw(m)
     for b in B:

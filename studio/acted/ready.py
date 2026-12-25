@@ -3,7 +3,7 @@ A take's first frames are still the softer start picture; full detail arrives at
 If that leaves it a few frames short, in-between frames are added at the stillest moments of the shot, where nobody can see them."""
 import sys,subprocess,os,json; import numpy as np,cv2; from concurrent.futures import ThreadPoolExecutor
 S="/home/user/youtube_shorts/build/work/"; sys.path.insert(0,S+"wan"); from sr import rd
-O="/home/user/youtube_shorts/lasttrain/assets/acted/ep01/"; os.makedirs(O,exist_ok=True); TAKES=json.load(open(S+"wan/takes.json")); NEED=json.load(open(S+"wan/need.json")); IN=8; CROP=json.load(open(S+'wan/crop.json')); cv2.setNumThreads(1)
+O=f"/home/user/youtube_shorts/lasttrain/assets/acted/ep{int(open(S+"wan/EP").read()):02d}/"; os.makedirs(O,exist_ok=True); TAKES=json.load(open(S+"wan/takes.json")); NEED=json.load(open(S+"wan/need.json")); IN=8; CROP=json.load(open(S+'wan/crop.json')); cv2.setNumThreads(1)
 def flow(a,b): return cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM).calc(cv2.cvtColor(a,cv2.COLOR_RGB2GRAY),cv2.cvtColor(b,cv2.COLOR_RGB2GRAY),None)
 def between(a,b):
     h,w=a.shape[:2]; x,y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32)); f=flow(a,b); g=flow(b,a); W=lambda i,u: cv2.remap(i,x-u[...,0]*.5,y-u[...,1]*.5,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)

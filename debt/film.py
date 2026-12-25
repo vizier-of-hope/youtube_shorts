@@ -1,0 +1,63 @@
+"""Renders 第三十笔账 with the film engine of 末班车守则, and its own cast, sound, ledger and look.
+python -m debt.film plan 1     how long every clip has to be, in frames
+python -m debt.film film 1     the finished episode, from the clips in assets/acted/ep01"""
+import functools, importlib.util, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from engine.gfx import *
+from engine.scenes import vig
+import lasttrain.film
+from debt import dsl, inserts, voices, sound, story
+HERE = os.path.dirname(os.path.abspath(__file__)); SERIES = "第三十笔账"; TOTAL = 30; GOLD = "#f2c14e"; WOOD = "#24140c"
+_s = importlib.util.spec_from_file_location("debt.engine", lasttrain.film.__file__); E = importlib.util.module_from_spec(_s); _s.loader.exec_module(E)          # a second copy of the engine, so both series can be loaded at once
+
+LABEL = dict(su="苏棠", lu="陆小舟", han="韩屹", luo="罗婶", unc="叔叔", ma="马师傅", guest="客人")
+def label(who, n): return "外卖骑手" if who == "lu" and n < 5 else LABEL[who]
+
+def board(c, x, y, w, h):
+    """a lacquered shop sign"""
+    rrect(c, x, y, w, h, 14, skia.Paint(Shader=lin(0, y, 0, y + h, [(0, "#3a2114"), (.5, WOOD), (1, "#170c07")]), AntiAlias=True)); rrect(c, x + 9, y + 9, w - 18, h - 18, 9, fill(GOLD, .75, stroke=3))
+@functools.lru_cache(4)
+def titleimg(n):
+    ep = dsl.EPISODES[n]; sz = min(118, 118 * 660 / tw(ep["title"], "serif", 118))
+    def f(c):
+        c.drawPaint(skia.Paint(Shader=lin(0, 0, 0, 420, [(0, ("#0b0705", 0)), (.35, ("#0b0705", .55)), (.8, ("#0b0705", .55)), (1, ("#0b0705", 0))])))
+        board(c, 60, 100, 960, 220); circ(c, 176, 210, 72, fill("#a33226")); text(c, f"{n:02d}", 176, 238, "black", 78, "#fff3dc", align="c"); text(c, ep["title"], 286, 204 + sz * .20, "serif", sz, GOLD); text(c, f"第{n}集 · {SERIES}", 288, 288, "med", 36, "#d9c4a0")
+    return layer(f, W, 420)
+@functools.lru_cache(2)
+def tagimg(hhmm, past, colon):
+    def f(c): w = tw(SERIES, "serif", 34) + 44; rrect(c, 60, 10, w, 58, 10, fill(WOOD, .78)); rrect(c, 64, 14, w - 8, 50, 8, fill(GOLD, .5, stroke=2)); text(c, SERIES, 82, 51, "serif", 34, "#ffe9bd")
+    return layer(f, W, 80)
+def tally(c, y, n, t, a=1.0):
+    """thirty debts, one per episode, struck off one by one"""
+    for i in range(30):
+        x, yy = 135 + (i % 15) * 58, y + (i // 15) * 74; rrect(c, x - 21, yy - 26, 42, 52, 6, fill("#efe0bd" if i < n else "#4b382a", a)); u = 1 if i < n - 1 else ease((t - .5) / .3) if i == n - 1 else 0
+        if u: c.drawLine(x - 17, yy + 17, x - 17 + 34 * u, yy + 17 - 34 * u, fill("#a33226", a, stroke=7))
+def endcard(c, F, t):
+    n = F.n; c.drawPaint(fill("#0f0906")); glow(c, 540, 640, 760, "#ffb65a", .13); a = lambda d, k=.35: min(1, max(0, (t - d) / k))
+    if n == TOTAL: text(c, "账清了", 540, 700, "serif", 170, GOLD, a(.1, .8), align="c"); text(c, SERIES + " · 全剧终", 540, 830, "serifm", 60, "#e9dfd0", a(.6, .6), align="c"); tally(c, 1100, 30, t, a(.5)); return
+    nx = dsl.EPISODES[n + 1]; text(c, "下一集", 540, 420, "serifm", 60, "#d9c4a0", a(.1), align="c"); ls = E.balance(nx["title"], "serif", 132, 800); h = 170 * len(ls) + 90; board(c, 80, 480, 920, h)
+    for i, l in enumerate(ls): text(c, l, 540, 480 + 45 + 126 + i * 170, "serif", 132, GOLD, a(.3), align="c")
+    tally(c, 480 + h + 110, n, t, a(.5))
+    for i, l in enumerate(E.balance(F.ep["tease"], "serif", 62, 900)): text(c, l, 540, 480 + h + 340 + i * 88, "serif", 62, "#f4e8d2", a(.95), align="c")
+E.EPISODES, E.HERE, E.SERIES, E.FPS, E.INS, E.sound, E.label, E.titleimg, E.tagimg, E.endcard, E.AMBER = dsl.EPISODES, HERE, SERIES, 24, inserts.INS, sound, label, titleimg, tagimg, endcard, GOLD
+E.KEY = re.compile(r"(三块八|四块|陈皮|十七年|第[一二三四五六七八九十]+笔|三十笔账|账本|那本账|查账|秘方|房本|韩屹|苏记面馆|两百家|三百个碗|统一社会信用代码|八个字|脸面|三十万)")
+_clock = E.build
+def build(n):
+    """then=(name, seconds): cut to another clip that many seconds into the shot; several cuts: ((name, seconds), ..). (name, seconds, "insert", options) cuts to a drawn picture"""
+    F = _clock(n); F.clock = [(0, "00:00")]; F.clips = f"{HERE}/assets/acted/ep{n:02d}"; out = []
+    F.fx = [(t, "thump" if x == "tick" and t > F.end else x, g) for t, x, g in F.fx if not (x == "chime" and t > F.end)]          # the end card strikes off a debt instead of chiming like a train
+    for s in F.shots:
+        out.append(s); th = s["o"].get("then") or (); end = s["t"] + s["d"]; th = (th,) if th and isinstance(th[0], str) else th
+        for name, at, *x in th: out[-1]["d"] = s["t"] + at - out[-1]["t"]; out.append(dict(s, type=x[0] if x else "clip", name=name, t=s["t"] + at, d=end - s["t"] - at, o=x[1] if x else {}))
+    F.shots = out; return F
+def plan(n):
+    """clip name -> frames needed, rounded up to what the generator makes (4k + 1)"""
+    out = {}
+    for s in build(n).shots:
+        if s["type"] == "clip": f = int(s["d"] * E.FPS) + 3 + s["o"].get("start", 0); out[s["name"]] = max(out.get(s["name"], 0), -(-(f - 1) // 4) * 4 + 1)
+    return out
+if __name__ == "__main__":
+    import time
+    for n in [int(a) for a in sys.argv[2:]]:
+        if sys.argv[1] == "plan": p = plan(n); print(n, p, sum(p.values()))
+        else: t0 = time.time(); T = E.render(n, F=build(n), d=f"{HERE}/episodes"); print(f"ep{n:02d} {T:.1f}s in {time.time() - t0:.0f}s", flush=True)

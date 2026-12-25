@@ -10,6 +10,7 @@ Viewers get a puzzle to argue about in the comments: which rule is the lie, who 
 |---|---|
 | `episodes/ep01.mp4` … `ep30.mp4` | Finished videos: 1080×1920, 30 fps, H.264 + AAC, Chinese captions burned in |
 | `episodes/subtitles/` | Chinese and English `.srt` for every episode |
+| `acted/ep01.mp4`, `ep02.mp4` | The first two episodes as full drama: people move through real scenes (1080×1920, 24 fps), with subtitles in `acted/subtitles/`. Post these in place of the portrait versions |
 | `covers/ep01.jpg` … `ep30.jpg` | Cover images |
 | `posts.csv` | Per episode: caption with hashtags, a comment to pin, and Shorts title and description |
 
@@ -38,3 +39,5 @@ The screenplay is plain text in `story1.py` to `story3.py`. After `./setup.sh` i
 | `look.py`, `props.py`, `screens.py`, `film.py` | Train look, close-ups, screens, timeline |
 
 The cast does not exist, and no photo of a real person was used. Models, voices, fonts and licences are the same as in the main README. The story is fiction; episode 30 closes with the real mainland China emergency numbers 110 (police) and 120 (ambulance).
+
+`python -m lasttrain.acted film 1 2` builds the acted episodes from the clips in `assets/acted`. How the clips are made is in [`studio/acted`](../studio/acted/README.md).

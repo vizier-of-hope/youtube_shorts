@@ -14,7 +14,7 @@ EP(1, "七个人", "Seven People", "23:47", OLD[1]["tease"], OLD[1]["tease_en"],
  J("可我数了两遍。七个。", "But I counted twice. Seven."), FX("hit"), WAIT(.35),
  CL("ink"),
  J("字是手写的。墨，好像还没有干。", "The rules were written by hand. The ink still looked wet."),
- CL("board"),
+ CL("arrive", then=("board", 1.7)),
  J("二十三点四十七分。七号线，末班车。", "11:47 p.m. Line 7. The last train."), FX("steps"),
  CL("walkin"), FX("doors"),
  J("车门，在我身后关上了。", "The doors closed behind me."),
@@ -22,14 +22,14 @@ EP(1, "七个人", "Seven People", "23:47", OLD[1]["tease"], OLD[1]["tease_en"],
  G("喂？喂？什么破地铁，没信号！", "Hello? Hello? No signal down here!", hold=1),
  CL("tao_live"),
  T("家人们，末班车，好空哦。", "Hey everyone! Last train. So empty.", hold=1),
- CL("taobei"),
+ CL("taobei", then=("bei", 1.6)),
  T("桃子今晚，带你们坐末班车。", "Peach is taking you on the last train tonight.", hold=1),
  B("别拍我。", "Don't film me.", hold=1),
  CL("doze"),
  J("一个穿制服的老人，靠着门打瞌睡。", "An old man in uniform was dozing by the door."),
  CL("seven2"),
  J("奇怪的是，他们谁也不看谁。", "The odd thing was, none of them would look at each other."),
- CL("stare", start=4, speed=.85),
+ CL("stare"),
  J("像是，早就约好了一样。", "As if they had agreed on it beforehand."),
  CL("sit"),
  D("姑娘，这么晚，一个人？", "Out alone this late, miss?", hold=1),
@@ -37,22 +37,28 @@ EP(1, "七个人", "Seven People", "23:47", OLD[1]["tease"], OLD[1]["tease_en"],
  J("我点点头。这趟车，我等了很久。", "I nodded. I'd waited a long time for this train."),
  CL("touch"),
  D("别怕。一会儿，就到站了。", "Don't be afraid. We'll be there soon.", hold=1),
- SC("pass"), FX("rush"),
+ CL("pass"), FX("rush"),
  J("第一站到了。车，没有减速。", "We reached the first station. The train didn't slow down."),
  CL("window"), MU("tense"),
  Z("哎？怎么不停啊？", "Hey, why aren't we stopping?", hold=1),
- CL("lurch"), FX("rush"),
+ CL("pass2", then=("lurch", 1.55)), FX("rush"),
  J("第二站，也没有停。第三站，也没有。", "It didn't stop at the second station. Or the third."),
  CL("pound2"), FX("bang"), WAIT(.55), FX("bang"), WAIT(.65),
  CL("pound"),
  G("司机！停车！我要下车！", "Driver! Stop the train! Let me off!", hold=1), FX("bang"),
- IN("speaker"), FX("chime"), WAIT(.3),
+ CL("speaker"), FX("chime"), WAIT(.3),
  PA("本次列车，不停靠任何车站。", "This train will not stop at any station."), FX("hit"),
- CL("group"),
+ CL("group", then=("yuup", 2.0)),
  PA("请各位乘客，遵守守则。", "Passengers, please follow the rules."), WAIT(.3),
 ], mood="mystery")
 
-def build(n): F = film.build(n); F.clips = f"{film.HERE}/assets/acted/ep{n:02d}"; return F
+def build(n):
+    """then=(name, seconds): cut to another clip that many seconds into the shot"""
+    F = film.build(n); F.clips = f"{film.HERE}/assets/acted/ep{n:02d}"; L = []
+    for s in F.shots:
+        L.append(s); th = s["o"].get("then")
+        if th: L.append(dict(s, name=th[0], t=s["t"] + th[1], d=s["d"] - th[1], o={})); s["d"] = th[1]
+    F.shots = L; return F
 def plan(n):
     """clip name -> frames needed, rounded up to what the generator makes (4k + 1)"""
     out = {}

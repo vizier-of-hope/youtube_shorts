@@ -151,7 +151,7 @@ def bigword(c, t, o): c.drawPaint(fill("#050708")); z = 1.25 - .25 * ease(t / .1
 @functools.lru_cache(2)
 def footage(path):
     """every frame of an acted shot"""
-    w, h = 1080, 1920; raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}", "-f", "rawvideo", "-pix_fmt", "rgba", "-"], capture_output=True).stdout
+    w, h = 1080, 1920; raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},unsharp=5:5:0.45:5:5:0", "-f", "rawvideo", "-pix_fmt", "rgba", "-"], capture_output=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(-1, h, w, 4)
 def clip(c, F, s, lt):
     A = footage(f"{F.clips}/{s['name']}.mp4"); a0 = s["o"].get("start", max(0, min(6, len(A) - 1 - int(s["d"] * FPS))))          # the first frames of a clip are duller than the rest

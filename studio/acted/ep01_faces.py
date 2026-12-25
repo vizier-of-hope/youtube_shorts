@@ -1,17 +1,14 @@
+"""v2jobs.py [NAME..] : queue the clean-up + cast-face jobs for the new start pictures (all if no names)"""
 import json,sys
-S="/home/user/youtube_shorts/build/work/"; P=json.load(open(S+"wan/p2.json"))
+S="/home/user/youtube_shorts/build/work/"; B="cinematic film still, photorealistic, film grain, natural colours, "
+P={**json.load(open(S+"wan/h1.json")),**json.load(open(S+"wan/h1c.json")),**json.load(open(S+"wan/h2.json"))}
 D=dict(
- sit=("F_sit_2",[["shen",.36,.44,.34,"profile, leaning in, soft smile, lips slightly parted, speaking",.5],["yu",.75,.425,.34,"three quarter view, wary, looking at the person beside her",.5]]),
- touch=("F_touch_1",[["shen",.335,.30,.42,"profile, looking down kindly",.5],["yu",.74,.335,.38,"three quarter view, looking down, uneasy",.5]]),
- taobei=("F_taobei_1",[["tao",.36,.46,.42,"three quarter view, cheerful smile, looking at a phone",.5],["bei",.80,.39,.42,"profile, annoyed, turning away, mouth closed",.55]]),
- pound=("F_pound_4",[["gu",.63,.28,.38,"shouting furiously, mouth open",.5]]),
- pound2=("F_pound_3",[["gu",.58,.27,.36,"three quarter view, shouting furiously, mouth open",.5]]),
- phone=("F_phone_2",[["gu",.60,.24,.34,"looking up at his phone, annoyed, clean shaven",.55]]),
- window=("F_window_1",[["zhou",.72,.345,.55,"three quarter view, alarmed, staring, grey buzz cut, no moustache",.6]]),
- ink=("F_ink_2",[["yu",.50,.31,.55,"profile, looking down, uneasy",.45]]),
- group=("F_group_1",[["tao",.09,.42,.32,"looking up, frightened",.5],["gu",.28,.30,.32,"looking up, tense",.5],["shen",.56,.41,.32,"looking up, tense",.5],["zhou",.83,.27,.36,"looking up, frightened, no moustache",.55]]),
- lurch=("F_lurch_5",[["tao",.255,.455,.26,"frightened, mouth open",.5],["gu",.54,.355,.26,"shocked",.5],["bei",.77,.38,.28,"frightened, yellow hood up",.6]]),
- seven2=("F_seven2_1",[["bei",.30,.44,.34,"profile, head down, tired",.5],["tao",.51,.48,.28,"three quarter view, looking down",.5],["zhou",.815,.45,.30,"looking down, tired, no moustache",.55]]))
-for i,(n,(f,fc)) in enumerate(D.items()):
-    b=P["F_"+n.rstrip("2") if "F_"+n not in P else "F_"+n].replace("Cinematic thriller film, realistic.","").strip()
-    json.dump(dict(p="cinematic film still, photorealistic, film grain, "+b[:330],init=S+f"wan/ff/{f}.png",w=768,h=1344,steps=8,strength=.36,seed=3,prio=i*.01,faces=fc),open(S+f"t2/q/r_{n}.json","w"))
+ yuup=("F_yuup_11","F_yuup",.28,[["yu",.63,.30,.62,"three quarter view from below, looking up, tense, lips closed",.42]]),
+ bei=("F_bei_11","F_bei",.28,[["bei",.51,.40,.52,"looking sideways, annoyed, mouth closed",.5]]),
+ window=("F_window2_1","F_window2",.28,[["zhou",.76,.375,.56,"profile, staring out of the window, worried, stubble, no moustache",.58]]),
+ tao2=("F_tao2_1","F_tao2",.28,[["tao",.66,.36,.50,"profile, smiling brightly, looking at a phone",.45]]),
+ seven2=("F_seven3_1","F_seven3",.28,[["bei",.32,.445,.30,"head down, eyes lowered, tired",.45],["tao",.65,.44,.28,"head down, looking down",.45],["zhou",.86,.42,.27,"profile, looking away, tired, stubble",.5]]),
+ seven=("F_seven4_1","F_seven4",.28,[["bei",.13,.49,.24,"head down, tired, serious",.45],["tao",.30,.455,.22,"looking down, serious",.45],["qin",.92,.41,.26,"looking down, tired, navy cap",.45],["gu",.785,.385,.17,"serious, looking away",.45],["zhou",.70,.365,.15,"serious, looking down",.45]]),
+ board=("F_board2_11","F_board2",.24,[]), arrive=("F_arrive_11","F_arrive",.24,[]))
+for i,(n,(f,b,st,fc)) in enumerate(D.items()):
+    if len(sys.argv)<2 or n in sys.argv[1:]: json.dump(dict(p=B+P[b].replace("Realistic film still.","")[:330],init=S+f"wan/ff2/{f}.png",w=768,h=1392,steps=8,strength=st,seed=3,prio=i*.01,faces=fc),open(S+f"t2/q/v2_{n}.json","w"))

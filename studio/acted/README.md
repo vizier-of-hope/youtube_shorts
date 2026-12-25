@@ -1,0 +1,30 @@
+# How the acted episodes are made
+
+The portrait version of 末班车守则 is in `lasttrain/episodes`. The acted version, where people move through real scenes, goes in `lasttrain/acted`.
+
+Working files go in `build/work` (not in git). Only one big program fits in memory at a time: stop `gen8.py` before starting `faces.py` or `enc.py`.
+
+1. **Directions.** One or two sentences per shot: who, where, what they do (`directions/ep01.json`). `enc.py FILE.json` turns them into what the video model reads.
+2. **Staging.** `gen8.py` films nine frames of each shot from text alone, at 704x1280 (directions starting with `F_`). Make two takes and pick one.
+3. **Pictures.** `faces.py` cleans the picked frame and redraws each face as the right cast member (`ep01_faces.py`). Then look for garbled signs, stickers and logos and paint them out with `unsign.py`; `spots.py` removes specks from skin. The results are in `start/`.
+4. **Rehearsal.** `ep01_clips.py daily` films every shot small (480x832) from its start picture, about 5 minutes a clip. Look at each with `strip.py` and `look.py` and try another seed or simpler words when hands, faces or doors go wrong.
+5. **Filming.** `ep01_clips.py final NAME:SEED ..` enlarges an approved rehearsal and films the last step at 704x1280, about 10 minutes a clip. The action stays the same; faces, hands and cloth become sharp.
+6. **Faces.** The quick decoder that turns the model's output into pictures smears a face for a few frames whenever the head moves. `fullface.py SHOT ..` develops just the face windows (`directions/ep01_faces.json`) again with the full decoder, 5 to 15 minutes a shot, and `blend.py SHOT ..` blends them in. Check a take at full size over eight consecutive frames of the busiest movement; single frames hide this fault (`busy.py` finds and shows them, `grid.py` helps to place the windows). Never run it beside `gen8.py`: they slow each other down four times. If cloth or limbs come apart in the rehearsal too, the full decoder cannot help; film again from a closer picture.
+7. **Retouching.** Small slips are quicker to fix than to film again. `vfix.py` repairs garbled signs, draws the emergency-handle notice and turns a moustache back into skin; it makes the repair once and lets it follow the camera (`directions/ep02_signs.json`). `ep02_fixes/` holds episode 2's blackout and its one-off repairs. `ep01_fixes/` has the ones for episode 1: a handbag that turned brown, a moustache on a clean-shaven man, a dark tuft behind a cap, an uneven loudspeaker grille.
+8. **Takes.** `need.py 1` lists how many frames each shot lasts in the edit, and `ready.py` cuts the chosen takes (`directions/ep01_takes.json`) to that length into `lasttrain/assets/acted/ep01`. It starts at frame 8, because the first frames are still the softer start picture, and hides the few missing frames at the stillest moments. Do not shrink the takes: that made the first version soft.
+9. **Episode.** `python -m lasttrain.acted plan 1` says how many frames each shot needs (film 5 or more extra); `python -m lasttrain.acted film 1` builds it.
+10. **Last look.** `glitch.py` lists frames that differ from both neighbours, which finds one-frame faults. Look at the first few it names; passing lights and camera shakes are normal.
+
+`gen8.py` runs the video model in 8 bit (`wq.py`), four times faster on processors without 16-bit matrix units. `balance.py` measures the numbers it needs (`sm.pt`) once. `gen.py` is the older 16-bit version for processors that have those units.
+
+The train rushing past a station (`passby.py`) is not filmed by the model, which smears fast sideways movement. It is a staged carriage picture with a platform picture moved behind the glass, with motion blur.
+
+What to write in a direction:
+
+- One simple, calm action. Say that hands and arms stay where they are, or they melt.
+- Say what the face does ("serious, lips closed"), or people smile.
+- "Steady even white light, still camera". Words like "flicker" make the whole picture flash red.
+- "Natural colours, soft contrast, sharp detail, realistic film", not "cinematic thriller".
+- "Bare fist", not "hammers", or a hammer appears. "Plain black phone", or a brand logo appears.
+
+Models: FastWan2.2-TI2V-5B-FullAttn (Apache 2.0), umt5-xxl (Apache 2.0), taew2_2 decoder (MIT), RealVisXL Lightning with IP-Adapter for faces.

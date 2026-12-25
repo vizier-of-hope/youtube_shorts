@@ -127,12 +127,14 @@ def st(buf, x, at, g=1, pan=0.0):
     if n < len(x): buf[: len(x) - n] += x[n:][: len(buf)] * g          # wrap so the loop is seamless
 def wetst(b, wet, **k):
     n = len(b); y = np.concatenate([b, b]); return np.stack([verb(y[:, c], wet, seed=11 + c, **k) for c in (0, 1)], 1)[n:]
+EXTRA = {}          # moods of other series: name -> function returning a seamless stereo loop
 @functools.lru_cache(None)
 def score(mood):
     """~30 s seamless loops; the two-note 23:59 motif (E–B) is hidden in most of them"""
     p = os.path.join(ROOT, "build", "score", mood + ".npy")
     if os.path.exists(p): return np.load(p)
-    if mood == "mystery":
+    if mood in EXTRA: b = EXTRA[mood]()
+    elif mood == "mystery":
         bt = 60 / 66; b = np.zeros((int(32 * bt * SR), 2))
         for i, ch in enumerate([(45, 57, 60, 64), (41, 53, 60, 65), (38, 53, 57, 62), (40, 52, 56, 64)]): st(b, pad(ch, 9 * bt, 700, 2), i * 8 * bt, .50)
         for i, (m, at) in enumerate([(76, 0), (71, 1), (69, 2.5), (64, 4), (72, 8), (76, 9.5), (77, 10.5), (69, 12), (74, 16), (69, 17), (65, 18.5), (76, 20), (76, 24), (71, 25), (68, 26.5), (64, 28), (71, 30)]): st(b, piano(m, 3.4, .42), at * bt, .5, .25 * (-1) ** i)

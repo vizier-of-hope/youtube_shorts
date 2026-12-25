@@ -1,0 +1,281 @@
+{
+ "tao_read": [
+  0,
+  [
+   [
+    "tao",
+    0.53,
+    0.345,
+    0.62,
+    "puzzled, uneasy frown, looking into the camera, lips closed",
+    0.45
+   ]
+  ]
+ ],
+ "zhou_read": [
+  0,
+  [
+   [
+    "zhou",
+    0.51,
+    0.25,
+    0.8,
+    "narrowed eyes, worried, clean-shaven, no moustache, lips closed",
+    0.5
+   ]
+  ]
+ ],
+ "yu_end": [
+  0,
+  [
+   [
+    "yu",
+    0.6,
+    0.32,
+    0.68,
+    "terrified, wide eyes, lips closed, hair pulled back tight, bare forehead, no bangs",
+    0.58
+   ]
+  ]
+ ],
+ "qin_smile": [
+  0,
+  [
+   [
+    "qin",
+    0.64,
+    0.29,
+    0.66,
+    "gentle warm closed smile, plain dark navy cap without badge",
+    0.42
+   ]
+  ]
+ ],
+ "qin_up": [
+  0,
+  [
+   [
+    "qin",
+    0.66,
+    0.26,
+    0.56,
+    "calm, firm, lips closed, plain dark navy cap without badge",
+    0.45
+   ]
+  ]
+ ],
+ "tao_read2": [
+  0,
+  [
+   [
+    "yu",
+    0.47,
+    0.35,
+    0.46,
+    "profile facing left, serious, lips closed",
+    0.45
+   ],
+   [
+    "tao",
+    0.72,
+    0.43,
+    0.56,
+    "profile facing left, looking at a wall, uneasy, lips closed",
+    0.45
+   ]
+  ]
+ ],
+ "hush": [
+  0,
+  [
+   [
+    "gu",
+    0.17,
+    0.23,
+    0.42,
+    "looking to the right, tense, lips closed",
+    0.42
+   ],
+   [
+    "shen",
+    0.4,
+    0.395,
+    0.32,
+    "serious, lips closed, looking to the right",
+    0.45
+   ],
+   [
+    "bei",
+    0.61,
+    0.345,
+    0.32,
+    "serious, worried, lips closed",
+    0.45
+   ]
+  ]
+ ],
+ "yu_lean": [
+  0,
+  [
+   [
+    "yu",
+    0.38,
+    0.34,
+    0.62,
+    "profile facing left, eyes narrowed, lips closed",
+    0.42
+   ]
+  ]
+ ],
+ "bei_ask": [
+  0,
+  [
+   [
+    "bei",
+    0.53,
+    0.36,
+    0.85,
+    "frightened, lips slightly open",
+    0.45
+   ]
+  ]
+ ],
+ "gu_rage": [
+  0,
+  [
+   [
+    "gu",
+    0.56,
+    0.26,
+    0.46,
+    "shouting furiously, mouth wide open, teeth visible",
+    0.45
+   ]
+  ]
+ ],
+ "gu_stuck": [
+  0,
+  [
+   [
+    "gu",
+    0.68,
+    0.26,
+    0.56,
+    "three quarter view, looking around, confused, lips closed",
+    0.48
+   ]
+  ]
+ ],
+ "qin_torch": [
+  0,
+  [
+   [
+    "qin",
+    0.6,
+    0.325,
+    0.4,
+    "three quarter view facing left, serious, lips closed, plain dark navy cap without badge",
+    0.45
+   ]
+  ]
+ ],
+ "shen_warn": [
+  0,
+  [
+   [
+    "shen",
+    0.24,
+    0.33,
+    0.5,
+    "profile facing right, worried, lips closed",
+    0.45
+   ],
+   [
+    "qin",
+    0.78,
+    0.24,
+    0.44,
+    "profile facing left, listening calmly, lips closed, plain dark navy cap without badge",
+    0.42
+   ]
+  ]
+ ],
+ "yu_watch": [
+  0,
+  [
+   [
+    "yu",
+    0.55,
+    0.35,
+    0.5,
+    "three quarter view facing left, worried, lips closed",
+    0.45
+   ]
+  ]
+ ],
+ "cap_hand": [
+  0,
+  [
+   [
+    "yu",
+    0.49,
+    0.33,
+    0.38,
+    "looking down, shocked, lips closed",
+    0.5
+   ]
+  ]
+ ],
+ "tao_scream": [
+  0,
+  [
+   [
+    "tao",
+    0.54,
+    0.42,
+    0.8,
+    "terrified, screaming, mouth open",
+    0.42
+   ]
+  ]
+ ],
+ "c_shen": [
+  0,
+  [
+   [
+    "shen",
+    0.5,
+    0.3,
+    0.44,
+    "looking down, tense, lips closed",
+    0.45
+   ]
+  ]
+ ],
+ "c_zhou": [
+  0,
+  [
+   [
+    "zhou",
+    0.56,
+    0.285,
+    0.44,
+    "shocked, staring, clean-shaven, no moustache, lips closed",
+    0.5
+   ]
+  ]
+ ],
+ "c_gu": [
+  0,
+  [
+   [
+    "gu",
+    0.53,
+    0.25,
+    0.4,
+    "pale, afraid, staring, lips closed",
+    0.45
+   ]
+  ]
+ ]
+}

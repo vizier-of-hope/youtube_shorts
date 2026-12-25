@@ -22,6 +22,7 @@ CAST = {
 }
 PUNCT = {"，": ", ", "。": ". ", "！": "! ", "？": "? ", "、": ", ", "：": ": ", "；": "; ", "……": "… ", "…": "… ", "—": "— "}
 SAY = [("23:59", "二十三点五十九分"), ("23:58", "二十三点五十八分"), ("30", "三十"), ("\n", "，")]
+MODEL = "kokoro.onnx"          # 8-bit; 末班车守则 uses the full-precision file
 _g2p = _sess = _vocab = None
 
 def _load(threads=1):
@@ -33,7 +34,7 @@ def _load(threads=1):
     _g2p = zh.ZHG2P()
     _vocab = json.load(open(f"{MODELS}/kokoro_config.json"))["vocab"]
     so = ort.SessionOptions(); so.intra_op_num_threads = threads
-    _sess = ort.InferenceSession(f"{MODELS}/kokoro.onnx", so)
+    _sess = ort.InferenceSession(f"{MODELS}/{MODEL}", so)
 
 def _style(mix, n):
     return sum(w * np.fromfile(f"{MODELS}/voices/{v}.bin", dtype=np.float32).reshape(-1, 256)[min(n, 509)] for v, w in mix.items())

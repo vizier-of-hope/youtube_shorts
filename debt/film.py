@@ -40,7 +40,7 @@ def endcard(c, F, t):
     tally(c, 480 + h + 110, n, t, a(.5))
     for i, l in enumerate(E.balance(F.ep["tease"], "serif", 62, 900)): text(c, l, 540, 480 + h + 340 + i * 88, "serif", 62, "#f4e8d2", a(.95), align="c")
 E.EPISODES, E.HERE, E.SERIES, E.FPS, E.INS, E.sound, E.label, E.titleimg, E.tagimg, E.endcard, E.AMBER = dsl.EPISODES, HERE, SERIES, 24, inserts.INS, sound, label, titleimg, tagimg, endcard, GOLD
-E.KEY = re.compile(r"(三块八|四块|陈皮|十七年|第[一二三四五六七八九十]+笔|三十笔账|账本|那本账|查账|秘方|房本|韩屹|苏记面馆|两百家|三百个碗|统一社会信用代码|八个字|脸面|三十万)")
+E.KEY = re.compile(r"(第[一二三四五六七八九十]+笔|二十九[个碗味笔]+|统一社会信用代码|八万[块]?|十二个座位|账，?对了|别告诉他爸|不是你放的|账，?清了|三百个碗|没有放火|电炉子?|断的?电|停电通知|手术费?|东门市场|一句实话|苏记面馆|三十笔账|两百家|三块八|五千万|我儿子|逃出来|罗桂兰|三十万|那面墙|同一天|十七年|不是棠|苏长庚|八点半|封口费|着的火|小年夜|是冷的|三钱八|贺文昌|一碗面|一辈子|没穿鞋|我在场|八个字|锁着的|五十万|你儿子|那本账|五百万|香精|裁掉|腰上|真相|棉鞋|顺序|九点|六点|四块|签字|失火|秘方|荜拨|实话|老姜|朝北|大门|脸面|铁链|陈皮|是汤|伪造|着火|账本|锤子|钥匙|房本|韩屹|直播|三天|空的|苏晨|证据|方晴|查账|疤|汤|盐)")
 _clock = E.build
 def build(n):
     """then=(name, seconds): cut to another clip that many seconds into the shot; several cuts: ((name, seconds), ..). (name, seconds, "insert", options) cuts to a drawn picture"""

@@ -53,7 +53,7 @@ def build(n):
     for s in out:          # a picture that comes back often was filmed more than once: another episode, another take
         if s["type"] == "clip":
             k = VARIANTS.get(s["name"], 1)
-            if k > 1 and n > 1: v = (n + seen.get(s["name"], 0)) % k; seen[s["name"]] = seen.get(s["name"], 0) + 1; s["name"] += str(v + 1) if v else ""
+            if k > 1 and n > 1: v = (n + seen.get(s["name"], 0)) % k; seen[s["name"]] = seen.get(s["name"], 0) + 1; s["name"] += str(v + 1) if v and any(os.path.exists(f"{d}/{s['name']}{v + 1}.mp4") for d in (F.clips, f"{HERE}/assets/acted/shared")) else ""          # a second take that is not filmed yet: the first one stands in
             if v_start(s): s["o"] = dict(s["o"], start=0)
             s["clip"] = s["name"]
             if not os.path.exists(f"{F.clips}/{s['name']}.mp4") and os.path.exists(f"{HERE}/assets/acted/shared/{s['name']}.mp4"): s["name"] = f"../shared/{s['name']}"

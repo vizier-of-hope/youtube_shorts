@@ -14,7 +14,7 @@ EP(1, "没人要的账本", "The Ledger Nobody Wanted", "他来还账。还的�
  L("建业，她可是你亲侄女！", "Jianye, she's your own niece!", hold=1),
  CL("uncle_lean"),
  U("她会做面吗？", "Can she even cook noodles?", hold=1),
- CL("su_look"),
+ CL("su_look"), WAIT(.25),
  S("不会。但我会查账。", "No. But I'm an auditor.", hold=1), FX("hit"), WAIT(.45),
  CL("leave", then=("lu_look", 2.2)),
  M("丫头，早点关门，省电。", "Close up early, girl. Save the electricity.", hold=1), FX("signoff"), WAIT(1.0),

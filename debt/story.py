@@ -78,7 +78,7 @@ EP(2, "老板来洗碗", "The Boss Washes the Dishes", "一张三十万的欠条
  L("那年，他也是这么洗的。", "He washed them just like that, that year too.", hold=1),
  CL("queue"),
  V("第二天，队排到了街口。", "The next day the queue reached the corner."),
- CL("unc_tea"), FX("glass"),
+ CL("unc_tea"), FX("hit"),
  U("他怎么会在那儿？！那本破账，到底写了什么？", "What is he doing there?! What's written in that old ledger?", hold=1),
  CL("su_led"), MU("d_home"), FX("scratch"),
  S("韩总，账清了。", "Mr Han, your debt is cleared.", hold=1),

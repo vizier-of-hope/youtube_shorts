@@ -6,11 +6,11 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from engine.gfx import *
 from engine.scenes import vig
 import lasttrain.film
-from debt import dsl, inserts, voices, sound, story
+from debt import dsl, inserts, papers, voices, sound, story
 HERE = os.path.dirname(os.path.abspath(__file__)); SERIES = "第三十笔账"; TOTAL = 30; GOLD = "#f2c14e"; WOOD = "#24140c"
 _s = importlib.util.spec_from_file_location("debt.engine", lasttrain.film.__file__); E = importlib.util.module_from_spec(_s); _s.loader.exec_module(E)          # a second copy of the engine, so both series can be loaded at once
 
-LABEL = dict(su="苏棠", lu="陆小舟", han="韩屹", luo="罗婶", unc="叔叔", ma="马师傅", guest="客人")
+LABEL = dict(su="苏棠", lu="陆小舟", han="韩屹", luo="罗婶", unc="叔叔", ma="马师傅", guest="客人", guest2="街坊", fang="方晴", he="贺文昌", ding="丁伯", dad="苏长庚", chen="苏晨", kid="孩子", cop="警察")
 def label(who, n): return "外卖骑手" if who == "lu" and n < 5 else LABEL[who]
 
 def board(c, x, y, w, h):
@@ -49,12 +49,24 @@ def build(n):
     for s in F.shots:
         out.append(s); th = s["o"].get("then") or (); end = s["t"] + s["d"]; th = (th,) if th and isinstance(th[0], str) else th
         for name, at, *x in th: out[-1]["d"] = s["t"] + at - out[-1]["t"]; out.append(dict(s, type=x[0] if x else "clip", name=name, t=s["t"] + at, d=end - s["t"] - at, o=x[1] if x else {}))
+    seen = {}
+    for s in out:          # a picture that comes back often was filmed more than once: another episode, another take
+        if s["type"] == "clip":
+            k = VARIANTS.get(s["name"], 1)
+            if k > 1 and n > 1: v = (n + seen.get(s["name"], 0)) % k; seen[s["name"]] = seen.get(s["name"], 0) + 1; s["name"] += str(v + 1) if v else ""
+            if v_start(s): s["o"] = dict(s["o"], start=0)
+            s["clip"] = s["name"]
+            if not os.path.exists(f"{F.clips}/{s['name']}.mp4") and os.path.exists(f"{HERE}/assets/acted/shared/{s['name']}.mp4"): s["name"] = f"../shared/{s['name']}"
     F.shots = out; return F
+VARIANTS = dict(su_say=3, su_firm=3, su_hear=2, su_tear=2, su_smile=2, su_shock=2, su_led=2, lu_say=2, lu_serious=3, lu_smile=2, luo_say=2, luo_tear=2, luo_hear=2, unc_smile=2, han_say=2, fang_say=2)
+def v_start(s):
+    """a second look at the same picture starts later in it, unless it is another take anyway"""
+    return VARIANTS.get(s["name"].rstrip("0123456789"), 1) > 1 and s["o"].get("start")
 def plan(n):
     """clip name -> frames needed, rounded up to what the generator makes (4k + 1)"""
     out = {}
     for s in build(n).shots:
-        if s["type"] == "clip": f = int(s["d"] * E.FPS) + 3 + s["o"].get("start", 0); out[s["name"]] = max(out.get(s["name"], 0), -(-(f - 1) // 4) * 4 + 1)
+        if s["type"] == "clip": f = int(s["d"] * E.FPS) + 3 + s["o"].get("start", 0); out[s["clip"]] = max(out.get(s["clip"], 0), -(-(f - 1) // 4) * 4 + 1)
     return out
 if __name__ == "__main__":
     import time

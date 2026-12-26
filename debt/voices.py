@@ -7,4 +7,12 @@ tts.CAST.update(
     luo=({"zf_xiaoni": .6, "zf_xiaobei": .4}, 0.95, 0.88),
     unc=({"zm_yunxia": .4, "zm_yunjian": .6}, 1.02, 1.0),
     ma=({"zm_yunjian": 1}, 1.0, 0.86),
-    guest=({"zm_yunxia": 1}, 1.02, 0.95))
+    guest=({"zm_yunxia": 1}, 1.02, 0.95),
+    guest2=({"zf_xiaoni": .7, "zf_xiaoyi": .3}, 1.03, 0.94),
+    fang=({"zf_xiaoxiao": .6, "zf_xiaoni": .4}, 0.90, 0.93),
+    he=({"zm_yunyang": .8, "zm_yunjian": .2}, 0.80, 0.86),
+    ding=({"zm_yunjian": .6, "zm_yunyang": .4}, 0.82, 0.92),
+    dad=({"zm_yunjian": .5, "zm_yunxi": .5}, 0.86, 0.92),
+    chen=({"zm_yunxi": 1}, 0.97, 1.0),
+    kid=({"zf_xiaoyi": 1}, 0.95, 1.16),
+    cop=({"zm_yunyang": 1}, 1.0, 0.95))

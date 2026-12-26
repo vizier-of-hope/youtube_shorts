@@ -37,7 +37,7 @@ EP(1, "没人要的账本", "The Ledger Nobody Wanted", "他来还账。还的�
  S("你好，我姓苏。苏记面馆的苏。", "Hello. My name is Su. As in Su's Noodles.", hold=1),
  CL("han_call"),
  H("这个号码，我留了十七年。", "I've kept this number for seventeen years.", hold=1),
- CL("han_run"), FX("steps"),
+ CL("han_run", then=("su_call", 1.25, "clip", dict(start=44))), FX("steps"),
  H("别关门。我来还账。", "Don't close. I'm coming to pay.", hold=1),
  CL("luo_lock", then=("su_end", 1.5)), FX("lockclose"), WAIT(.15),
  H("还有，别让任何人，看见那本账。", "And don't let anyone see that ledger.", hold=1, phone=1), FX("boom"), WAIT(.5),

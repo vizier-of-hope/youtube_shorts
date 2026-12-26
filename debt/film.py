@@ -44,7 +44,7 @@ E.KEY = re.compile(r"(第[一二三四五六七八九十]+笔|二十九[个碗�
 _clock = E.build
 def build(n):
     """then=(name, seconds): cut to another clip that many seconds into the shot; several cuts: ((name, seconds), ..). (name, seconds, "insert", options) cuts to a drawn picture"""
-    F = _clock(n); F.clock = [(0, "00:00")]; F.clips = f"{HERE}/assets/acted/ep{n:02d}"; out = []
+    F = _clock(n); F.clock = [(0, "00:00")]; F.clips = f"{HERE}/assets/acted/ep{n:02d}"; F.clips = F.clips if os.path.isdir(F.clips) else f"{HERE}/assets/acted/shared"; out = []
     F.fx = [(t, "thump" if x == "tick" and t > F.end else x, g) for t, x, g in F.fx if not (x == "chime" and t > F.end)]          # the end card strikes off a debt instead of chiming like a train
     for s in F.shots:
         out.append(s); th = s["o"].get("then") or (); end = s["t"] + s["d"]; th = (th,) if th and isinstance(th[0], str) else th

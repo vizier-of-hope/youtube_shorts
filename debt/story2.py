@@ -343,6 +343,7 @@ EP(17, "八万块", "Eighty Thousand", "第三十笔账，欠债的人，会是�
  V("第二天，店里，一个人都没有。", "The next day, not one customer came."),
  IN("liar"), FX("thump"),
  V("门上，贴了两个字。", "On the door, someone had stuck two characters."),
+ V("我一个人，擦了一下午，也没擦掉。", "I scrubbed at it all afternoon. It wouldn't come off."),
  CL("luo_say"),
  L("他不是那种人！他不是！", "He wasn't like that! He wasn't!", hold=1),
  CL("lu_serious"),
@@ -368,7 +369,7 @@ EP(17, "八万块", "Eighty Thousand", "第三十笔账，欠债的人，会是�
 ])
 
 EP(18, "疤", "The Scar", "罗婶说：火，是我放的。", "Luo says: I started the fire.", [
- CL("roof"),
+ CL("roof", then=("su_roof", 2.2)),
  V("我胸口有一道疤。我爸说，是小时候摔的。", "I have a scar on my chest. My father said I fell when I was little."),
  IN("bill"), FX("paper"),
  V("那是心脏手术。八万块。", "It was heart surgery. Eighty thousand yuan."),
@@ -393,6 +394,7 @@ EP(18, "疤", "The Scar", "罗婶说：火，是我放的。", "Luo says: I star
  X("他只是，没救下自己。", "He just couldn't save himself.", hold=1), FX("heart"),
  CL("dawn"), MU("d_home"),
  V("那晚，他陪我，坐到天亮。", "He sat with me that night until it got light."),
+ CL("su_roof2"),
  V("他的外套，一直在我身上。", "I was wearing his jacket the whole time."),
  CL("su_roof2", start=30),
  S("第三十笔账。原来欠债的人，是我。", "The thirtieth debt. So the one who owes it is me.", hold=1),

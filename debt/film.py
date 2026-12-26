@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from engine.gfx import *
 from engine.scenes import vig
 import lasttrain.film
-from debt import dsl, inserts, papers, voices, sound, story
+from debt import dsl, inserts, papers, shots, voices, sound, story
 HERE = os.path.dirname(os.path.abspath(__file__)); SERIES = "第三十笔账"; TOTAL = 30; GOLD = "#f2c14e"; WOOD = "#24140c"
 _s = importlib.util.spec_from_file_location("debt.engine", lasttrain.film.__file__); E = importlib.util.module_from_spec(_s); _s.loader.exec_module(E)          # a second copy of the engine, so both series can be loaded at once
 
@@ -57,7 +57,25 @@ def build(n):
             if v_start(s): s["o"] = dict(s["o"], start=0)
             s["clip"] = s["name"]
             if not os.path.exists(f"{F.clips}/{s['name']}.mp4") and os.path.exists(f"{HERE}/assets/acted/shared/{s['name']}.mp4"): s["name"] = f"../shared/{s['name']}"
-    F.shots = out; return F
+    F.shots = [q for s in out for q in (angles(F, s) if n > 1 else [s])]; return F
+LONG, TAKE = 88, 72
+def angles(F, s):
+    """a line longer than one take is cut like an editor would: the same moment again from closer, the cut between two captions"""
+    f = int(s["d"] * E.FPS); o = s["o"]
+    if s["type"] != "clip" or f + o.get("start", 0) <= LONG or s["clip"] in WIDE: return [s]
+    k = -(-f // (TAKE - 2)); cuts = [s["t"]]
+    for i in range(1, k): w = s["t"] + s["d"] * i / k; c = [a for a, *_ in F.caps if abs(a - w) < .7 and w - cuts[-1] > 1]; cuts.append(min(c, key=lambda a: abs(a - w)) if c and k == 2 else w)
+    cuts.append(s["t"] + s["d"]); out = []
+    for i in range(k): d = cuts[i + 1] - cuts[i]; q = int(d * E.FPS) + 2; out.append(dict(s, t=cuts[i], d=d, o=dict(o, start=max(0, TAKE - q) if i % 2 else 0, zoom=1.24 if i % 2 else 1)))
+    return out
+WIDE = {n for n, x in shots.SHOTS.items() if not x[2]}          # places and crowds: there is nobody to cut closer to
+FOCUS = {}          # clip -> centre of the face in it, for the closer cut; 540, 700 if it is not listed
+_clip = E.clip
+def clip(c, F, s, lt):
+    z = s["o"].get("zoom", 1)
+    if z == 1: return _clip(c, F, s, lt)
+    x, y = FOCUS.get(s["clip"], (540, 700)); x = min(max(x, 540 / z), 1080 - 540 / z); y = min(max(y, 760 / z), 1920 - 1160 / z); c.save(); c.translate(540, 760); c.scale(z, z); c.translate(-x, -y); _clip(c, F, s, lt); c.restore()
+E.clip = clip
 VARIANTS = dict(su_say=3, su_firm=3, su_hear=2, su_tear=2, su_smile=2, su_shock=2, su_led=2, lu_say=2, lu_serious=3, lu_smile=2, luo_say=2, luo_tear=2, luo_hear=2, unc_smile=2, han_say=2, fang_say=2)
 def v_start(s):
     """a second look at the same picture starts later in it, unless it is another take anyway"""

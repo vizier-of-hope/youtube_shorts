@@ -53,7 +53,7 @@ def build(n):
     for s in out:          # a picture that comes back often was filmed more than once: another episode, another take
         if s["type"] == "clip":
             k = VARIANTS.get(s["name"], 1)
-            if k > 1 and n > 1: v = (n + seen.get(s["name"], 0)) % k; seen[s["name"]] = seen.get(s["name"], 0) + 1; s["name"] += str(v + 1) if v and any(os.path.exists(f"{d}/{s['name']}{v + 1}.mp4") for d in (F.clips, f"{HERE}/assets/acted/shared")) else ""          # a second take that is not filmed yet: the first one stands in
+            if k > 1 and n > 1: v = PLACES[s["name"]](n) if s["name"] in PLACES else (n + seen.get(s["name"], 0)) % k; seen[s["name"]] = seen.get(s["name"], 0) + 1; s["name"] += str(v + 1) if v and any(os.path.exists(f"{d}/{s['name']}{v + 1}.mp4") for d in (F.clips, f"{HERE}/assets/acted/shared")) else ""          # a second take that is not filmed yet: the first one stands in
             if v_start(s): s["o"] = dict(s["o"], start=0)
             s["clip"] = s["name"]
             if not os.path.exists(f"{F.clips}/{s['name']}.mp4") and os.path.exists(f"{HERE}/assets/acted/shared/{s['name']}.mp4"): s["name"] = f"../shared/{s['name']}"
@@ -70,6 +70,7 @@ def angles(F, s):
     for i in range(k): d = cuts[i + 1] - cuts[i]; q = int(d * E.FPS) + 2; out.append(dict(s, t=cuts[i], d=d, o=dict(o, start=max(0, TAKE - q) if i % 2 else 0, zoom=1.24 if i % 2 else 1)))
     return out
 WIDE = {n for n, x in shots.SHOTS.items() if not x[2]}          # places and crowds: there is nobody to cut closer to
+PLACES = dict(lu_say=lambda n: 0 if n == 5 else 1)          # these takes belong to a place: he stands in the rainy street only in episode 5
 CUTS = dict(crowd_laugh=47)          # clips made of two good stretches of a take: the second one, from this frame on, is shown closer
 FOCUS = dict(crowd_laugh=(436, 740))          # clip -> centre of the face in it, for the closer cut; 540, 700 if it is not listed
 _clip = E.clip

@@ -83,7 +83,7 @@ E.NOTAG = ("insert",)          # the label would cover the first words of a docu
 VARIANTS = dict(su_say=3, su_firm=3, su_hear=2, su_tear=2, su_smile=2, su_shock=2, su_led=2, lu_say=2, lu_serious=3, lu_smile=2, luo_say=2, luo_tear=2, luo_hear=2, unc_smile=2, han_say=2, fang_say=2)
 def v_start(s):
     """a second look at the same picture starts later in it, unless it is another take anyway"""
-    return VARIANTS.get(s["name"].rstrip("0123456789"), 1) > 1 and s["o"].get("start")
+    return VARIANTS.get(s["name"].rstrip("0123456789"), 1) > 1 and s["o"].get("start") and not s["o"].get("keep")          # keep=1: really from there on
 def plan(n):
     """clip name -> frames needed, rounded up to what the generator makes (4k + 1)"""
     out = {}

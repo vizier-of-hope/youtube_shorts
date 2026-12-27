@@ -165,7 +165,7 @@ EP(22, "围裙", "The Apron", "那晚，是谁锁的门？", "Who locked the gat
 EP(23, "钥匙", "The Key", "第十六笔账，是叔叔的亲儿子。", "The sixteenth debt is the uncle's own son.", [
  CL("su_led"),
  V("炉子是冷的。那火，哪儿来的？门，又是谁锁的？", "The heater was cold. So where did the fire come from? And who locked the gate?"),
- CL("ma_door"), FX("door"),
+ CL("ma_say"), FX("door"),
  M("是电线。烂了十年。贺文昌，不肯换。", "The wiring. Rotten for ten years. He Wenchang wouldn't replace it.", hold=1), FX("hit"), WAIT(.3),
  M("丫头。那晚，我就在后街。", "Girl. I was in the back street that night.", hold=1),
  CL("su_firm"),

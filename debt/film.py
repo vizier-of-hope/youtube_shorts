@@ -80,7 +80,7 @@ def clip(c, F, s, lt):
     x, y = FOCUS.get(s["clip"], (540, 700)); x = min(max(x, 540 / z), 1080 - 540 / z); y = min(max(y, 760 / z), 1920 - 1160 / z); c.save(); c.translate(540, 760); c.scale(z, z); c.translate(-x, -y); _clip(c, F, s, lt); c.restore()
 E.clip = clip
 E.NOTAG = ("insert",)          # the label would cover the first words of a document
-VARIANTS = dict(su_say=3, su_firm=3, su_hear=2, su_tear=2, su_smile=2, su_shock=2, su_led=2, lu_say=2, lu_serious=3, lu_smile=2, luo_say=2, luo_tear=2, luo_hear=2, unc_smile=2, han_say=2, fang_say=2)
+VARIANTS = dict(su_say=3, su_firm=3, su_hear=2, su_tear=2, su_smile=2, su_shock=2, su_led=2, lu_say=2, lu_serious=3, lu_smile=2, luo_say=2, luo_tear=2, luo_hear=2, unc_smile=2, han_say=2)
 def v_start(s):
     """a second look at the same picture starts later in it, unless it is another take anyway"""
     return VARIANTS.get(s["name"].rstrip("0123456789"), 1) > 1 and s["o"].get("start") and not s["o"].get("keep")          # keep=1: really from there on

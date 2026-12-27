@@ -399,7 +399,7 @@ EP(29, "二十九碗", "Twenty-Nine Bowls", "又是小年。第一次，她是�
  H("我信。", "I do."), FX("hit"), WAIT(.3),
  CL("coins", then=("han_say", 1.5)), FX("ding"),
  H("三块八。二零零九年一月十八号，我在场。", "3.80. January 18th, 2009. I was there."),
- CL("fang_say"),
+ CL("fang_say2"),
  F("七毛。我在场。", "Seventy cents. I was there.", hold=1),
  CL("lu_say"),
  X("一块一。我在场。我妈，也在场。", "One yuan ten. I was there. So was my mother.", hold=1),

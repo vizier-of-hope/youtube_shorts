@@ -193,7 +193,7 @@ EP(13, "马记的招牌", "The Cook's Sign", "那面墙的后面，有一个人�
  S("马师傅。方子的背面，你看过吗？", "Did you ever look at the back of it?", hold=1),
  IN("note"), FX("paper"),
  V("老马，想学，你跟我说一声就行。", "Old Ma. If you want to learn, just ask me."), WAIT(.4),
- CL("ma_fear"),
+ CL("keys_table"),
  V("他撬了三个晚上。钥匙，就挂在盒子后面。", "He'd spent three nights forcing it. The key was hanging behind the box."),
  CL("ma_fear"), MU("d_home"),
  M("他……早就知道我会偷？", "He... always knew I'd steal it?", hold=1),

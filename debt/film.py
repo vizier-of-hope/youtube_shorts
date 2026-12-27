@@ -62,7 +62,7 @@ LONG, TAKE = 88, 72
 def angles(F, s):
     """a line longer than one take is cut like an editor would: the same moment again from closer, the cut between two captions"""
     f = int(s["d"] * E.FPS); o = s["o"]
-    if s["type"] == "clip" and not o.get("start") and f > CUTS.get(s["clip"], 999): d = CUTS[s["clip"]] / E.FPS; return [dict(s, d=d), dict(s, t=s["t"] + d, d=s["d"] - d, o=dict(o, start=CUTS[s["clip"]], zoom=1.24))]
+    if s["type"] == "clip" and not o.get("start") and f > CUTS.get(s["clip"], 999): d = CUTS[s["clip"]] / E.FPS; return [dict(s, d=d, o=dict(o, start=0)), dict(s, t=s["t"] + d, d=s["d"] - d, o=dict(o, start=CUTS[s["clip"]], zoom=1.24))]
     if s["type"] != "clip" or f + o.get("start", 0) <= LONG or s["clip"] in WIDE: return [s]
     k = -(-f // (TAKE - 2)); cuts = [s["t"]]
     for i in range(1, k): w = s["t"] + s["d"] * i / k; c = [a for a, *_ in F.caps if abs(a - w) < .7 and w - cuts[-1] > 1]; cuts.append(min(c, key=lambda a: abs(a - w)) if c and k == 2 else w)

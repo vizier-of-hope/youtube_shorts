@@ -255,7 +255,7 @@ EP(15, "锤子", "The Hammer", "三天之后，这面墙就没了。", "In three
  H("我们往大门跑。门，锁死了。", "We ran for the gate. It was chained shut."),
  CL("smoke"), FX("heart"),
  F("有人在喊。有人在哭。", "Some were shouting. Some were crying."),
- CL("fang_tear"),
+ CL("fang_tear2"),
  F("后来，没人喊了。因为，没有气了。", "Then nobody shouted. There was no air left.", hold=1), WAIT(.5),
  CL("han_say"),
  H("我给我妈，发了一条短信。", "I sent my mother a text message.", hold=1), WAIT(.3),

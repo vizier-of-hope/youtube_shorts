@@ -1,7 +1,7 @@
 """Renders 第三十笔账 with the film engine of 末班车守则, and its own cast, sound, ledger and look.
 python -m debt.film plan 1     how long every clip has to be, in frames
 python -m debt.film film 1     the finished episode, from the clips in assets/acted/ep01"""
-import functools, importlib.util, os, re, sys
+import functools, importlib.util, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from engine.gfx import *
 from engine.scenes import vig
@@ -57,7 +57,15 @@ def build(n):
             if v_start(s): s["o"] = dict(s["o"], start=0)
             s["clip"] = s["name"]
             if not os.path.exists(f"{F.clips}/{s['name']}.mp4") and os.path.exists(f"{HERE}/assets/acted/shared/{s['name']}.mp4"): s["name"] = f"../shared/{s['name']}"
-    F.shots = [q for s in out for q in (angles(F, s) if n > 1 else [s])]; return F
+    F.shots = [q for s in out for q in speak(angles(F, s) if n > 1 else [s], n)]; return F
+def speak(Q, n):
+    """a line begins just before the actor's first word, as far as the clip is long enough (onset.json, measured on the finished clips)"""
+    global ONSET
+    if ONSET is None: f = f"{HERE}/assets/acted/shared/onset.json"; ONSET = json.load(open(f)) if os.path.exists(f) else {}
+    q = Q[0]
+    if n < 10 or len(Q) > 1 or q["type"] != "clip" or q["o"].get("start") or q["clip"] not in ONSET: return Q
+    at, L = ONSET[q["clip"]]; f = int(q["d"] * E.FPS) + 3; k = min(at - 3, min(L, CUTS.get(q["clip"], 9999)) - f); return [dict(q, o=dict(q["o"], start=k))] if k > 1 else Q
+ONSET = None
 LONG, TAKE = 88, 72
 def angles(F, s):
     """a line longer than one take is cut like an editor would: the same moment again from closer, the cut between two captions"""

@@ -109,7 +109,8 @@ def sheet(name):
     return layer(g, w, h)
 def show(name, c, t, o):
     """the sheet lies on the dark table under the lamp; the camera drifts in; a marked line gets a stroke of yellow and a red line under it"""
-    f, w, h, marks, _ = D[name]; n = o.get("focus", 0); m = marks[min(n, len(marks)) - 1] if n and marks else None; z = (1.0 if not m else 1.08) + .025 * t; c.drawPaint(fill("#120a06")); glow(c, 540, 700, 900, "#ffb65a", .10)
+    f, w, h, marks, _ = D[name]; n = o.get("focus", 0); m = marks[min(n, len(marks)) - 1] if n and marks else None; z = (1.0 if not m else 1.08) + .025 * t; z = min(z, 485 / max(m[0] + m[2] - w / 2, w / 2 - m[0])) if m else z;          # a marked line never touches the edge of the picture
+    c.drawPaint(fill("#120a06")); glow(c, 540, 700, 900, "#ffb65a", .10)
     cy = 700 if h > 1150 else 740; dy = 0 if not m else max(-160, min(160, h / 2 - (m[1] + m[3] / 2))) * .8
     c.save(); c.translate(540, cy); c.rotate(-1.8 + .15 * t); c.scale(z, z); c.translate(-w / 2, -h / 2 + dy); c.drawRect(skia.Rect.MakeXYWH(14, 20, w, h), skia.Paint(Color=col("#000000", .55), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 22))); c.drawImage(sheet(name), 0, 0, SO)
     if m: u = ease((t - .25) / .55); c.drawRect(skia.Rect.MakeXYWH(m[0], m[1], m[2] * u, m[3]), skia.Paint(Color=col("#ffd45a", .34), BlendMode=skia.BlendMode.kMultiply)); rect(c, m[0], m[1] + m[3] - 6, m[2] * u, 7, fill(RED, .85))
@@ -119,6 +120,6 @@ def comment(c, t, o):
     """a phone during the live stream: messages run up, one stays"""
     c.drawPaint(skia.Paint(Shader=lin(0, 0, 0, 1920, [(0, "#1a1420"), (1, "#08060a")]))); glow(c, 540, 500, 800, "#ffb65a", .10); rrect(c, 60, 360, 300, 84, 42, fill(RED)); text(c, "● 直播中", 210, 418, "black", 44, "#ffffff", align="c"); text(c, "50.3万人", 400, 418, "black", 48, "#ffffff", .9)
     for i, (n, s) in enumerate((("小鱼", "真的假的？？"), ("面馆老街坊", "我认识老苏！"), ("阿杰", "哭了……"), ("北街王姐", "罗婶是好人"))):
-        y = 560 + i * 118 - 30 * t; rrect(c, 60, y - 62, 60 + tw(n + "：" + s, "med", 46), 88, 44, fill("#000000", .42)); text(c, n + "：", 90, y, "med", 46, "#8fd0ff"); text(c, s, 90 + tw(n + "：", "med", 46), y, "med", 46, "#ffffff")
+        y = 580 + i * 118 - 30 * t; k = min(1, max(0, (y - 62 - 452) / 40)); rrect(c, 60, y - 62, 60 + tw(n + "：" + s, "med", 46), 88, 44, fill("#000000", .42 * k)); text(c, n + "：", 90, y, "med", 46, "#8fd0ff", k); text(c, s, 90 + tw(n + "：", "med", 46), y, "med", 46, "#ffffff", k)          # gone before they reach the badge
     u = ease((t - .35) / .35); y = 1090 + 60 * (1 - u); rrect(c, 60, y - 40, 960, 230, 28, fill("#f2eee4", u)); text(c, "贺文昌", 110, y + 36, "black", 50, RED, u); text(c, "一张废纸。一个死人。", 110, y + 134, "black", 76, "#141414", u); vig(c, .5)
 INS.update({n: functools.partial(show, n) for n in D}, comment=comment)

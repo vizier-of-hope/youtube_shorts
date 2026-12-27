@@ -23,11 +23,11 @@ def page(first=1):
             i = first + k; y = 180 + k * 190
             if i > len(ROWS): break
             n, w, p = ROWS[i - 1]; c.save(); c.translate(q.uniform(-4, 4), q.uniform(-5, 5)); c.rotate(q.uniform(-.5, .5)); a = q.uniform(.84, .95)
-            text(c, num(i), 112, y + 124 - 4 * (len(num(i)) == 3), "brush", {1: 74, 2: 58, 3: 42}[len(num(i))], INK, a, align="c"); text(c, n, 320, y + 126, "brush", 92, INK, a, align="c"); text(c, w, 630, y + 124, "brush", 88 if len(w) < 4 else 76, INK, a, align="c"); text(c, p, 912, y + 124, "brush", 88, INK, a, align="c"); c.restore()
+            text(c, num(i), (112, 118, 120)[len(num(i)) - 1], y + 124 - 4 * (len(num(i)) == 3), "brush", {1: 74, 2: 54, 3: 38}[len(num(i))], INK, a, align="c"); text(c, n, 320, y + 126, "brush", 92, INK, a, align="c"); text(c, w, 630, y + 124, "brush", 88 if len(w) < 4 else 76, INK, a, align="c"); text(c, p, 912, y + 124, "brush", 88, INK, a, align="c"); c.restore()
     return layer(f, 1080, 1500)
 def ledger(c, t, o):
     """IN("ledger", focus=1): the lamp finds one line and a pencil runs under it"""
-    n = o.get("focus", 1); first = 1 + 7 * ((n - 1) // 7); k = n - first; z = 1.05 + .03 * t; fy = 180 + k * 190 + 95; c.drawPaint(fill("#0b0705")); c.save(); c.translate(540, 700); c.rotate(-2.2); c.scale(z, z); c.translate(-540, -min(max(fy, 640), 900)); c.drawImage(page(first), 0, 0, SO)
+    n = o.get("focus", 1); first = 1 + 7 * ((n - 1) // 7); k = n - first; z = 1.05 + .03 * t; fy = 180 + k * 190 + 95; c.drawPaint(fill("#0b0705")); c.save(); c.translate(540, 700); c.rotate(-2.2); c.scale(z, z); c.translate(-540, -min(max(fy, 640), 1010)); c.drawImage(page(first), 0, 0, SO)
     u = ease((t - .35) / .55); c.drawRect(skia.Rect.MakeXYWH(20, 182 + k * 190, 1040 * u, 186), skia.Paint(Color=col("#ffd45a", .30), BlendMode=skia.BlendMode.kMultiply)); rect(c, 40, 180 + k * 190 + 168, 1000 * u, 7, fill(OLDRED, .85)); c.restore()
-    glow(c, 540, 380 + k * 40, 900, "#ffcf86", .16); vig(c, .85)
+    glow(c, 540, 380 + k * 40, 900, "#ffcf86", .16); vig(c, .85); c.drawRect(skia.Rect.MakeXYWH(0, 1230, 1080, 690), skia.Paint(Shader=lin(0, 1230, 0, 1325, [(0, ("#0b0705", 0)), (1, "#0b0705")])))          # the caption never lies on a written line
 INS = dict(ledger=ledger)

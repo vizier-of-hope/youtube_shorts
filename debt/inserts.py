@@ -23,7 +23,7 @@ def page(first=1):
             i = first + k; y = 180 + k * 190
             if i > len(ROWS): break
             n, w, p = ROWS[i - 1]; c.save(); c.translate(q.uniform(-4, 4), q.uniform(-5, 5)); c.rotate(q.uniform(-.5, .5)); a = q.uniform(.84, .95)
-            text(c, num(i), 112, y + 124, "brush", 74 if i <= 10 else 58, INK, a, align="c"); text(c, n, 320, y + 126, "brush", 92, INK, a, align="c"); text(c, w, 630, y + 124, "brush", 88 if len(w) < 4 else 76, INK, a, align="c"); text(c, p, 912, y + 124, "brush", 88, INK, a, align="c"); c.restore()
+            text(c, num(i), 112, y + 124 - 4 * (len(num(i)) == 3), "brush", {1: 74, 2: 58, 3: 42}[len(num(i))], INK, a, align="c"); text(c, n, 320, y + 126, "brush", 92, INK, a, align="c"); text(c, w, 630, y + 124, "brush", 88 if len(w) < 4 else 76, INK, a, align="c"); text(c, p, 912, y + 124, "brush", 88, INK, a, align="c"); c.restore()
     return layer(f, 1080, 1500)
 def ledger(c, t, o):
     """IN("ledger", focus=1): the lamp finds one line and a pencil runs under it"""

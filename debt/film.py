@@ -62,6 +62,7 @@ LONG, TAKE = 88, 72
 def angles(F, s):
     """a line longer than one take is cut like an editor would: the same moment again from closer, the cut between two captions"""
     f = int(s["d"] * E.FPS); o = s["o"]
+    if s["type"] == "clip" and not o.get("start") and f > CUTS.get(s["clip"], 999): d = CUTS[s["clip"]] / E.FPS; return [dict(s, d=d), dict(s, t=s["t"] + d, d=s["d"] - d, o=dict(o, start=CUTS[s["clip"]], zoom=1.24))]
     if s["type"] != "clip" or f + o.get("start", 0) <= LONG or s["clip"] in WIDE: return [s]
     k = -(-f // (TAKE - 2)); cuts = [s["t"]]
     for i in range(1, k): w = s["t"] + s["d"] * i / k; c = [a for a, *_ in F.caps if abs(a - w) < .7 and w - cuts[-1] > 1]; cuts.append(min(c, key=lambda a: abs(a - w)) if c and k == 2 else w)
@@ -69,13 +70,15 @@ def angles(F, s):
     for i in range(k): d = cuts[i + 1] - cuts[i]; q = int(d * E.FPS) + 2; out.append(dict(s, t=cuts[i], d=d, o=dict(o, start=max(0, TAKE - q) if i % 2 else 0, zoom=1.24 if i % 2 else 1)))
     return out
 WIDE = {n for n, x in shots.SHOTS.items() if not x[2]}          # places and crowds: there is nobody to cut closer to
-FOCUS = {}          # clip -> centre of the face in it, for the closer cut; 540, 700 if it is not listed
+CUTS = dict(crowd_laugh=47)          # clips made of two good stretches of a take: the second one, from this frame on, is shown closer
+FOCUS = dict(crowd_laugh=(436, 740))          # clip -> centre of the face in it, for the closer cut; 540, 700 if it is not listed
 _clip = E.clip
 def clip(c, F, s, lt):
     z = s["o"].get("zoom", 1)
     if z == 1: return _clip(c, F, s, lt)
     x, y = FOCUS.get(s["clip"], (540, 700)); x = min(max(x, 540 / z), 1080 - 540 / z); y = min(max(y, 760 / z), 1920 - 1160 / z); c.save(); c.translate(540, 760); c.scale(z, z); c.translate(-x, -y); _clip(c, F, s, lt); c.restore()
 E.clip = clip
+E.NOTAG = ("insert",)          # the label would cover the first words of a document
 VARIANTS = dict(su_say=3, su_firm=3, su_hear=2, su_tear=2, su_smile=2, su_shock=2, su_led=2, lu_say=2, lu_serious=3, lu_smile=2, luo_say=2, luo_tear=2, luo_hear=2, unc_smile=2, han_say=2, fang_say=2)
 def v_start(s):
     """a second look at the same picture starts later in it, unless it is another take anyway"""

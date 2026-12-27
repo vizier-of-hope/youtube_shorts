@@ -139,6 +139,7 @@ def titleimg(n):
         c.drawPaint(skia.Paint(Shader=lin(0, 0, 0, 420, [(0, ("#04090b", 0)), (.35, ("#04090b", .55)), (.8, ("#04090b", .55)), (1, ("#04090b", 0))])))
         rrect(c, 60, 110, 960, 210, 18, fill("#0d1316", .93)); rect(c, 60, 300, 960, 20, fill(RED)); circ(c, 172, 206, 74, fill(RED)); text(c, f"{n:02d}", 172, 234, "black", 80, "#fff6ea", align="c"); text(c, ep["title"], 280, 206 + sz * .20, "serif", sz, BONE); text(c, f"第{n}集 · {SERIES}", 282, 282, "med", 36, "#b9c7c9")
     return layer(f, W, 420)
+NOTAG = ()          # kinds of shots that are shown without the corner label
 @functools.lru_cache(16)
 def tagimg(hhmm, past, colon):
     def f(c):
@@ -179,7 +180,8 @@ def frame(c, F, fr, clean=False):
         if F.T - t < .12: c.drawPaint(fill("#000000", 1 - (F.T - t) / .12))
         return
     if clean: return
-    ck = next(x for a, x in reversed(F.clock) if a <= t); m = int(ck[:2]) * 60 + int(ck[3:]) + int(t // 60); c.drawImage(tagimg(f"{m // 60 % 24:02d}:{m % 60:02d}", s["past"], int(t * 2) % 2), 0, 128)
+    ck = next(x for a, x in reversed(F.clock) if a <= t); m = int(ck[:2]) * 60 + int(ck[3:]) + int(t // 60)
+    if ty not in NOTAG: c.drawImage(tagimg(f"{m // 60 % 24:02d}:{m % 60:02d}", s["past"], int(t * 2) % 2), 0, 128)
     if t < 3.0: a = min(1, t / .18) * min(1, (3.0 - t) / .3); c.drawImage(titleimg(F.n), 0, 880 + 30 * (1 - ease(t / .3)), skia.SamplingOptions(), skia.Paint(Alphaf=a))
     for a, b, tx, who in F.caps:
         if a <= t < b + .10 and not any(a2 <= t < b2 + .10 and a2 > a for a2, b2, _, _ in F.caps):

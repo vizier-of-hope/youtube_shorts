@@ -243,7 +243,7 @@ EP(14, "那面墙", "The Wall", "一个人，一把锤子，二十九条命。",
  CL("su_tear"),
  S("是谁，砸开的？", "Who broke it open?", hold=1),
  CL("hammer"),
- H("你爸。一个人。一把锤子。", "Your father. One man. One hammer."), FX("bang"), WAIT(.5), FX("boom"), WAIT(.4),
+ H("你爸。一个人。一把锤子。", "Your father. One man. One hammer."), WAIT(.5), FX("boom"), WAIT(.4),
 ])
 
 EP(15, "锤子", "The Hammer", "三天之后，这面墙就没了。", "In three days, this wall will be gone.", [
@@ -261,8 +261,8 @@ EP(15, "锤子", "The Hammer", "三天之后，这面墙就没了。", "In three
  H("我给我妈，发了一条短信。", "I sent my mother a text message.", hold=1), WAIT(.3),
  CL("dark_wall"), FX("bang"), WAIT(.7), FX("bang"), WAIT(.6),
  H("然后我听见，墙在响。", "And then I heard the wall."), FX("bang"), WAIT(.4),
- CL("hammer"), FX("bang"),
- H("一下。一下。又一下。", "One blow. And another. And another."), FX("bang"),
+ CL("hammer"),
+ H("一下。一下。又一下。", "One blow. And another. And another."),
  CL("hole"), MU("d_home"),
  H("墙破了。里面有光。有面汤的味道。", "It broke. There was light. And the smell of broth."),
  CL("dad_hole"),

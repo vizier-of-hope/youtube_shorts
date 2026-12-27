@@ -57,7 +57,9 @@ def build(n):
             if v_start(s): s["o"] = dict(s["o"], start=0)
             s["clip"] = s["name"]
             if not os.path.exists(f"{F.clips}/{s['name']}.mp4") and os.path.exists(f"{HERE}/assets/acted/shared/{s['name']}.mp4"): s["name"] = f"../shared/{s['name']}"
-    F.shots = [q for s in out for q in speak(angles(F, s) if n > 1 else [s], n)]; return F
+    F.shots = [q for s in out for q in speak(angles(F, s) if n > 1 else [s], n)]
+    F.fx += [(s["t"] + (f - s["o"].get("start", 0)) / E.FPS, x, g) for s in F.shots if s["type"] == "clip" for f, x, g in HITS.get(s.get("clip"), ()) if 0 <= f - s["o"].get("start", 0) < s["d"] * E.FPS]; return F
+HITS = dict(hammer=((18, "bang", .8), (42, "bang", .9), (66, "bang", 1.)))          # sounds that belong to a frame of a clip: every blow of the hammer
 def speak(Q, n):
     """a line begins just before the actor's first word, as far as the clip is long enough (onset.json, measured on the finished clips)"""
     global ONSET

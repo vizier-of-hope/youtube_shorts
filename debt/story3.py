@@ -461,7 +461,7 @@ EP(30, "清了", "Cleared", "", "", [
  CL("ding_smile"),
  D("今天这碗汤，最对。", "Today's broth is the best one yet.", hold=1),
  CL("luo_eat"),
- CL("luo_smile"),
+ CL("luo_done"),
  L("我吃好了。账，清了。", "I've eaten. The debt is cleared.", hold=1), WAIT(.4),
  IN("strip", strike=1), FX("scratch"),
  V("第三十笔，划掉了。", "The thirtieth debt was crossed out."), WAIT(.3),

@@ -363,7 +363,7 @@ EP(17, "八万块", "Eighty Thousand", "第三十笔账，欠债的人，会是�
  V("那年我十岁。躺在医院里。", "I was ten. I was lying in a hospital."),
  CL("dad_hosp"),
  V("医生说，再不做手术，就来不及了。", "The doctor said that without an operation it would be too late."),
- CL("su_tear", start=30), MU("d_rise"),
+ CL("su_tear", take=1, start=30), MU("d_rise"),
  S("手术费……", "The operation cost...", hold=1), WAIT(.4),
  S("八万。", "Eighty thousand.", hold=1), FX("boom"), WAIT(.5),
 ])

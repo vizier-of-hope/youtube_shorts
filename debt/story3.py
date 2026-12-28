@@ -276,7 +276,7 @@ EP(25, "五千万", "Fifty Million", "瞎子摸了一整夜的墙。他停在了
  CL("lu_close2"),
  X("我每晚停在你门口，不是为了还账。", "I didn't stop outside your door every night to pay a debt.", hold=1), WAIT(.3),
  CL("lu_close", zoom=1.12),
- X("是为了，看你一眼。", "I just wanted to see you.", hold=1), FX("powerdown"), WAIT(.6),
+ X("是为了，看你一眼。", "I just wanted to see you.", hold=1), FX("powerdown"), WAIT(.48),
 ])
 
 EP(26, "砖", "The Brick", "第三十笔。欠账人是……", "The thirtieth debt is owed by...", [

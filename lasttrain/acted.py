@@ -142,6 +142,44 @@ EP(3, "姐姐的字", "My Sister's Handwriting", "00:09", OLD[3]["tease"], OLD[3
  J("是我姐姐。", "It was my sister."), FX("boom"), WAIT(.6),
 ], mood="mystery")
 
+EP(4, "敲门声", "The Knocking", "00:21", OLD[4]["tease"], OLD[4]["tease_en"], [
+ CL("door4", then=("turn", 2.5)), FX("knock"), WAIT(1.0),
+ J("零点二十一分。四号车厢里，有声音。", "12:21 a.m. There was a sound in car four."),
+ CL("yu_hear"), FX("knock"), WAIT(.9),
+ J("三下。停一停。又三下。", "Three knocks. A pause. Three more."),
+ CL("bei_knock"),
+ B("有人……有人在敲门。", "Someone… someone's knocking.", hold=1),
+ CL("gu_shout"),
+ G("是那老头吧？叫他滚过来！", "It's that old man! Tell him to get over here!", hold=1),
+ CL("zhou_who"),
+ Z("要不……谁去看看？", "Maybe… someone should go and look?", hold=1),
+ CL("nobody"),
+ J("可是，没有一个人，站起来。", "But nobody got up."), FX("knock"), WAIT(.7),
+ CL("shen_wind"),
+ D("别怕，是风。", "Don't be afraid. It's the wind.", hold=1), WAIT(.3),
+ CL("yu_wind"),
+ J("隧道里，哪来的风？", "What wind? We were in a tunnel."),
+ CL("shen_wind2"),
+ D("车一跑，隧道里就有风。很正常的。", "A moving train stirs up wind in the tunnel. It's perfectly normal.", hold=1),
+ IN("rules", focus=3, then=("tao_rule", 1.2)),
+ T("守则上写了！那不是敲门声，是风！", "It says so in the rules! It isn't knocking, it's the wind!", hold=1),
+ CL("relief"),
+ J("所有人，都松了一口气。", "Everyone breathed out."),
+ CL("yu_calm"),
+ J("好像只要有人说是风，那就真的是风。", "As if someone saying it was the wind made it so."),
+ CL("bei_ears"),
+ B("别敲了……求你，别敲了。", "Stop knocking… please, stop.", hold=1),
+ CL("yu_bei"),
+ J("他不像是，第一次听见。", "This didn't sound like his first time hearing it."), MU("tense"),
+ CL("dark_door"),
+ J("敲门声停了。安静，比声音更可怕。", "The knocking stopped. The silence was worse."),
+ CL("tao_phone"),
+ T("等等。没信号，怎么会有人看直播？", "Wait. There's no signal. How is someone watching my stream?", hold=1),
+ CL("tao_stream", over="live"), FX("ding"), WAIT(1.0),
+ T("你不是说，我下车了吗？", "“Didn't you say I got off?”", hold=1), FX("hit"),
+ CL("tao_end"), WAIT(1.2),
+], mood="mystery")
+
 def build(n):
     """then=(name, seconds): cut to another clip that many seconds into the shot; several cuts: ((name, seconds), ..). (name, seconds, "insert", options) cuts to a drawn picture"""
     F = film.build(n); F.clips = f"{film.HERE}/assets/acted/ep{n:02d}"; L = []

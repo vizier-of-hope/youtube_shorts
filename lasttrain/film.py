@@ -12,7 +12,7 @@ import lasttrain.story1, lasttrain.story2, lasttrain.story3
 from lasttrain import sound
 from lasttrain.voices import tts
 from lasttrain.props import INS
-from lasttrain.screens import UIS, LEVEL, led, ledmask
+from lasttrain.screens import UIS, OVER, LEVEL, led, ledmask
 FPS = 30; SERIES = "末班车守则"; TOTAL = 30; MINLEN = 62.0
 MINDUR = dict(clip=1.2, scene=1.25, insert=1.15, ui=1.0, face=.5, big=.7)
 
@@ -167,7 +167,9 @@ def frame(c, F, fr, clean=False):
         q = scene(s["name"], int(bool(s["o"].get("go"))), s["past"]); pz = ((1, 1.13, 1.06) if s["name"] in WIDE else (1, 1.34, 1.14))[s.get("punch", 0)]; fx_, fy_ = q.focus
         if s["name"] in MOVING: dx, dy, rot = sway(t, .9); c.translate(540 + dx, 800 + dy); c.rotate(rot); c.scale(1.012, 1.012); c.translate(-540, -800)
         c.translate(540, 800); c.scale(pz, pz); c.translate(-min(max(540 + (fx_ - 540) * (pz - 1) * 1.2, 540 / pz), 1080 - 540 / pz), -min(max(800 + (fy_ - 800) * (pz - 1) * .9, 800 / pz), 1920 - 1120 / pz)); q.draw(c, lt + s.get("off", 0) * .25, s["d"] + s.get("off", 0) * .25)
-    elif ty == "clip": clip(c, F, s, lt)
+    elif ty == "clip":
+        clip(c, F, s, lt)
+        if s["o"].get("over"): OVER[s["o"]["over"]](c, lt)          # what a phone screen shows on top of the shot
     elif ty == "insert": INS[s["name"]](c, lt, s["o"])
     elif ty == "ui": UIS[s["name"]](c, lt, s["o"], min(1.2, F.lv[min(fr, len(F.lv) - 1)])) if s["name"] in LEVEL else UIS[s["name"]](c, lt, s["o"])
     elif ty == "big": bigword(c, lt, s["o"])

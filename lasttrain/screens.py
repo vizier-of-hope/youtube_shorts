@@ -39,6 +39,9 @@ def clock(c, t, o):
 # ------------------------------------------------------------------ livestream
 def live(c, t, o):
     c.drawImage(backdrop("train"), 0, 0); c.save(); c.translate(560, 720 + 5 * math.sin(t * 1.3)); c.scale(1.18, 1.18); figure(c, "tao", "worry", t=t, yaw=.5 * math.sin(t * .8), key="#ffd9e2", amb="#4c6570", side=1, hard=.35, breath=math.sin(t * 2)); c.restore()
+    live_over(c, t)
+def live_over(c, t):
+    """what the livestream app shows on top of the picture; acted.py lays it over a filmed shot"""
     rect(c, 0, 0, W, 420, skia.Paint(Shader=lin(0, 0, 0, 420, [(0, ("#000000", .65)), (1, ("#000000", 0))]))); rect(c, 0, 760, W, 1160, skia.Paint(Shader=lin(0, 760, 0, 1300, [(0, ("#000000", 0)), (1, ("#000000", .82))])))
     rrect(c, 50, 232, 520, 108, 54, fill("#000000", .42)); c.drawImage(avatar("tao", 44), 60, 242); text(c, "桃子的末班车", 164, 284, "bold", 38, "#ffffff"); text(c, "直播中", 164, 324, "reg", 28, "#ffc2cf"); rrect(c, 400, 254, 150, 64, 32, fill("#ff4f73")); text(c, "关注", 475, 299, "bold", 34, "#ffffff", align="c")
     on = ease((t - .15) / .3); rrect(c, 690, 232, 330, 108, 54, fill("#000000", .5)); text(c, "无信号" if t < .15 else "1 人正在看", 855, 302, "bold", 42, RED if t < .15 else AMBER, align="c")
@@ -90,4 +93,5 @@ def video(c, t, o, level=0.0):
         text(c, "仅有声音", 540, 900, "med", 40, "#9fb0b2", align="c")
     rect(c, 90, 1200, 900, 8, fill("#ffffff", .28)); rect(c, 90, 1200, 900 * T / 11, 8, fill(RED)); circ(c, 90 + 900 * T / 11, 1204, 17, fill(RED)); text(c, f"00:{int(T):02d}", 90, 1176, "mono", 40, "#ffffff"); text(c, "00:11", 990, 1176, "mono", 40, "#ffffff", align="r"); vig(c, .5)
 UIS = dict(clock=clock, live=live, doc=doc, doc2=doc2, voice=voice, video=video)
+OVER = dict(live=live_over)
 LEVEL = ("voice", "video")

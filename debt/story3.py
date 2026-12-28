@@ -281,7 +281,7 @@ EP(25, "五千万", "Fifty Million", "瞎子摸了一整夜的墙。他停在了
 
 EP(26, "砖", "The Brick", "第三十笔。欠账人是……", "The thirtieth debt is owed by...", [
  CL("vigil"),
- V("挖掘机走了。那一夜，谁都不敢睡。", "The excavator left. Nobody dared to sleep that night."),
+ V("挖掘机走了。那一夜，谁也没有回家。", "The excavator left. That night, nobody went home."),
  CL("luo_cook"),
  L("都别坐着。来，吃面。", "Don't just sit there. Come on, eat.", hold=1),
  CL("ding_say"),

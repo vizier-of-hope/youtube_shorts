@@ -273,8 +273,9 @@ EP(25, "五千万", "Fifty Million", "瞎子摸了一整夜的墙。他停在了
  H("你往前开一米，试试。", "Go on. Drive one metre closer.", hold=1), FX("hit"),
  CL("su_light2", zoom=1.2), MU("d_home"),
  S("你疯了？它会压死你的！", "Are you mad? It could have crushed you!", hold=1),
- CL("lu_close"),
+ CL("lu_close2"),
  X("我每晚停在你门口，不是为了还账。", "I didn't stop outside your door every night to pay a debt.", hold=1), WAIT(.3),
+ CL("lu_close", zoom=1.12),
  X("是为了，看你一眼。", "I just wanted to see you.", hold=1), FX("powerdown"), WAIT(.6),
 ])
 

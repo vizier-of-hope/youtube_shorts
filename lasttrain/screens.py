@@ -40,15 +40,16 @@ def clock(c, t, o):
 def live(c, t, o):
     c.drawImage(backdrop("train"), 0, 0); c.save(); c.translate(560, 720 + 5 * math.sin(t * 1.3)); c.scale(1.18, 1.18); figure(c, "tao", "worry", t=t, yaw=.5 * math.sin(t * .8), key="#ffd9e2", amb="#4c6570", side=1, hard=.35, breath=math.sin(t * 2)); c.restore()
     live_over(c, t)
-def live_over(c, t):
-    """what the livestream app shows on top of the picture; acted.py lays it over a filmed shot"""
-    rect(c, 0, 0, W, 420, skia.Paint(Shader=lin(0, 0, 0, 420, [(0, ("#000000", .65)), (1, ("#000000", 0))]))); rect(c, 0, 760, W, 1160, skia.Paint(Shader=lin(0, 760, 0, 1300, [(0, ("#000000", 0)), (1, ("#000000", .82))])))
+def live_over(c, t, filmed=False):
+    """what the livestream app shows on top of the picture; acted.py lays it over a filmed shot (filmed: the messages sit above the eyes, the face stays free)"""
+    up, g0, g1, dark = (-678, 1240, 1640, .5) if filmed else (0, 760, 1300, .82)
+    rect(c, 0, 0, W, 420, skia.Paint(Shader=lin(0, 0, 0, 420, [(0, ("#000000", .65)), (1, ("#000000", 0))]))); rect(c, 0, g0, W, 1920 - g0, skia.Paint(Shader=lin(0, g0, 0, g1, [(0, ("#000000", 0)), (1, ("#000000", dark))])))
     rrect(c, 50, 232, 520, 108, 54, fill("#000000", .42)); c.drawImage(avatar("tao", 44), 60, 242); text(c, "桃子的末班车", 164, 284, "bold", 38, "#ffffff"); text(c, "直播中", 164, 324, "reg", 28, "#ffc2cf"); rrect(c, 400, 254, 150, 64, 32, fill("#ff4f73")); text(c, "关注", 475, 299, "bold", 34, "#ffffff", align="c")
     on = ease((t - .15) / .3); rrect(c, 690, 232, 330, 108, 54, fill("#000000", .5)); text(c, "无信号" if t < .15 else "1 人正在看", 855, 302, "bold", 42, RED if t < .15 else AMBER, align="c")
-    for i, (n, m) in enumerate((("系统", "网络已断开，直播已暂停"),)): rrect(c, 50, 930, 700, 84, 42, fill("#000000", .45)); text(c, m, 86, 986, "med", 38, "#b9c7c9")
+    if not filmed or t < .55: y = 372 if filmed else 930; rrect(c, 50, y, 700, 84, 42, fill("#000000", .45)); text(c, "网络已断开，直播已暂停", 86, y + 56, "med", 38, "#b9c7c9")
     a = back((t - .55) / .35)
     if a > 0:
-        c.save(); c.translate(60, 1140); c.scale(a, a); c.translate(-60, -1140); rrect(c, 50, 1040, 930, 196, 40, fill("#d9402e", .94)); c.drawImage(avatar("qing", 60), 78, 1078); text(c, "晴", 226, 1108, "bold", 42, "#ffe0c8"); text(c, "你不是说，我下车了吗？", 226, 1184, "black", 58, "#ffffff"); c.restore()
+        c.save(); c.translate(0, up); c.translate(60, 1140); c.scale(a, a); c.translate(-60, -1140); rrect(c, 50, 1040, 930, 196, 40, fill("#d9402e", .94)); c.drawImage(avatar("qing", 60), 78, 1078); text(c, "晴", 226, 1108, "bold", 42, "#ffe0c8"); text(c, "你不是说，我下车了吗？", 226, 1184, "black", 58, "#ffffff"); c.restore()
 
 # ------------------------------------------------------------------ statements to the police
 def doc(c, t, o):
@@ -93,5 +94,5 @@ def video(c, t, o, level=0.0):
         text(c, "仅有声音", 540, 900, "med", 40, "#9fb0b2", align="c")
     rect(c, 90, 1200, 900, 8, fill("#ffffff", .28)); rect(c, 90, 1200, 900 * T / 11, 8, fill(RED)); circ(c, 90 + 900 * T / 11, 1204, 17, fill(RED)); text(c, f"00:{int(T):02d}", 90, 1176, "mono", 40, "#ffffff"); text(c, "00:11", 990, 1176, "mono", 40, "#ffffff", align="r"); vig(c, .5)
 UIS = dict(clock=clock, live=live, doc=doc, doc2=doc2, voice=voice, video=video)
-OVER = dict(live=live_over)
+OVER = dict(live=lambda c, t: live_over(c, t, True))
 LEVEL = ("voice", "video")

@@ -3,3 +3,4 @@ build/
 assets/fonts/
 __pycache__/
 .venv/
+*.tmp.mp4

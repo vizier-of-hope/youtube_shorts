@@ -109,7 +109,7 @@ EP(21, "不说", "Unsaid", "第二天早上，罗婶不见了。", "The next mor
  L("傻孩子，哭什么。", "Silly child. What are you crying for?", hold=1),
  CL("dad"),
  V("我说不出口。原来我爸，也是这样。", "I couldn't say it. So this is how it was for my father."),
- CL("roof", then=("su_roof", 2.4)),
+ CL("roof", then=("su_roof3", 2.4)),
  V("一天说不出口。再一天，就是十七年。", "One day you can't say it. Then another. Then it's seventeen years."),
  CL("unc_door"), FX("door"), MU("d_ledger"),
  U("你也查到了吧？那炉子，是冷的。", "You found out too, didn't you? The heater was cold.", hold=1), FX("hit"),

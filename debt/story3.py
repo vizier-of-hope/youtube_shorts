@@ -394,7 +394,7 @@ EP(28, "一句实话", "One True Sentence", "“谁会信你？” 门，开了�
 ])
 
 EP(29, "二十九碗", "Twenty-Nine Bowls", "又是小年。第一次，她是客人。", "The Little New Year again. For the first time, she is the customer.", [
- CL("su_live2"),
+ CL("su_tear", take=1),
  V("谁会信我？", "Who would believe me?"), WAIT(.4),
  CL("door_open"), FX("door"), MU("d_rise"),
  H("我信。", "I do."), FX("hit"), WAIT(.3),
@@ -444,8 +444,9 @@ EP(30, "清了", "Cleared", "", "", [
  V("贺文昌，十四年。叔叔，七年。他没有上诉。", "He Wenchang got fourteen years. My uncle got seven. He didn't appeal."),
  CL("keys_table"),
  V("走的那天，他把那把旧钥匙，留给了我。", "The day he left, he gave me that old key."),
- CL("ma_apron"),
+ CL("broth"),
  V("马师傅回来了。这次，是来学的。", "The cook came back. This time, to learn."),
+ CL("ma_apron"),
  M("老板，火候对吗？", "Boss, is the heat right?", hold=1),
  CL("luo_red"), MU("d_home"),
  V("罗婶今天，没有洗碗。", "Luo didn't wash bowls today."),

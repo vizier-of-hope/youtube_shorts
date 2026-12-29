@@ -28,6 +28,10 @@ What to write in a direction:
 - Compare the hair and the coat with the other shots of the same person. A lamp behind black hair turns it brown or grey.
 - When a head moves, look at what it uncovers. Somebody may be sitting there.
 - Look at the start picture brightened three times. A dark blur behind an actor, such as a reflection in a window, becomes a stranger once it moves. Paint it out first.
+- A fist that beats on something loses its fingers. Press it against the thing, keep the arm still and let the face do the shouting.
+- For two short shouts write "the mouth opens wide, the lips meet, the mouth opens wide again", or there is one long open mouth.
+- For a stare write "wide open eyes stare steadily, like a portrait". Naming a blink gives three of them.
+- Banknotes come out as dollars. `ep06_grade.py` turns them into red 100-yuan notes.
 - "Bare fist", not "hammers", or a hammer appears. "Plain black phone", or a brand logo appears.
 
 Models: FastWan2.2-TI2V-5B-FullAttn (Apache 2.0), umt5-xxl (Apache 2.0), taew2_2 decoder (MIT), RealVisXL Lightning with IP-Adapter for faces.

@@ -1,5 +1,6 @@
 """Phone, station-clock, statement and video screens. All fictional interfaces."""
 import functools, math, random
+import numpy as np
 from engine.gfx import *
 from engine.scenes import vig
 from engine.photo import headshot, figure
@@ -33,7 +34,9 @@ def clock(c, t, o):
     if o.get("down"):
         left = (b - a) * 60 - int(t * 7); led(c, "距离工程车进入隧道", 540, 590, 56, AMBER, f="bold"); led(c, f"{left // 3600:02d}:{left // 60 % 60:02d}:{left % 60:02d}", 540, 820, 178, RED if int(t * 2) % 2 == 0 else "#ff7a5c"); led(c, f"{o['b']}", 540, 960, 80, AMBER)
     else:
-        u = min(1, max(0, (t - .5) / 2.4)); m = a + (b - a) * u; led(c, "停车时间", 540, 590, 56, AMBER, f="bold"); led(c, f"{int(m) // 60:02d}:{int(m) % 60:02d}:{int(m * 60) % 60:02d}", 540, 820, 178, AMBER); k = m - a; led(c, f"{int(k)} 分 {int(k * 60) % 60:02d} 秒", 540, 960, 80, RED if u >= 1 else AMBER, f="bold")
+        u = min(1, max(0, (t - .5) / 2.4)); m = a + (b - a) * u
+        if o.get("said"): m = a + float(np.interp(t, (.15,) + tuple(o["said"]), range(len(o["said"]) + 1))); u = (m - a) / (b - a)      # every full minute falls on its word
+        led(c, "停车时间", 540, 590, 56, AMBER, f="bold"); led(c, f"{int(m) // 60:02d}:{int(m) % 60:02d}:{int(m * 60) % 60:02d}", 540, 820, 178, AMBER); k = m - a; led(c, f"{int(k)} 分 {int(k * 60) % 60:02d} 秒", 540, 960, 80, RED if u >= 1 else AMBER, f="bold")
     c.save(); c.clipRect(skia.Rect.MakeXYWH(100, 480, 880, 540)); c.drawImage(ledmask(1080, 1920), 0, 0); c.restore(); vig(c, .7)
 
 # ------------------------------------------------------------------ livestream

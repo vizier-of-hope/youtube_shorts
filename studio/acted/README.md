@@ -32,6 +32,10 @@ What to write in a direction:
 - For two short shouts write "the mouth opens wide, the lips meet, the mouth opens wide again", or there is one long open mouth.
 - For a stare write "wide open eyes stare steadily, like a portrait". Naming a blink gives three of them.
 - Banknotes come out as dollars. `ep06_grade.py` turns them into red 100-yuan notes.
+- A watch dial changes its hands and grows letters in every take. `ep07_watch.py` animates the retouched still instead: ticking second hand, breathing arm, slow push in.
+- A raised arm dissolves as soon as the mouth has to open wide. Ask for a whisper and say that arm, fist and watch stay still.
+- When the train stands still, nothing may pass the window. `ep07_grade.py` keeps one calm window for the whole shot (`stillwindow`) and makes signs plain (`flat`).
+- Check the clock in the corner and every spoken time against the story: `CLOCK("01:02")` changes the corner, `said=` ties the timer to the spoken minutes.
 - "Bare fist", not "hammers", or a hammer appears. "Plain black phone", or a brand logo appears.
 
 Models: FastWan2.2-TI2V-5B-FullAttn (Apache 2.0), umt5-xxl (Apache 2.0), taew2_2 decoder (MIT), RealVisXL Lightning with IP-Adapter for faces.

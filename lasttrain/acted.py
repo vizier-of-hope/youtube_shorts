@@ -657,6 +657,46 @@ EP(15, "第八条", "Rule Eight", "02:36", OLD[15]["tease"], OLD[15]["tease_en"]
  J("第八条，真的，不是我写的。", "I really hadn't written rule eight."), FX("hit"), WAIT(.5),
 ], mood="mystery", ticks=(1, 3, 4, 5, 6))
 
+EP(16, "老秦", "Old Qin", "02:49", OLD[16]["tease"], OLD[16]["tease_en"], [
+ CL("yu_onething"),
+ J("有一件事，我没有告诉他们。", "There was one thing I hadn't told them."),
+ CL("qin_mine"),
+ J("第一个消失的老秦，是我的人。", "Old Qin, the first to disappear, was on my side.", hold=1), FX("boom"),
+ PAST(), CL("qin_table"), MU("sad"),
+ J("三个月前，他找到了我。", "Three months ago, he came to find me."),
+ CL("qin_ill"),
+ K("姑娘，我得了病。没剩几个月了。", "I'm ill, miss. I've only got a few months left."),
+ CL("qin_lie"),
+ K("那句谎话，我背了三年。我背不动了。", "I've carried that lie for three years. I can't carry it any more.", hold=1),
+ CL("qin_seven", then=("yu_seven16", 2.6)),
+ K("我说，车上只有六个人。可我数过，是七个。", "I said there were six people on the train. But I'd counted seven."),
+ CL("papers16"),
+ J("那六份证词，就是他交给我的。", "He was the one who gave me the six statements."),
+ PAST(0), CL("qin_cab", then=("switch16", 2.3)),
+ J("今晚的灯，今晚的广播，都是他在驾驶室里控制。", "Tonight's lights, tonight's voice: he was running them from the driver's cab."), MU("chase"),
+ CL("qin_last16"),
+ J("他说，这是他能做的，最后一件事。", "He said it was the last thing he could do.", hold=1),
+ CL("yu_radio"),
+ U("秦叔？秦叔！听见请回答！", "Mr Qin? Mr Qin! Answer me!"), WAIT(.4),
+ CL("radio16"),
+ J("对讲机里，什么声音也没有。", "Nothing came back on the radio."),
+ CL("yu_worry16"),
+ J("说好的，十分钟报一次平安。", "He'd promised to check in every ten minutes."),
+ CL("yu_run16"), FX("steps"),
+ J("我冲进驾驶室。", "I ran for the cab."),
+ CL("qin_floor16"), FX("hit"), WAIT(.7),
+ CL("yu_qin16"),
+ U("秦叔！", "Mr Qin!"),
+ CL("shen_check"),
+ D("让开，我看看。还有气。头上，挨了一下。", "Let me see. He's breathing. He's been hit on the head."),
+ CL("shen_care"),
+ D("我会照顾他的。你放心。", "I'll look after him. Don't you worry."),
+ CL("panel16", then=("button16", 2.0)), FX("rush"),
+ J("控制台，被人砸了。开门的按钮，没有了。", "The controls had been smashed. The button for the doors was gone."),
+ CL("tunnel16", then=("yu_end16", 2.0)),
+ J("有人比我更不想，让这趟车停下来。", "Someone wanted this train to keep going even more than I did."), FX("boom"), WAIT(.5),
+], mood="mystery", ticks=(1, 3, 4, 5, 6), eight=1)
+
 def build(n):
     """then=(name, seconds): cut to another clip that many seconds into the shot; several cuts: ((name, seconds), ..). (name, seconds, "insert", options) cuts to a drawn picture"""
     F = film.build(n); F.clips = f"{film.HERE}/assets/acted/ep{n:02d}"; L = []

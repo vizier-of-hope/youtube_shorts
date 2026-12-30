@@ -1,0 +1,16 @@
+"""ep08_count.py : "tonight there are seven": one face per passenger, seven frames each, the seventh is Jiang Yu -> assets/acted/ep08/count8.mp4"""
+import subprocess,cv2,numpy as np
+A="/home/user/youtube_shorts/lasttrain/assets/acted/"; SHOTS=[("ep02/c_zhou",3,7),("ep02/qin_smile",20,7),("ep02/c_tao",3,7),("ep02/c_gu",3,7),("ep08/bei_yes",0,7),("ep08/shen_wait",0,7),("ep08/yu_fast",48,15)]
+def rd(p):
+    c=cv2.VideoCapture(p); L=[]
+    while 1:
+        ok,f=c.read()
+        if not ok: return L
+        L.append(f)
+F=[]
+for n,a,k in SHOTS:
+    L=rd(A+n+".mp4")[a:a+k]; assert len(L)==k,n
+    for i,f in enumerate(L): h,w=f.shape[:2]; z=1.10-.012*i if k==7 else 1.06+.004*i; F.append(cv2.warpAffine(f,np.float32([[z,0,w/2*(1-z)],[0,z,h*.3*(1-z)]]),(w,h),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REPLICATE))
+print(len(F),{f.shape for f in F}); h,w=F[0].shape[:2]
+p=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","bgr24","-s",f"{w}x{h}","-r","24","-i","-","-an","-c:v","libx264","-preset","slow","-crf","14","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-vf","scale=out_color_matrix=bt709",A+"ep08/count8.mp4"],stdin=subprocess.PIPE); p.communicate(np.stack(F).tobytes())
+cv2.imwrite("/tmp/claude-0/s/943993868521/scratchpad/wan/x14.jpg",np.hstack([cv2.resize(F[k],(270,490)) for k in (3,10,17,24,31,38,50)]))

@@ -40,5 +40,6 @@ What to write in a direction:
 - Paper in a hand stays blank in the start picture and still gets scribbles in the final take. `ep08_print.py` follows the outline of the paper, lays clean old paper over it and prints on that, behind the fingers. `ep08_ticket.py` animates the close-up of a handwritten ticket from a still.
 - When the story counts the passengers, look into the far end of the carriage and behind every collar. `ep08_grade.py` tightens the frame (`closer`) or turns strangers into the wall next to them (`aisle`).
 - Black hair turns brown as soon as an actor moves. Correct it in two zones (`two`): the crown completely, the fringe and the sides only where the pixels are brown and not skin or ceiling.
+- A wide shot of all passengers brings a crowd at the far end. `ep08_count.py` shows one face per passenger instead, seven frames each, with a tick for each.
 
 Models: FastWan2.2-TI2V-5B-FullAttn (Apache 2.0), umt5-xxl (Apache 2.0), taew2_2 decoder (MIT), RealVisXL Lightning with IP-Adapter for faces.

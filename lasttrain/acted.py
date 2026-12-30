@@ -346,7 +346,7 @@ EP(8, "我们见过", "We've Met", "01:10", OLD[8]["tease"], OLD[8]["tease_en"],
  T("那第七条……是谁的？", "Then rule seven… whose is that?", hold=1),
  CL("shen_wait"),
  D("不对。", "Wait.", hold=1),
- CL("shen_count", then=("seven", 2.7)),
+ CL("shen_count", then=("count8", 2.7)),
  D("三年前，是六个人。今晚上车的，是七个。", "There were six of us three years ago. Tonight, seven got on.", hold=1),
  CL("shen_turn"),
  J("她转过头，看着我。", "She turned and looked at me."),
@@ -410,6 +410,7 @@ def build(n):
         L.append(s); th = s["o"].get("then") or (); end = s["t"] + s["d"]; th = (th,) if th and isinstance(th[0], str) else th
         for i, (name, at, *x) in enumerate(th):
             L[-1]["d"] = s["t"] + at - L[-1]["t"]; L.append(dict(s, type=x[0] if x else "clip", name=name, t=s["t"] + at, d=end - s["t"] - at, o=x[1] if x else {}))
+    F.fx += [(s["t"] + i * 7 / film.FPS, "tick" if i < 6 else "hit", .8 if i < 6 else .7) for s in L if s["name" if "name" in s else "type"] == "count8" for i in range(7)]          # one tick per passenger, the seventh lands hard
     F.shots = L; return F
 def plan(n):
     """clip name -> frames needed, rounded up to what the generator makes (4k + 1)"""

@@ -10,7 +10,7 @@ OLD = dict(EPISODES)
 EP(1, "七个人", "Seven People", "23:47", OLD[1]["tease"], OLD[1]["tease_en"], [
  IN("rules", focus=1),
  J("守则第一条：车上只有六个人。", "Rule one: there are only six people on this train."),
- CL("seven"),
+ CL("count1"),
  J("可我数了两遍。七个。", "But I counted twice. Seven."), FX("hit"), WAIT(.35),
  CL("ink"),
  J("字是手写的。墨，好像还没有干。", "The rules were written by hand. The ink still looked wet."),
@@ -410,7 +410,7 @@ def build(n):
         L.append(s); th = s["o"].get("then") or (); end = s["t"] + s["d"]; th = (th,) if th and isinstance(th[0], str) else th
         for i, (name, at, *x) in enumerate(th):
             L[-1]["d"] = s["t"] + at - L[-1]["t"]; L.append(dict(s, type=x[0] if x else "clip", name=name, t=s["t"] + at, d=end - s["t"] - at, o=x[1] if x else {}))
-    F.fx += [(s["t"] + i * 7 / film.FPS, "tick" if i < 6 else "hit", .8 if i < 6 else .7) for s in L if s["name" if "name" in s else "type"] == "count8" for i in range(7)]          # one tick per passenger, the seventh lands hard
+    F.fx += [(s["t"] + i * 7 / film.FPS, *(("hit", .7) if i == 6 and n == 8 else ("tick", .8))) for s in L if str(s.get("name", "")).startswith("count") for i in range(7)]          # one tick per passenger, the seventh lands hard
     F.shots = L; return F
 def plan(n):
     """clip name -> frames needed, rounded up to what the generator makes (4k + 1)"""

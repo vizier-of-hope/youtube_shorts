@@ -10,7 +10,7 @@ Viewers get a puzzle to argue about in the comments: which rule is the lie, who 
 |---|---|
 | `episodes/ep01.mp4` … `ep30.mp4` | Finished videos: 1080×1920, 30 fps, H.264 + AAC, Chinese captions burned in |
 | `episodes/subtitles/` | Chinese and English `.srt` for every episode |
-| `acted/ep01.mp4` to `ep09.mp4` | The first nine episodes as full drama: people move through real scenes (1080×1920, 24 fps), with subtitles in `acted/subtitles/`. Post these in place of the portrait versions |
+| `acted/ep01.mp4` to `ep10.mp4` | The first ten episodes as full drama: people move through real scenes (1080×1920, 24 fps), with subtitles in `acted/subtitles/`. Post these in place of the portrait versions |
 | `covers/ep01.jpg` … `ep30.jpg` | Cover images |
 | `posts.csv` | Per episode: caption with hashtags, a comment to pin, and Shorts title and description |
 

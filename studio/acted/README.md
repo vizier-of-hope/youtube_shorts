@@ -47,3 +47,6 @@ Models: FastWan2.2-TI2V-5B-FullAttn (Apache 2.0), umt5-xxl (Apache 2.0), taew2_2
 - Check hair cut and fringe from shot to shot before filming, not only hair colour. In episode 9 the opening shot had to be made again for that reason (`ep09_home.py`).
 - A correction of dark hair must end softly at the neck, or the coat gets a horizontal edge (`ep09_line.py`).
 - An empty hanging strap turns into a clock face in the final take, and a dark window behind an old man into a second head: `hoop` and `night` in `ep09_grade.py`.
+- A made-up sign on a wall is best erased, not painted over: `erase()` in `ep10_grade.py` follows the wall and lets the bare wall around the sign flow over it, seams and light included.
+- Loose hairs across the forehead turn into a grid of lines and pink spots on a monitor into lettering. Take both out of the start picture before the rehearsal (`ep10_fix.py`).
+- A ride through a tunnel needs a direction that names the camera ("the camera moves forward very fast along the rails, lamps rush toward the camera"), or the picture stands still.

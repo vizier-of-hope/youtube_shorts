@@ -425,7 +425,7 @@ EP(10, "是我写的", "I Wrote Them", "01:35", OLD[10]["tease"], OLD[10]["tease
  J("每一个人。", "Every single one.", hold=1),
  CL("tao_insane"),
  T("你疯了！放我们下去！", "You're insane! Let us off!"),
- CL("tunnel10"),
+ CL("tunnel10", then=("yu_alone", 2.1)),
  U("七号线，今晚检修。整条隧道，只有我们。", "Line 7 is closed for repairs tonight. We're alone in the tunnel."),
  CL("yu_dawn"),
  U("没有信号，没有司机。天亮之前，不会停。", "No signal, no driver. It won't stop before dawn."),
@@ -452,7 +452,8 @@ def build(n):
         L.append(s); th = s["o"].get("then") or (); end = s["t"] + s["d"]; th = (th,) if th and isinstance(th[0], str) else th
         for i, (name, at, *x) in enumerate(th):
             L[-1]["d"] = s["t"] + at - L[-1]["t"]; L.append(dict(s, type=x[0] if x else "clip", name=name, t=s["t"] + at, d=end - s["t"] - at, o=x[1] if x else {}))
-    F.fx += [(s["t"] + i * 7 / film.FPS, *(("hit", .7) if i == 6 and n == 8 else ("tick", .8))) for s in L if str(s.get("name", "")).startswith("count") for i in range(7)]          # one tick per passenger, the seventh lands hard
+    many, step = (6, 20) if n == 10 else (7, 7)
+    F.fx += [(s["t"] + i * step / film.FPS, *(("hit", .7) if i == 6 and n == 8 else ("tick", .8))) for s in L if str(s.get("name", "")).startswith("count") for i in range(many)]          # one tick per passenger, the seventh lands hard
     F.shots = L; return F
 def plan(n):
     """clip name -> frames needed, rounded up to what the generator makes (4k + 1)"""

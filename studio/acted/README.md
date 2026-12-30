@@ -43,3 +43,7 @@ What to write in a direction:
 - A wide shot of all passengers brings a crowd at the far end. `ep08_count.py` shows one face per passenger instead, seven frames each, with a tick for each.
 
 Models: FastWan2.2-TI2V-5B-FullAttn (Apache 2.0), umt5-xxl (Apache 2.0), taew2_2 decoder (MIT), RealVisXL Lightning with IP-Adapter for faces.
+- A filmed close-up of hands can burn out into flat white patches. `still()` in `ep09_grade.py` uses the start picture itself instead, with a slow push in and a little sway of the hand held camera.
+- Check hair cut and fringe from shot to shot before filming, not only hair colour. In episode 9 the opening shot had to be made again for that reason (`ep09_home.py`).
+- A correction of dark hair must end softly at the neck, or the coat gets a horizontal edge (`ep09_line.py`).
+- An empty hanging strap turns into a clock face in the final take, and a dark window behind an old man into a second head: `hoop` and `night` in `ep09_grade.py`.

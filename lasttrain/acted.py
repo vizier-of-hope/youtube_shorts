@@ -488,6 +488,43 @@ EP(11, "六句话", "Six Sentences", "01:47", OLD[11]["tease"], OLD[11]["tease_e
  J("我没有回答。那一条，是姐姐留给我的。", "I didn't answer. That one was from my sister, to me."), WAIT(.4),
 ], mood="mystery", ticks=(1, 3, 4, 5, 6))
 
+EP(12, "生日蛋糕", "The Birthday Cake", "01:59", OLD[12]["tease"], OLD[12]["tease_en"], [
+ PAST(), CL("sisters12"), MU("warm"),
+ J("我们家，只有我和姐姐。", "At home it was just my sister and me."),
+ CL("qing_cook"),
+ J("我十二岁起，就是她把我养大的。", "She'd raised me since I was twelve."),
+ CL("qing_rain"),
+ J("她叫晴，我叫雨。她说，雨停了，就是晴天。", "She was Clear Sky, I was Rain. She'd say: when the rain stops, the sky clears."),
+ CL("booth12", then=("city12", 2.0)),
+ J("她是七号线的报站员。整座城市，都听过她的声音。", "She was the voice of Line 7. The whole city had heard her."),
+ CL("yu_proud"),
+ J("坐地铁的时候，我总跟别人说，那是我姐。", "On the metro I used to tell strangers: that's my sister."),
+ CL("booth13"),
+ Q("下一站，槐安。请小心，脚下的空隙。", "Next stop, Huai'an. Please mind the gap.", hold=1, pa=1),
+ CL("qing_shop", then=("cake12", 2.5)),
+ J("那天，是我二十三岁生日。她去给我取蛋糕。", "It was my twenty-third birthday. She'd gone to pick up my cake."),
+ UI("voice", n=1, then=("qing_call", 1.1)), FX("ding"),
+ Q("小雨，末班车赶上啦！蛋糕没压坏，你别睡啊。", "Rain! I made the last train! The cake's in one piece. Don't fall asleep!", hold=1, phone=1),
+ CL("yu_wait12"),
+ J("我等到了天亮。", "I waited until morning."), MU("sad"),
+ CL("plates12"),
+ J("两个盘子。一盒蜡烛。没有蛋糕。", "Two plates. A box of candles. No cake.", hold=1),
+ CL("yu_found"),
+ J("第二天，我才听见，她最后一条语音。", "Only the next day did I hear her last message."),
+ UI("voice", n=2), FX("ding"),
+ J("零点五十二分。只有十一秒。", "Sent at 12:52 a.m. Eleven seconds."),
+ CL("yu_night12"),
+ J("三年里，我听了一千多遍。", "In three years I've played it more than a thousand times."),
+ CL("yu_ear12"),
+ Q("小雨，别怕。", "Rain, don't be afraid.", hold=1, phone=1), WAIT(.4),
+ CL("door12"),
+ Q("天亮之前，门会开的。", "Before dawn, the doors will open.", hold=1, phone=1), WAIT(.5),
+ PAST(0), CL("yu_said12"),
+ U("第七条，是她说的。", "Rule seven is what she said."),
+ CL("yu_which12", then=("yu_last12", 1.7)),
+ U("我只想知道。她在哪一扇门后面？", "I just want to know. Which door was she behind?"), FX("boom"), WAIT(.5),
+], mood="warm", ticks=(1, 3, 4, 5, 6))
+
 def build(n):
     """then=(name, seconds): cut to another clip that many seconds into the shot; several cuts: ((name, seconds), ..). (name, seconds, "insert", options) cuts to a drawn picture"""
     F = film.build(n); F.clips = f"{film.HERE}/assets/acted/ep{n:02d}"; L = []

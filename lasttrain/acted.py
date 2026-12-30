@@ -403,6 +403,48 @@ EP(9, "第七个人", "The Seventh Person", "01:22", OLD[9]["tease"], OLD[9]["te
  J("然后，我不想再演了。", "And then I was done pretending."), FX("hit"), WAIT(.6),
 ], mood="mystery", ticks=(1, 3, 4, 5, 6))
 
+EP(10, "是我写的", "I Wrote Them", "01:35", OLD[10]["tease"], OLD[10]["tease_en"], [
+ CL("yu_wrote"),
+ U("对。守则，是我写的。", "Yes. I wrote the rules."), FX("hit"), WAIT(.3),
+ CL("yu_hand10"),
+ U("姐姐的字，是她手把手教我的。", "My sister taught me to write. Our handwriting's the same.", hold=1),
+ CL("speaker10", then=("yu_tick10", 1.5)),
+ U("广播，是我放的。勾，是我画的。", "I played the announcements. I drew the ticks.", hold=1),
+ CL("tao_woman"),
+ T("那个站台上的女人……", "And the woman on the platform…"),
+ CL("dummy10"),
+ U("一件大衣，一个假人。", "A coat, on a shop dummy."),
+ CL("yu_stand10"), MU("tense"),
+ U("这趟车，也是我开出来的。", "And I'm the one who sent this train out."),
+ CL("yu_job"),
+ J("姐姐失踪以后，我考进了地铁公司。", "After my sister vanished, I got a job at the metro company."),
+ CL("yu_files"),
+ J("我用了三年，查清楚一件事。", "It took me three years to be sure of one thing."),
+ CL("count10"),
+ J("那晚车上的六个人，全都说了谎。", "All six people on board that night had lied."), FX("boom"),
+ J("每一个人。", "Every single one.", hold=1),
+ CL("tao_insane"),
+ T("你疯了！放我们下去！", "You're insane! Let us off!"),
+ CL("tunnel10"),
+ U("七号线，今晚检修。整条隧道，只有我们。", "Line 7 is closed for repairs tonight. We're alone in the tunnel."),
+ CL("yu_dawn"),
+ U("没有信号，没有司机。天亮之前，不会停。", "No signal, no driver. It won't stop before dawn."),
+ CL("gu_threat"),
+ G("你信不信，我现在就弄死你！", "I could kill you right now!"),
+ CL("yu_ahead"),
+ U("可以啊。那就没人知道，门怎么开了。", "Go ahead. Then nobody will know how to open the doors."),
+ CL("gu_quiet"),
+ J("他们终于，安静了。", "At last, they went quiet.", hold=1),
+ CL("shen_want"),
+ D("你想要什么？", "What do you want?"),
+ CL("yu_sister"),
+ U("我姐姐，上了这趟车。", "My sister got on this train."),
+ CL("yu_down"),
+ U("她，是怎么下去的？", "How did she get off?", hold=1), WAIT(.5),
+ CL("yu_truth"),
+ U("谁不说实话，谁就别想下车。", "Nobody gets off until I hear the truth.", hold=1), FX("hit"), WAIT(.5),
+], mood="mystery", ticks=(1, 3, 4, 5, 6))
+
 def build(n):
     """then=(name, seconds): cut to another clip that many seconds into the shot; several cuts: ((name, seconds), ..). (name, seconds, "insert", options) cuts to a drawn picture"""
     F = film.build(n); F.clips = f"{film.HERE}/assets/acted/ep{n:02d}"; L = []

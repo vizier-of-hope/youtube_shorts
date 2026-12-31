@@ -39,3 +39,15 @@ S={
 J={}
 for k,(a,b) in S.items(): J["E14F_"+k]=a; J["e14_"+k]=b
 json.dump(J,open("/tmp/claude-0/s/943993868521/scratchpad/wan/e14.json","w"),ensure_ascii=False,indent=0); print(len(S),"shots")
+
+# second round of start pictures
+S2={
+"shen_hands14":"Close-up of a lap in a beige trench coat with a belt, seen from above: two slim pale hands of a Chinese woman hold each other tightly on the beige cloth, knuckles white. Only the coat, the lap and the hands fill the picture. Cool white fluorescent light. Realistic film still.",
+"key14":"Close-up of an old steel train key lying on a dark metal table: a short round steel tube with a triangular hole at its end, a simple crossbar handle in the shape of the letter T, scratched metal. Cold light from one side, deep shadows. Realistic film still.",
+"tao_ears14":"Medium close shot of a young Chinese woman with two loose brown pigtails and a pink jacket with a fluffy cream collar, sitting on the floor in the corner of a dark subway carriage, terrified, both flat hands pressed hard against the sides of her head over her ears, elbows raised to both sides, eyes squeezed shut, brows drawn together, lips pressed together. Faint cold light from one side. Realistic film still.",
+"yu_then14":"Close-up of the face of a young Chinese woman with black hair in a low ponytail, charcoal grey wool coat and black turtleneck, in front of a plain dark subway window at night, suddenly sharp and suspicious, one eyebrow raised a little, looking at someone beside the camera, lips slightly open. Cool white fluorescent light. Realistic film still.",
+"gu_notme":"Close shot of a Chinese man with slicked back black hair, a dark grey suit and a burgundy shirt with open collar, in a night subway train with blue benches, frightened and angry, both open palms held in front of his chest, looking at someone beside the camera, mouth open. Cool white fluorescent light. Realistic film still.",
+}
+import json
+json.dump({"E14F_"+k+"B":a for k,a in S2.items()},open("/tmp/claude-0/s/943993868521/scratchpad/wan/e14b.json","w"),ensure_ascii=False,indent=0)
+json.dump({"E14F_yu_why14B":"Close shot, slightly from below, of a young Chinese woman with black hair in a low ponytail, charcoal grey wool coat and black turtleneck, standing in a modern night subway train with blue benches and a steel pole, chin raised, cold angry eyes staring at someone beside the camera, lips slightly open. Cool white fluorescent light. Realistic film still."},open("/tmp/claude-0/s/943993868521/scratchpad/wan/e14c.json","w"),ensure_ascii=False)

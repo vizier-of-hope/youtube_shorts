@@ -36,3 +36,20 @@ S={
 J={}
 for k,(a,b) in S.items(): J["E12F_"+k]=a; J["e12_"+k]=b
 json.dump(J,open("/tmp/claude-0/s/943993868521/scratchpad/wan/e12.json","w"),ensure_ascii=False,indent=0); print(len(S),"shots")
+
+# second round of start pictures: a smartphone needs its shape and its screen named ("phone at the ear" gave an old receiver), "two" plates need their places, the coat its colour in front
+QR="a beautiful 26 year old Chinese woman in a bright deep red wool coat, long wavy black hair, a cream knitted scarf"
+S2={
+"plates12":"High angle close shot of a small wooden table: one empty white plate on the left, one empty white plate on the right, between them a small flat paper box with a row of thin unlit coloured birthday candles lying in it. An empty wooden chair behind the table. Cold blue morning light from a window. Realistic film still.",
+"yu_found":f"Close shot of {YH}, sitting on the edge of a bed in the grey morning light. She holds a thin flat black smartphone with a glass screen in one hand against her ear, a modern mobile phone. Frightened, eyes wide open, lips closed. Realistic film still.",
+"yu_night12":"Close shot of a pretty young Chinese woman with loose long black hair and a grey sweater, lying on her side, her cheek on a white pillow, in a dark bedroom at night. A thin flat black smartphone with a glowing screen lies on the pillow in front of her face, its soft light on her sad face, eyes open, lips closed. Realistic film still.",
+"qing_shop":f"Medium close shot of {QR}, standing in a small warm lit bakery at night, happy, looking at a closed square white paper box with a red ribbon in her hands, lips closed. Red coat, red sleeves."+HW,
+"qing_call":f"Medium close shot of {QR}, standing in {TR}, happy, a soft smile, lips slightly open, holding a thin flat smartphone in front of her chin like for a voice message, a closed square white paper box with a red ribbon in her other arm. Dark window behind her. Red coat, red sleeves."+L,
+}
+json.dump({"E12F_"+k+"B":a for k,a in S2.items()},open("/tmp/claude-0/s/943993868521/scratchpad/wan/e12b.json","w"),ensure_ascii=False,indent=0)
+# third round: the word "candle" always brings flames, "frightened" an open mouth
+S3={
+"plates12":"High angle close shot of a small wooden table in cold blue morning light: one empty white plate on the left, one empty white plate on the right, between them a small flat cardboard packet with thin pastel coloured wax sticks lying side by side in it, new and unused, like pencils in a box. An empty wooden chair behind the table. Grey dawn, no lamp. Realistic film still.",
+"yu_found":f"Close shot of {YH}, sitting on the edge of a bed in the grey morning light. She holds a thin flat black smartphone in one hand against her ear and listens in silence, pale, worried eyes, her lips pressed together, mouth closed. Realistic film still.",
+}
+json.dump({"E12F_"+k+"C":a for k,a in S3.items()},open("/tmp/claude-0/s/943993868521/scratchpad/wan/e12c.json","w"),ensure_ascii=False,indent=0)

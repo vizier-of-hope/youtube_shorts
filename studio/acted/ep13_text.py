@@ -63,3 +63,6 @@ open("/tmp/claude-0/s/943993868521/scratchpad/wan/e13c.json","w"),ensure_ascii=F
 
 # Uncle Zhou again: the first take pulled his mouth to one side
 json.dump({"e13_zhou_dare_2":"An older man with short grey hair and a brown leather jacket stands in a night subway train, ashamed, eyes lowered. He speaks a few quiet words with small calm lip movements, his face stays turned the same way, then he closes his mouth and breathes out. Still camera. Natural colours, sharp detail, realistic film."},open("/tmp/claude-0/s/943993868521/scratchpad/wan/e13e.json","w"),ensure_ascii=False)
+
+# the last picture again: brown teeth in the first take
+json.dump({"e13_shen_doctor_2":"Extreme close-up of a middle aged woman with neat black hair and a beige trench coat in a night subway train. She looks straight into the camera, calm, unreadable. She murmurs three soft words, her lips hardly part, then her lips close and stay closed, she keeps looking, a slow blink, eyes wet. Her head stays still. Slow camera push in. Even soft white light. Natural colours, sharp detail, realistic film."},open("/tmp/claude-0/s/943993868521/scratchpad/wan/e13f.json","w"),ensure_ascii=False)

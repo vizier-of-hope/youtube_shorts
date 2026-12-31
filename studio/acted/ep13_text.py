@@ -60,3 +60,6 @@ json.dump({
 "e13_bei_door13_2":"A young man in a yellow rain jacket with a yellow hood and a white helmet stands still in front of a closed brown door in a dim corridor. He looks down, then at the door, blinks, swallows, lips pressed together. His fist stays beside the door. Locked still camera, tripod shot, same framing from start to end. Natural colours, sharp detail, realistic film.",
 "e13_gu_shove13_2":"A man with messy black hair, a dark grey suit and an open burgundy shirt in a night subway train shouts in rage and leans forward, both open hands stay spread in front of his shoulders, all fingers sharp and clear, his whole body jolts forward once. Still camera. Natural colours, sharp detail, realistic film."},
 open("/tmp/claude-0/s/943993868521/scratchpad/wan/e13c.json","w"),ensure_ascii=False,indent=0)
+
+# Uncle Zhou again: the first take pulled his mouth to one side
+json.dump({"e13_zhou_dare_2":"An older man with short grey hair and a brown leather jacket stands in a night subway train, ashamed, eyes lowered. He speaks a few quiet words with small calm lip movements, his face stays turned the same way, then he closes his mouth and breathes out. Still camera. Natural colours, sharp detail, realistic film."},open("/tmp/claude-0/s/943993868521/scratchpad/wan/e13e.json","w"),ensure_ascii=False)

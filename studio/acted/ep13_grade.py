@@ -34,4 +34,11 @@ def blackhair(E1,E2,g=.74):
         for a in L: q=a.astype(np.float32); l=q.mean(-1,keepdims=True); R.append(mix(q,l*g*np.array([1,.99,1.02],np.float32),E*np.clip((125-l)/45,0,1)))
         return R
     return go
-GRADE={"pole13":move("pole13",polecam,prep=clean),"red_floor":move("red_floor",slow(1.0,1.1,.4,.72),lambda i,n,a:a*.93,palm),"cake_floor":move("cake_floor",slow(1.02,1.12,.62,.55,.02)),"alarm13":move("alarm13",slow(1.02,1.16,.6,.42,.008),warn)}
+def yellowcoat(L):
+    """the rain jacket turned brown: yellow again; skin has far less yellow in it"""
+    R=[]; y,x=np.mgrid[:1280,:704]; low=np.maximum(np.clip((y-640)/60,0,1),np.clip((235-x)/40,0,1)).astype(np.float32); neck=blur(((((x-335)/115.)**2+((y-575)/105.)**2)<1).astype(np.float32),20)[...,None]
+    for a in L:
+        q=a.astype(np.float32); r,g,b=q[...,0],q[...,1],q[...,2]; l=.45*r+.45*g+.1*b; m=blur((low*np.clip((g-b-24)/16,0,1)*np.clip((r-g+4)/8,0,1)).astype(np.float32),2)[...,None]
+        s=np.clip((r-g-12)/14,0,1)*np.clip((g-b-22)/16,0,1)*np.clip((165-g)/25,0,1); q=mix(q,np.stack([r,g*.93,np.maximum(b,r*.62)],-1),blur(s.astype(np.float32),3)[...,None]*neck*.8); n=np.stack([np.minimum(l*1.42,l*.8+88),np.minimum(l*1.08,l*.7+52),l*.16],-1); R.append(mix(q,n,m*.85))
+    return R
+GRADE={"bei_past13":yellowcoat,"bei_three":blackhair((350,330,300,230),(385,560,165,235),.58),"pole13":move("pole13",polecam,prep=clean),"red_floor":move("red_floor",slow(1.0,1.1,.4,.72),lambda i,n,a:a*.93,palm),"cake_floor":move("cake_floor",slow(1.02,1.12,.62,.55,.02)),"alarm13":move("alarm13",slow(1.02,1.16,.6,.42,.008),warn)}

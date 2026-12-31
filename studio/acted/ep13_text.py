@@ -66,3 +66,6 @@ json.dump({"e13_zhou_dare_2":"An older man with short grey hair and a brown leat
 
 # the last picture again: brown teeth in the first take
 json.dump({"e13_shen_doctor_2":"Extreme close-up of a middle aged woman with neat black hair and a beige trench coat in a night subway train. She looks straight into the camera, calm, unreadable. She murmurs three soft words, her lips hardly part, then her lips close and stay closed, she keeps looking, a slow blink, eyes wet. Her head stays still. Slow camera push in. Even soft white light. Natural colours, sharp detail, realistic film."},open("/tmp/claude-0/s/943993868521/scratchpad/wan/e13f.json","w"),ensure_ascii=False)
+
+# third try: the second one kept her lips closed
+json.dump({"e13_shen_doctor_3":"A middle aged woman with neat black hair and a beige trench coat in a night subway train looks straight into the camera and says one short sentence with clear pronunciation: her mouth opens a little and closes again with every word, clean white teeth, a calm soft voice. After the sentence she is silent, her lips meet and she keeps looking into the camera. Her head stays in place. Steady even white light, still camera. Natural colours, soft contrast, sharp detail, realistic film."},open("/tmp/claude-0/s/943993868521/scratchpad/wan/e13g.json","w"),ensure_ascii=False)

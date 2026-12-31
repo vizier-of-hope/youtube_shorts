@@ -53,6 +53,15 @@ def nobead(box,n=9,lo=3):
         for a in L: a=a.copy(); q=a[y0:y1,x0:x1].astype(np.float32); l=q.mean(-1); th=np.clip(l-cv2.morphologyEx(l,cv2.MORPH_OPEN,E)-lo,0,None); o=cv2.morphologyEx(q,cv2.MORPH_OPEN,E); m=blur(np.clip(th/7,0,1),.8)*W; a[y0:y1,x0:x1]=mix(q,blur(o,1.0),m[...,None]); R.append(a)
         return R
     return go
+def teeth(box,dim=.78,sig=(6.0,1.8),red=19):
+    """uneven teeth in an open mouth: what is hardly red between the lips becomes soft from side to side and lies in the shadow of the mouth; lips and skin stay. box: only the mouth"""
+    def go(L):
+        x0,y0,x1,y1=box; R=[]; E=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5)); h,w=y1-y0,x1-x0; r=np.linspace(0,1,10,dtype=np.float32); W=np.ones((h,w),np.float32); W[:10]*=r[:,None]; W[-10:]*=r[::-1,None]; W[:,:10]*=r; W[:,-10:]*=r[::-1]
+        for a in L:
+            a=a.copy(); q=a[y0:y1,x0:x1].astype(np.float32); b=blur(q,1.3); k=((b[...,0]-b[...,1]<red)&(b.mean(-1)<108)).astype(np.uint8); k=cv2.morphologyEx(cv2.morphologyEx(k,cv2.MORPH_OPEN,E),cv2.MORPH_CLOSE,E); m=blur(k.astype(np.float32),1.4)*W; f=k.astype(np.float32)[...,None]
+            g=cv2.GaussianBlur(q*f,(0,0),sigmaX=sig[0],sigmaY=sig[1])/(cv2.GaussianBlur(f,(0,0),sigmaX=sig[0],sigmaY=sig[1]).reshape(h,w,1)+1e-3); a[y0:y1,x0:x1]=mix(q,(g*.78+q*.22)*dim,m[...,None]); R.append(a)
+        return R
+    return go
 def sheen(q,l): d=blur(q[...,0]-q[...,2],1.5); return q*.5+5,np.clip((34-d)/10,0,1)*np.clip((l[...,0]-22)/16,0,1)
 LOCK11=[(362,192),(385,177),(430,172),(470,190),(490,240),(482,290),(452,312),(425,287),(400,257),(376,228)]
-GRADE={"yu_unchanged":steel((250,0,420,205),(572,0,704,380)),"zhou_state":keyed(ZHOU,silver),"tao_state":noviolet((255,560,560,880)),"room11":calm(3,24),"yu_true":nobead((305,575,356,670)),"yu_notrules":keyed({0:(LOCK11[:5],LOCK11[5:])},sheen,4.0)}
+GRADE={"yu_unchanged":steel((250,0,420,205),(572,0,704,380)),"zhou_state":keyed(ZHOU,silver),"tao_state":noviolet((255,560,560,880)),"room11":calm(3,24),"yu_true":chain(nobead((305,575,356,670)),teeth((338,690,486,778))),"yu_notrules":keyed({0:(LOCK11[:5],LOCK11[5:])},sheen,4.0)}

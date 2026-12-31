@@ -54,3 +54,5 @@ Models: FastWan2.2-TI2V-5B-FullAttn (Apache 2.0), umt5-xxl (Apache 2.0), taew2_2
 - Light from straight above draws a moustache under a nose; lighten the upper lip in the start picture (`lift()` in `ep11_fix.py`).
 - Brass straps, brown roots on a moving head, a violet cast on skin and clouds on an empty wall are cured by `steel()`, `keyed()`, `noviolet()` and `calm()` in `ep11_grade.py`.
 - A ride through a tunnel needs a direction that names the camera ("the camera moves forward very fast along the rails, lamps rush toward the camera"), or the picture stands still.
+
+**Teeth and photos (episode 11).** If a new seed and better wording still leave uneven teeth in an extreme close-up, `teeth()` in `ep11_grade.py` softens only what is hardly red between the lips and puts it in shadow; give it a box around the mouth alone. Drawn pages (statements, chat heads) take their photos from `lasttrain/assets/acted/id/`, made by `idphotos.py` with the cut-out model in `matte.py`, so that they show the acted cast and not the portrait cast.

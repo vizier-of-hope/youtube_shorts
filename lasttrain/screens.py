@@ -1,5 +1,5 @@
 """Phone, station-clock, statement and video screens. All fictional interfaces."""
-import functools, math, random
+import functools, math, os, random
 import numpy as np
 from engine.gfx import *
 from engine.scenes import vig
@@ -9,9 +9,15 @@ from lasttrain.look import backdrop, scene
 BGC = dict(yu="#2c3a40", qing="#5c2a26", shen="#5a5140", tao="#6a3f4c", bei="#5b5320", gu="#3a2228", zhou="#43332a", qin="#28384c")
 FULL = dict(shen="沈若华", tao="陶桃", bei="程北", gu="顾衍", zhou="周建国", qin="秦福")
 
+IDS = None          # acted.py sets a folder here: photos of the acted cast instead of the portrait cast
+@functools.lru_cache(16)
+def idphoto(who): return skia.Image.open(f"{IDS}/{who}.jpg").makeRasterImage() if IDS and os.path.exists(f"{IDS}/{who}.jpg") else None
 @functools.lru_cache(64)
 def avatar(who, r=52):
-    def f(c): c.clipPath(skia.Path().addOval(skia.Rect.MakeWH(2 * r, 2 * r)), True); c.drawImageRect(headshot(who, 4 * r, BGC[who]), skia.Rect.MakeWH(2 * r, 2 * r), SO)
+    def f(c):
+        c.clipPath(skia.Path().addOval(skia.Rect.MakeWH(2 * r, 2 * r)), True); p = idphoto(who)
+        if p: c.drawImageRect(p, skia.Rect.MakeXYWH(0, 10, 400, 400), skia.Rect.MakeWH(2 * r, 2 * r), SO)
+        else: c.drawImageRect(headshot(who, 4 * r, BGC[who]), skia.Rect.MakeWH(2 * r, 2 * r), SO)
     return layer(f, 2 * r, 2 * r)
 def paper(c, x, y, w, h, r=6, tone=("#efe6d2", "#d3c6aa")):
     rrect(c, x + 8, y + 14, w, h, r, fill("#000000", .55, blur=20)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y, w, h), r, r), skia.Paint(Shader=lin(x, y, x + w * .4, y + h, [(0, tone[0]), (1, tone[1])]), AntiAlias=True)); c.save(); c.clipRect(skia.Rect.MakeXYWH(x, y, w, h)); q = random.Random(7)
@@ -57,7 +63,7 @@ def live_over(c, t, filmed=False):
 # ------------------------------------------------------------------ statements to the police
 def doc(c, t, o):
     who, r = o["who"], o["rule"]; c.drawImage(backdrop("police_room", 1), 0, 0); c.drawPaint(fill("#04080a", .45)); z = 1.02 + .02 * t; c.save(); c.translate(540, 760); c.scale(z, z); c.rotate(-1.2 + (r % 3) * 1.1); c.translate(-540, -760); paper(c, 110, 210, 860, 1040)
-    text(c, "询 问 笔 录", 540, 330, "serif", 68, "#2a2219", align="c"); rect(c, 170, 366, 740, 4, fill("#2a2219", .8)); c.save(); c.clipRect(skia.Rect.MakeXYWH(700, 400, 200, 240)); c.drawImageRect(headshot(who, 480, "#b9b6ab"), skia.Rect.MakeXYWH(680, 398, 240, 244), SO); c.restore(); c.drawRect(skia.Rect.MakeXYWH(700, 400, 200, 240), fill("#2a2219", .7, stroke=3))
+    text(c, "询 问 笔 录", 540, 330, "serif", 68, "#2a2219", align="c"); rect(c, 170, 366, 740, 4, fill("#2a2219", .8)); c.save(); c.clipRect(skia.Rect.MakeXYWH(700, 400, 200, 240)); c.drawImageRect(idphoto(who), skia.Rect.MakeXYWH(700, 400, 200, 240), SO) if idphoto(who) else c.drawImageRect(headshot(who, 480, "#b9b6ab"), skia.Rect.MakeXYWH(680, 398, 240, 244), SO); c.restore(); c.drawRect(skia.Rect.MakeXYWH(700, 400, 200, 240), fill("#2a2219", .7, stroke=3))
     text(c, "被询问人", 180, 460, "med", 38, "#6d5f47"); text(c, FULL[who], 180, 540, "serif", 72, "#1d1712"); text(c, "十一月十二日", 180, 616, "med", 38, "#6d5f47"); [rect(c, 180, 700 + i * 46, 700 - (i * 131) % 260, 13, fill("#8d8067", .45)) for i in range(3)]
     s = RULES[r - 1]; u = min(1, max(0, (t - .25) / 1.0)); L = balance(s, 64, 700); y0 = 930 if len(L) > 1 else 970
     for i, l in enumerate(L): rrect(c, 172, y0 - 62 + i * 96, (tw(l, "brush", 68) + 30) * u, 82, 8, fill("#e0452c", .22)); text(c, l, 186, y0 + i * 96, "brush", 68, "#17120d")

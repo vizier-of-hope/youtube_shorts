@@ -2,7 +2,7 @@
 python -m lasttrain.acted plan 1     how long every clip of episode 1 has to be, in frames
 python -m lasttrain.acted film 1     the finished episode, from the clips in assets/acted/ep01"""
 import os, sys
-from lasttrain import film
+from lasttrain import film, screens
 from lasttrain.dsl import *
 film.FPS = 24          # the clips are made at 24 frames a second
 OLD = dict(EPISODES)
@@ -697,6 +697,7 @@ EP(16, "老秦", "Old Qin", "02:49", OLD[16]["tease"], OLD[16]["tease_en"], [
  J("有人比我更不想，让这趟车停下来。", "Someone wanted this train to keep going even more than I did."), FX("boom"), WAIT(.5),
 ], mood="mystery", ticks=(1, 3, 4, 5, 6), eight=1)
 
+screens.IDS = f"{film.HERE}/assets/acted/id"
 def build(n):
     """then=(name, seconds): cut to another clip that many seconds into the shot; several cuts: ((name, seconds), ..). (name, seconds, "insert", options) cuts to a drawn picture"""
     F = film.build(n); F.clips = f"{film.HERE}/assets/acted/ep{n:02d}"; L = []

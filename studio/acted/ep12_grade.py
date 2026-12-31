@@ -14,4 +14,24 @@ def redcoat(L):
     for a in L:
         q=a.astype(np.float32); r,g,b=q[...,0],q[...,1],q[...,2]; m=np.clip((r-g-14)/14,0,1)*np.clip((b-g+10)/10,0,1)*np.clip((175-r)/25,0,1); m=blur(m.astype(np.float32),1.5)[...,None]; l=q.mean(-1); R.append(mix(q,np.stack([r*1.08,g*.42,b*.45],-1),m))
     return R
-GRADE={"plates12":push("plates12"),"cake12":redcoat}
+def screen(P,sig=26):
+    """a phone screen without signs: only its soft colours"""
+    def go(L):
+        R=[]; m=np.zeros(L[0].shape[:2],np.uint8); cv2.fillPoly(m,[np.int32(P)],255); f=(m/255.).astype(np.float32); d=cv2.GaussianBlur(f,(0,0),sig)[...,None]+1e-3; e=cv2.GaussianBlur(f,(0,0),1.6)[...,None]
+        for a in L: q=a.astype(np.float32); R.append(mix(q,cv2.GaussianBlur(q*f[...,None],(0,0),sig)/d,e))
+        return R
+    return go
+def quiet(box,f=24):
+    """a solid wall over which lights glide: the wall as it looks most of the time"""
+    def go(L):
+        x0,y0,x1,y1=box; M=np.median(np.stack([a[y0:y1,x0:x1] for a in L]),0).astype(np.float32); h,w=M.shape[:2]; k=np.ones((h,w),np.float32); r=np.linspace(0,1,f,dtype=np.float32); k[:f]*=r[:,None]; k[-f:]*=r[::-1,None]; k[:,-f:]*=r[::-1]
+        for i,a in enumerate(L): a=a.copy(); a[y0:y1,x0:x1]=mix(a[y0:y1,x0:x1].astype(np.float32),M,k[...,None]); L[i]=a
+        return L
+    return go
+def skin(P,col=42,k=.85):
+    """soft skin inside P (the pores of a hard lit close-up); edges stay"""
+    def go(L):
+        m=np.zeros(L[0].shape[:2],np.uint8); [cv2.fillPoly(m,[np.int32(p)],255) for p in P]; m=blur((m/255.).astype(np.float32),12)[...,None]*k
+        return [mix(a.astype(np.float32),cv2.bilateralFilter(cv2.medianBlur(a,7),13,col,9).astype(np.float32),m) for a in L]
+    return go
+GRADE={"yu_ear12":skin([[(100,520),(200,500),(330,480),(395,470),(400,640),(330,680),(330,760),(240,790),(180,720),(110,640)],[(500,500),(640,480),(680,560),(650,760),(600,800),(530,690)]]),"yu_which12":quiet((0,560,172,860)),"yu_night12":screen([(338,988),(704,940),(704,1078),(508,1100)]),"plates12":push("plates12"),"cake12":redcoat}

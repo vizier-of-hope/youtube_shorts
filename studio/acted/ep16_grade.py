@@ -9,4 +9,9 @@ def short(i,n,a): return a*(1+.55*(np.sin(i*1.9)*np.sin(i*.61)>.62)-.12*(np.sin(
 def pressed(i,n,a):
     """the light in the cabin sinks while the switch is held"""
     t=i/max(1,n-1); return a*(1-.45/(1+np.exp(-(t-.5)/.03)))
-GRADE={"panel16":move("panel16",slow(1.04,1.38,.56,.55),broken),"button16":move("button16",slow(1.05,1.3,.53,.52),short),"papers16":move("papers16",slow(1.03,1.22,.55,.45)),"switch16":move("switch16",slow(1.04,1.3,.55,.45),pressed),"radio16":move("radio16",slow(1.03,1.24,.52,.45,.012))}
+def window(i,n,a):
+    """only the tunnel is lit: the frame of the front window and the desk below stay dark"""
+    h,w=a.shape[:2]; m=np.zeros((h,w),np.float32); x0,y0,x1,y1=int(.03*w),int(.18*h),int(1.2*w),int(.845*h); cv2.rectangle(m,(x0+70,y0),(x1,y1),1,-1); cv2.rectangle(m,(x0,y0+70),(x1,y1-70),1,-1)
+    for y in (y0+70,y1-70): cv2.circle(m,(x0+70,y),70,1,-1)
+    m=cv2.GaussianBlur(m,(0,0),7)[...,None]; l=a.mean(-1,keepdims=True); return a*m+l*np.array([.12,.14,.18],np.float32)*(1-m)
+GRADE={"tunnel16":window,"panel16":move("panel16",slow(1.04,1.38,.56,.55),broken),"button16":move("button16",slow(1.05,1.3,.53,.52),short),"papers16":move("papers16",slow(1.03,1.22,.55,.45)),"switch16":move("switch16",slow(1.04,1.3,.55,.45),pressed),"radio16":move("radio16",slow(1.03,1.24,.52,.45,.012))}

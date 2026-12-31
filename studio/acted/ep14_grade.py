@@ -14,4 +14,4 @@ def turnlock(name="lock14"):
             z,cx,cy,_=lockcam(i,n); M=np.float32([[z,0,w/2-cx*w*z],[0,z,h/2-cy*h*z]]); R.append((flick(i,n,cv2.warpAffine(s,M,(w,h),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REFLECT_101))+rng.normal(0,1.5,(h,w,1))).clip(0,255).astype(np.uint8))
         return R
     return go
-GRADE={"key14":move("key14",slow(1.15,1.45,.62,.62),fadeout),"lock14":turnlock(),"shen_hands14":move("shen_hands14",slow(1.05,1.18,.55,.6))}
+GRADE={"bei_still14":blackhair((335,300,240,175),(375,500,125,140),.7),"yu_dead14":blackhair((410,350,320,360),(395,570,222,320),.72),"key14":move("key14",slow(1.15,1.45,.62,.62),fadeout),"lock14":turnlock(),"shen_hands14":move("shen_hands14",slow(1.05,1.18,.55,.6))}

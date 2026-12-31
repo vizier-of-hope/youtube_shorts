@@ -13,5 +13,5 @@ if __name__=="__main__":
     # after the first rehearsals: a glint under the nose, a patterned wall that grew cracks, the smudge beside the candle box
     import matte
     wr("plates12",plain(rd("plates12"),[(318,970),(402,992),(396,1056),(292,1036)],3))
-    a=rd("yu_night12"); y,x=np.mgrid[:1280,:704].astype(np.float32); m=np.clip(1.9-np.hypot((x-468)/52,(y-680)/58)*1.3,0,1)[...,None]; l=a.mean(-1,keepdims=True); k=np.where(l>140,(140+(l-140)*.25)/np.maximum(l,1),1); t=np.clip((l-140)/50,0,1); sk=l*k*np.array([1.13,.93,.97],np.float32); wr("yu_night12",a*(1-m)+(a*k*(1-t)+sk*t)*m)
+    a=rd("yu_night12"); y,x=np.mgrid[:1280,:704].astype(np.float32); m=np.clip(1.9-np.hypot((x-468)/46,(y-684)/50)*1.3,0,1)[...,None]; l=cv2.GaussianBlur(a.mean(-1),(0,0),1)[...,None]; c=a[570:630,280:340].mean((0,1)); c=c/c.mean(); n=np.where(l>172,172+(l-172)*.4,l); t=np.clip((l-150)/50,0,1)*.75; b=a*n/np.maximum(l,1); wr("yu_night12",a*(1-m)+(b*(1-t)+n*c*t)*m)
     p=cv2.imread(W+"t2_yu_wait12.png")[:,:,::-1]; f=matte.person(p.copy()); f=cv2.GaussianBlur(cv2.dilate(f,np.ones((9,9))),(0,0),4)[...,None]; b=cv2.GaussianBlur(p.astype(np.float32),(0,0),7); w=np.clip((1010-np.arange(1280,dtype=np.float32))/60,0,1)[:,None,None]*(1-f); cv2.imwrite(W+"start2/e12_yu_wait12.png",(p*(1-w)+b*w).clip(0,255).astype(np.uint8)[:,:,::-1])

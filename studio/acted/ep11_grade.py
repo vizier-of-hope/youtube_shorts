@@ -38,4 +38,21 @@ def noviolet(box,k=(1.14,.98,.86)):
         for a in L: a=a.copy(); q=a[y0:y1,x0:x1].astype(np.float32); b=blur(q,3.0); m=blur(np.clip((b[...,2]-b[...,1]+2)/12,0,1)*np.clip((30-(b[...,0]-b[...,2]))/22,0,1),2.5)*W; l=(q@np.array([.3,.59,.11],np.float32))[...,None]; a[y0:y1,x0:x1]=mix(q,l*np.array(k,np.float32),m[...,None]); R.append(a)
         return R
     return go
-GRADE={"yu_unchanged":steel((250,0,420,205),(572,0,704,380)),"zhou_state":keyed(ZHOU,silver),"tao_state":noviolet((255,560,560,880))}
+def calm(k0,k1,z1=1.06,cx=.5,cy=.45):
+    """an empty room: clouds drift over the wall of the filmed take, so the mean of its clean frames k0..k1 stays and the camera moves in slowly; the lamp swings its light very little"""
+    def go(L):
+        s=np.mean([f.astype(np.float32) for f in L[k0:k1]],0); b=blur(s,1.4); s=s+(s-b)*.7; h,w=s.shape[:2]; R=[]; rng=np.random.default_rng(4); n=len(L)
+        for i in range(n):
+            t=i/24; u=i/(n-1); u=u*u*(3-2*u)*.4+u*.6; z=1+(z1-1)*u; M=np.float32([[z,0,(1-z)*cx*w],[0,z,(1-z)*cy*h]]); a=cv2.warpAffine(s,M,(w,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101); g=cv2.GaussianBlur(rng.normal(0,3.2,(h,w)).astype(np.float32),(0,0),.7)[...,None]; R.append((a*(1+.012*np.sin(t*2.1)+.006*np.sin(t*5.3+1))+g).clip(0,255).astype(np.uint8))
+        return R
+    return go
+def nobead(box,n=9,lo=3):
+    """a thin bright line on the edge of the nose disappears; larger light stays"""
+    def go(L):
+        x0,y0,x1,y1=box; R=[]; h,w=y1-y0,x1-x0; r=np.linspace(0,1,10,dtype=np.float32); W=np.ones((h,w),np.float32); W[:10]*=r[:,None]; W[-10:]*=r[::-1,None]; W[:,:10]*=r; W[:,-10:]*=r[::-1]; E=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(n,n))
+        for a in L: a=a.copy(); q=a[y0:y1,x0:x1].astype(np.float32); l=q.mean(-1); th=np.clip(l-cv2.morphologyEx(l,cv2.MORPH_OPEN,E)-lo,0,None); o=cv2.morphologyEx(q,cv2.MORPH_OPEN,E); m=blur(np.clip(th/7,0,1),.8)*W; a[y0:y1,x0:x1]=mix(q,blur(o,1.0),m[...,None]); R.append(a)
+        return R
+    return go
+def sheen(q,l): d=blur(q[...,0]-q[...,2],1.5); return q*.5+5,np.clip((34-d)/10,0,1)*np.clip((l[...,0]-22)/16,0,1)
+LOCK11=[(362,192),(385,177),(430,172),(470,190),(490,240),(482,290),(452,312),(425,287),(400,257),(376,228)]
+GRADE={"yu_unchanged":steel((250,0,420,205),(572,0,704,380)),"zhou_state":keyed(ZHOU,silver),"tao_state":noviolet((255,560,560,880)),"room11":calm(3,24),"yu_true":nobead((305,575,356,670)),"yu_notrules":keyed({0:(LOCK11[:5],LOCK11[5:])},sheen,4.0)}

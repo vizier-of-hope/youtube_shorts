@@ -49,4 +49,8 @@ Models: FastWan2.2-TI2V-5B-FullAttn (Apache 2.0), umt5-xxl (Apache 2.0), taew2_2
 - An empty hanging strap turns into a clock face in the final take, and a dark window behind an old man into a second head: `hoop` and `night` in `ep09_grade.py`.
 - A made-up sign on a wall is best erased, not painted over: `erase()` in `ep10_grade.py` follows the wall and lets the bare wall around the sign flow over it, seams and light included.
 - Loose hairs across the forehead turn into a grid of lines and pink spots on a monitor into lettering. Take both out of the start picture before the rehearsal (`ep10_fix.py`).
+- Look at every mouth large before a close-up is accepted (`mouthzoom.py`): on a contact sheet gappy teeth look fine. A smaller mouth movement and a sentence about even upper teeth in the direction of the final step cure it.
+- A mouth that is wide open in the start picture stays open for the whole take. Start a shout from a half open mouth.
+- Light from straight above draws a moustache under a nose; lighten the upper lip in the start picture (`lift()` in `ep11_fix.py`).
+- Brass straps, brown roots on a moving head, a violet cast on skin and clouds on an empty wall are cured by `steel()`, `keyed()`, `noviolet()` and `calm()` in `ep11_grade.py`.
 - A ride through a tunnel needs a direction that names the camera ("the camera moves forward very fast along the rails, lamps rush toward the camera"), or the picture stands still.

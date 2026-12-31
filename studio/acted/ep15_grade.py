@@ -29,4 +29,13 @@ def passer(L):
         m=cv2.GaussianBlur(K,(0,0),9)[...,None]; a=bg*yy*(.92+.08*np.sin(i*.5+1)); a=a*(1-m)+np.array([5,6,8],np.float32)*m; dx=int(round(2*np.sin(i*.3)))
         R.append((np.roll(a,dx,1)+rng.normal(0,1.6,(1280,704,1))).clip(0,255).astype(np.uint8))
     return R
-GRADE={"straps15":night(.62),"shadow15":passer,"shen_chain":move("shen_chain",slow(1.04,1.3,.55,.5),prep=paleskin),"lights15":move("lights15",slow(1.02,1.1,.6,.495),lightsout),"lipstick15":move("lipstick15",slow(1.05,1.34,.63,.60))}
+def noblue(box):
+    """a blue strand that lies across brown hair takes the dark brown of the hair"""
+    x0,y0,x1,y1=box
+    def go(L):
+        R=[]; e=np.zeros((1280,704),np.float32); e[y0:y1,x0:x1]=1; e=cv2.GaussianBlur(e,(0,0),9)[...,None]
+        for a in L:
+            a=a.astype(np.float32); m=cv2.GaussianBlur(np.clip((a[...,2]-a[...,0]+4)/6,0,1),(0,0),3)[...,None]*e; l=a.mean(-1,keepdims=True); R.append((a*(1-m)+np.minimum(l*.75,24)*np.array([1.5,.85,.65],np.float32)*m).clip(0,255).astype(np.uint8))
+        return R
+    return go
+GRADE={"gu_exactly":blackhair((360,235,150,130),(372,390,108,125),.7),"bei_apart":blackhair((430,400,190,130),(425,560,105,125),.72),"tao_hide":noblue((345,285,540,390)),"straps15":night(.62),"shadow15":passer,"shen_chain":move("shen_chain",slow(1.04,1.3,.55,.5),prep=paleskin),"lights15":move("lights15",slow(1.02,1.1,.6,.495),lightsout),"lipstick15":move("lipstick15",slow(1.05,1.34,.63,.60))}

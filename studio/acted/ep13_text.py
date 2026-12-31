@@ -42,3 +42,15 @@ S={
 J={}
 for k,(a,b) in S.items(): J["E13F_"+k]=a; J["e13_"+k]=b
 json.dump(J,open("/tmp/claude-0/s/943993868521/scratchpad/wan/e13.json","w"),ensure_ascii=False,indent=0); print(len(S),"shots")
+
+# second round of start pictures: colours named twice, one clear action, no face of the woman on the floor
+QR="a beautiful 26 year old Chinese woman in a bright deep red wool coat, long wavy black hair, a cream knitted scarf"
+CW=" Cool white fluorescent light. Realistic film still."
+S2={
+"wrist13":"Close-up of two arms in a night subway train: from the left a man's hand, dark grey suit sleeve, white knuckles, holds tight around the wrist of a woman, pink puffy jacket sleeve, her small hand open. Blue bench blurred behind. Both hands in the middle of the picture."+CW,
+"qing_let":f"Close-up of the face of {QR}, in a night subway train with blue benches, ice cold, fearless, looking at someone beside the camera, lips slightly open. Red coat, red collar, red shoulders."+CW,
+"red_floor":"Low close shot of the hand of a sleeping woman on the clean grey floor of an empty night subway carriage: a bright deep red wool coat sleeve, a pale open hand, palm up, a cream knitted scarf beside it, blurred blue benches behind. Quiet, still. Faint cold light. Realistic film still.",
+"pole13":"Close-up of one thin shiny vertical steel pole in the middle of an empty night subway train, blurred blue benches and a dark window behind, a cream knitted scarf falling through the air beside the pole."+CW,
+"gu_shove13":"Side view, medium close shot of a handsome Chinese man in his thirties with messy black hair, a dark grey suit and an open burgundy shirt, in a night subway train with blue benches, angry, teeth clenched, both arms stretched out to the right in a hard push, hands at the edge of the picture."+CW,
+}
+json.dump({"E13F_"+k+"B":a for k,a in S2.items()},open("/tmp/claude-0/s/943993868521/scratchpad/wan/e13b.json","w"),ensure_ascii=False,indent=0)

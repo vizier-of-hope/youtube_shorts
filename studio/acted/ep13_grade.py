@@ -41,4 +41,11 @@ def yellowcoat(L):
         q=a.astype(np.float32); r,g,b=q[...,0],q[...,1],q[...,2]; l=.45*r+.45*g+.1*b; m=blur((low*np.clip((g-b-24)/16,0,1)*np.clip((r-g+4)/8,0,1)).astype(np.float32),2)[...,None]
         s=np.clip((r-g-12)/14,0,1)*np.clip((g-b-22)/16,0,1)*np.clip((165-g)/25,0,1); q=mix(q,np.stack([r,g*.93,np.maximum(b,r*.62)],-1),blur(s.astype(np.float32),3)[...,None]*neck*.8); n=np.stack([np.minimum(l*1.42,l*.8+88),np.minimum(l*1.08,l*.7+52),l*.16],-1); R.append(mix(q,n,m*.85))
     return R
-GRADE={"bei_say":blackhair((355,300,330,225),(350,600,235,205),.66),"bei_dead":chain(quiet((0,0,150,560)),quiet((0,60,212,300)),quiet((0,430,118,720)),blackhair((345,300,190,130),(365,400,95,100),.62)),"bei_past13":yellowcoat,"bei_three":blackhair((350,330,300,230),(385,560,165,235),.58),"pole13":move("pole13",polecam,prep=clean),"red_floor":move("red_floor",slow(1.0,1.1,.4,.72),lambda i,n,a:a*.93,palm),"cake_floor":move("cake_floor",slow(1.02,1.12,.62,.55,.02)),"alarm13":move("alarm13",slow(1.02,1.16,.6,.42,.008),warn)}
+def nogreen(box):
+    """green or yellow teeth inside the box: their own brightness without the tint; lips are red and stay"""
+    def go(L):
+        x0,y0,x1,y1=box; h,w=y1-y0,x1-x0; r=np.linspace(0,1,14,dtype=np.float32); W=np.ones((h,w),np.float32); W[:14]*=r[:,None]; W[-14:]*=r[::-1,None]; W[:,:14]*=r; W[:,-14:]*=r[::-1]; R=[]
+        for a in L: a=a.copy(); q=a[y0:y1,x0:x1].astype(np.float32); b=blur(q,1.2); m=np.clip((14-(b[...,0]-b[...,1]))/10,0,1)*W; v=q.mean(-1,keepdims=True)*np.array([1.06,.99,.93],np.float32); a[y0:y1,x0:x1]=mix(q,v,blur(m.astype(np.float32),1.2)[...,None]); R.append(a)
+        return R
+    return go
+GRADE={"shen_doctor":nogreen((290,620,480,745)),"bei_say":blackhair((355,300,330,225),(350,600,235,205),.66),"bei_dead":chain(quiet((0,0,150,560)),quiet((0,60,212,300)),quiet((0,430,118,720)),blackhair((345,300,190,130),(365,400,95,100),.62)),"bei_past13":yellowcoat,"bei_three":blackhair((350,330,300,230),(385,560,165,235),.58),"pole13":move("pole13",polecam,prep=clean),"red_floor":move("red_floor",slow(1.0,1.1,.4,.72),lambda i,n,a:a*.93,palm),"cake_floor":move("cake_floor",slow(1.02,1.12,.62,.55,.02)),"alarm13":move("alarm13",slow(1.02,1.16,.6,.42,.008),warn)}

@@ -18,5 +18,10 @@ def dull(k=.72):
     """the electric blue edge light on faces and clothes becomes a dull night blue, picture by picture"""
     from e18_retouch import calmblue
     return lambda A: [calmblue(x.astype(np.float32),k).clip(0,255).astype(np.uint8) for x in A]
-GRADE={"others18":move("others18",slow(1.10,1.18,.5,.40)),"glass18":move("glass18",slow(1.04,1.34,.48,.43))}
+def greycoat(y0):
+    """red specks on a grey coat below line y0 -> grey"""
+    def g(x):
+        a=x.astype(np.float32); k=np.clip((a[...,0]-a[...,2]-4)/10,0,1); k[:y0]*=0; k=cv2.GaussianBlur(k,(0,0),5)[...,None]; l=a.mean(-1,keepdims=True); return (a*(1-k)+l*np.array([1.03,.985,.985],np.float32)*k).clip(0,255).astype(np.uint8)
+    return lambda A: [g(x) for x in A]
+GRADE={"yu_beg18":greycoat(560),"others18":move("others18",slow(1.10,1.18,.5,.40)),"glass18":move("glass18",slow(1.04,1.34,.48,.43))}
 CUT={}   # frames of the take that are left out because the face creases; the pictures on both sides match

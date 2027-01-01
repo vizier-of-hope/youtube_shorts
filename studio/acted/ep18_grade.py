@@ -18,5 +18,5 @@ def dull(k=.72):
     """the electric blue edge light on faces and clothes becomes a dull night blue, picture by picture"""
     from e18_retouch import calmblue
     return lambda A: [calmblue(x.astype(np.float32),k).clip(0,255).astype(np.uint8) for x in A]
-GRADE={}
+GRADE={"glass18":move("glass18",slow(1.04,1.34,.48,.43))}
 CUT={}   # frames of the take that are left out because the face creases; the pictures on both sides match

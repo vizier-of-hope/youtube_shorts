@@ -14,5 +14,5 @@ def window(i,n,a):
     h,w=a.shape[:2]; m=np.zeros((h,w),np.float32); x0,y0,x1,y1=int(.03*w),int(.18*h),int(1.2*w),int(.845*h); cv2.rectangle(m,(x0+70,y0),(x1,y1),1,-1); cv2.rectangle(m,(x0,y0+70),(x1,y1-70),1,-1)
     for y in (y0+70,y1-70): cv2.circle(m,(x0+70,y),70,1,-1)
     m=cv2.GaussianBlur(m,(0,0),7)[...,None]; l=a.mean(-1,keepdims=True); return a*m+l*np.array([.12,.14,.18],np.float32)*(1-m)
-GRADE={}
+GRADE={"sleeve17":move("sleeve17",slow(1.04,1.5,.60,.53))}
 CUT={}   # frames of the take that are left out because the face creases; the pictures on both sides match

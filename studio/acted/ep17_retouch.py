@@ -16,8 +16,9 @@ def blood(a):
     r=np.random.default_rng(5); h,w=a.shape[:2]; m=np.zeros((h,w),np.float32)
     for cx,cy,s,k in ((430,672,20,26),(392,690,14,18),(452,640,10,12),(345,668,8,10),(415,610,7,8),(440,560,5,6),(372,632,5,5)):
         for i in range(k): x,y=r.normal((cx,cy),(s,s*.7)); cv2.ellipse(m,(int(x),int(y)),(int(r.uniform(.15,.6)*s)+1,int(r.uniform(.1,.45)*s)+1),float(r.uniform(-60,20)),0,360,1,-1,cv2.LINE_AA)
-    n=cv2.GaussianBlur(r.random((h,w)).astype(np.float32),(0,0),3); n=(n-n.min())/(n.max()-n.min()); m=cv2.GaussianBlur(m,(0,0),1.6)*(.62+.5*n); Y=cv2.GaussianBlur((np.clip((np.minimum(a[...,0],a[...,1])-a[...,2]-40)/30,0,1)).astype(np.float32),(0,0),1.2); Y=np.maximum(Y,cv2.GaussianBlur(cv2.rectangle(np.zeros((h,w),np.float32),(440,650),(484,710),1,-1),(0,0),4)); m=(m*Y).clip(0,.93)[...,None]
-    return a*(1-m)+(a*np.array([.42,.07,.5],np.float32)+np.array([14,3,4],np.float32))*m
+    N=lambda g: (lambda n:(n-n.mean())/n.std())(cv2.GaussianBlur(r.standard_normal((h,w)).astype(np.float32),(0,0),g))
+    m=cv2.GaussianBlur(m,(0,0),5)+.10*N(5)+.06*N(1.6); m=np.clip((m-.34)/.16,0,1)*np.clip((h*.56-np.arange(h,dtype=np.float32))/6,0,1)[:,None]; Y=np.clip((np.minimum(a[...,0],a[...,1])-a[...,2]-30)/30,0,1); Y=cv2.morphologyEx(cv2.GaussianBlur(Y.astype(np.float32),(0,0),1.2),cv2.MORPH_CLOSE,np.ones((31,31),np.uint8)); red=cv2.GaussianBlur(cv2.dilate(np.clip((a[...,0]-a[...,1]*1.9-30)/30,0,1).astype(np.float32)*(np.arange(h)[:,None]<710)*(np.arange(w)>400),np.ones((9,9),np.uint8)),(0,0),2); m=np.maximum(m*Y,red)[...,None].clip(0,1)
+    l=cv2.GaussianBlur(a.max(-1),(0,0),6)[...,None]/215; t=(.8+.14*N(6)[...,None]).clip(.5,1.1); return a*(1-m*.94)+np.array([128,16,12],np.float32)*l*t*m*.94
 def unrim(a,y1,k=1):
     """blue edge light on a face -> dim and neutral, above line y1"""
     m=np.clip((a[...,2]-a[...,0]-2)/22,0,1).astype(np.float32); m=cv2.GaussianBlur(cv2.dilate(m,np.ones((5,5),np.uint8)),(0,0),4)[...,None]*np.clip((y1-np.arange(1280,dtype=np.float32))/40,0,1)[:,None,None]; l=a.mean(-1,keepdims=True); return a*(1-m)+(np.minimum(l,26+l*.5) if k else l*.92)*np.array([1.06,.98,.96] if k else [1.16,.97,.87],np.float32)*m

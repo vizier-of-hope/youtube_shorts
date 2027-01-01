@@ -93,8 +93,10 @@ def voice(c, t, o, level=0.0):
 
 # ------------------------------------------------------------------ the eleven seconds
 def video(c, t, o, level=0.0):
+    """the eleven seconds on the phone; filmed=1: only the frame of the player, over a real clip"""
     t0 = o.get("t", 0); T = min(11, t0 + t); c.save(); sh = 14 if T < 4 else 5; c.translate(540 + sh * math.sin(t * 9.1), 800 + sh * math.sin(t * 11.7 + 1)); c.rotate(1.6 * math.sin(t * 5.3)); c.scale(1.16, 1.16); c.translate(-540, -800)
-    if T < 4: scene("gu_shove", 0, 1).draw(c, t, 4)
+    if o.get("filmed"): pass
+    elif T < 4: scene("gu_shove", 0, 1).draw(c, t, 4)
     else: c.drawPaint(fill("#050607")); glow(c, 300, 500, 700, "#3b2a1c", .20 + .06 * math.sin(t * 3))
     c.restore(); q = random.Random(int(t * 15)); [rect(c, q.uniform(0, W), q.uniform(0, 1250), q.uniform(8, 60), 2, fill("#ffffff", q.uniform(.03, .10))) for _ in range(40)]
     rrect(c, 60, 232, 210, 70, 14, fill("#000000", .55)); circ(c, 98, 267, 13, fill(RED if int(t * 2) % 2 == 0 else "#5a1b12")); text(c, "回放", 128, 283, "bold", 42, "#ffffff"); text(c, "三年前  00:3" + str(int(T) % 10), 1020, 283, "mono" if 0 else "med", 38, "#ffffff", .85, align="r")
@@ -103,5 +105,5 @@ def video(c, t, o, level=0.0):
         text(c, "仅有声音", 540, 900, "med", 40, "#9fb0b2", align="c")
     rect(c, 90, 1200, 900, 8, fill("#ffffff", .28)); rect(c, 90, 1200, 900 * T / 11, 8, fill(RED)); circ(c, 90 + 900 * T / 11, 1204, 17, fill(RED)); text(c, f"00:{int(T):02d}", 90, 1176, "mono", 40, "#ffffff"); text(c, "00:11", 990, 1176, "mono", 40, "#ffffff", align="r"); vig(c, .5)
 UIS = dict(clock=clock, live=live, doc=doc, doc2=doc2, voice=voice, video=video)
-OVER = dict(live=lambda c, t: live_over(c, t, True))
+OVER = dict(live=lambda c, t: live_over(c, t, True), video=lambda c, t: video(c, t, dict(filmed=1)))
 LEVEL = ("voice", "video")

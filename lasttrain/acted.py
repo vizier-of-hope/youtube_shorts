@@ -877,6 +877,48 @@ EP(20, "门开了", "The Door Opens", "03:35", OLD[20]["tease"], OLD[20]["tease_
  D("是风。", "It's the wind.", quiet=1, muffled=1), FX("boom"), WAIT(.6),
 ], mood="tense", ticks=(1, 3, 4, 5, 6), eight=1)
 
+EP(21, "我没死", "I'm Not Dead", "03:47", OLD[21]["tease"], OLD[21]["tease_en"], [
+ CL("yu_open21"), FX("bang"),
+ U("开门！开门！", "Open the door! Open it!"), FX("bang"), WAIT(.3),
+ CL("palm21"),
+ J("我拍到，手都麻了。", "I pounded until my hands went numb."),
+ CL("yu_quiet21"),
+ J("没有人回答。", "No one answered.", hold=1),
+ CL("yu_lamp21"),
+ J("手机还剩一点电。我照了照四周。", "My phone had a little charge left. I shone it around."),
+ CL("old21"),
+ J("这就是三年前，那节车厢。", "This was the very car from three years ago."),
+ CL("depot21", then=("yu_depot21", 2.5)),
+ J("出事以后，它一直锁在车库里。是我，把它调出来的。", "It had been locked away in the depot ever since. I was the one who brought it back."), MU("sad"),
+ CL("yu_dream21"),
+ J("三年来，我每天晚上，都梦见这扇门。", "Every night for three years, I've dreamed of this door."),
+ CL("qing_crouch21"),
+ J("姐姐那时候，应该也蹲在这里。", "My sister must have crouched right here."),
+ CL("qing_hear21"),
+ J("听着外面的人，说她是风。", "Listening to the people outside call her the wind.", hold=1),
+ CL("yu_sees21"),
+ J("然后，我看见了。", "And then I saw it."),
+ IN("scratch", n=0),
+ J("门的最下面，有字。", "There was writing, at the very bottom of the door."),
+ CL("pin21"),
+ J("是用发卡，一笔一笔，划出来的。", "Scratched with a hairpin, stroke by stroke.", hold=1),
+ IN("scratch", n=1), FX("scratch"), WAIT(.4),
+ J("我没死。", "I'm not dead."), FX("hit"), WAIT(.3),
+ CL("yu_cry21"), WAIT(1.1),
+ IN("scratch", n=2), FX("scratch"), WAIT(.4),
+ J("下面还有三个字。她知道。", "And two more words underneath. She knows."), FX("boom"),
+ CL("yu_she21"),
+ J("她。", "She."), WAIT(.3),
+ CL("shen_say21"),
+ J("四号车厢的灯坏了，里面什么也没有。", "The lights in car four are broken. There is nothing inside."),
+ CL("yu_think21"),
+ J("可是，她怎么知道，里面有没有？", "But how would she know what was in there?"),
+ CL("shen_door21"),
+ J("写这句话的人，进来过。", "The person who said that had been in here."),
+ CL("qing_up21", then=("shen_cold21", 2.2)),
+ J("她亲眼看见，我姐姐，还活着。", "She saw with her own eyes that my sister was alive."), FX("hit"), WAIT(.6),
+], mood="mystery", ticks=(1, 3, 4, 5, 6), eight=1)
+
 screens.IDS = f"{film.HERE}/assets/acted/id"
 def build(n):
     """then=(name, seconds): cut to another clip that many seconds into the shot; several cuts: ((name, seconds), ..). (name, seconds, "insert", options) cuts to a drawn picture"""

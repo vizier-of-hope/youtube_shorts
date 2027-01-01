@@ -8,6 +8,7 @@ W = {
  "tao": ("a pretty young Chinese woman with two loose brown pigtails and a pink jacket with a fluffy cream collar", "a young woman with brown pigtails and a pink jacket", "her"),
  "bei": ("a handsome young Chinese man with messy black hair and a yellow hooded rain jacket", "a young man with messy black hair and a yellow rain jacket", "his"),
  "gu": ("a handsome Chinese man with slicked back black hair, a dark grey suit and a burgundy shirt with open collar", "a man with slicked back black hair, a dark grey suit and a burgundy shirt", "his"),
+ "qin": ("an old Chinese subway worker with grey hair and a kind wrinkled narrow face, simple plain dark navy work jacket without any badges, white shirt, dark navy tie, without a hat", "an old man with grey hair and a dark navy work jacket", "his"),
  "zhou": ("an older Chinese man with thick short grey hair, bare upper lip, a worn brown leather jacket and a black turtleneck", "an older man with short grey hair and a brown leather jacket", "his")}
 DK = "in an almost black subway car, very dim cold blue light from one side"; TR = "in a modern night subway train with blue benches and steel poles"
 REAL = "Natural colours, soft contrast, sharp detail, realistic film."; C = "Close-up of the face"; S = "Close shot"; M = "Medium shot"

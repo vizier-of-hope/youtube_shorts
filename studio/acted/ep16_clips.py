@@ -2,7 +2,7 @@
 A clip begins at frame 8 of its take, where the full detail has arrived. A few missing frames are added at the stillest moments; more than that is slowed down evenly.
 wan/e16_takes.json: NAME -> TAKE or TAKE:FIRST:LAST ; GRADE: colour corrections per shot"""
 import sys,subprocess,os,json; import numpy as np,cv2; from concurrent.futures import ThreadPoolExecutor
-S="/tmp/claude-0/s/943993868521/scratchpad/"; sys.path[:0]=[S+"wan"]; from sr import rd; from e16_film import NEED; from e16_grade import GRADE
+S="/tmp/claude-0/s/943993868521/scratchpad/"; sys.path[:0]=[S+"wan"]; from sr import rd; from e16_film import NEED; from e16_grade import GRADE,CUT
 O="/home/user/youtube_shorts/lasttrain/assets/acted/ep16/"; os.makedirs(O,exist_ok=True); TAKES=json.load(open(S+"wan/e16_takes.json")); IN=8; cv2.setNumThreads(1)
 def flow(a,b): return cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM).calc(cv2.cvtColor(a,cv2.COLOR_RGB2GRAY),cv2.cvtColor(b,cv2.COLOR_RGB2GRAY),None)
 def at_time(A,s):
@@ -23,6 +23,7 @@ def go(n):
     f,i,e=(TAKES[n].split(":")+["",""])[:3]; src=S+f"wan/out/{f}.mp4"
     if not os.path.exists(src): return f"{n:10s} MISSING {f}"
     A=rd(src); a0=int(i) if i else IN; A=A[a0:int(e) if e else None]; need=NEED[n]; m=A.astype(np.float32).mean((1,2,3)); ref=np.median(m[6:16]); A=list(A)
+    if n in CUT: x,y=CUT[n]; x-=a0; y-=a0; q=between(A[x-1],A[y]); A=A[:x]+[q]+A[y:]
     for j in range(6): A[j]=(A[j].astype(np.float32)*np.clip(1+(ref/m[j]-1)*.8,1,1.12)).clip(0,255).astype(np.uint8)      # light still coming up
     k=need-len(A); at=[]; slow=k>len(A)*.07
     if slow: A=[at_time(A,s) for s in np.linspace(0,len(A)-1,need)]; k=0

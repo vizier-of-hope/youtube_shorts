@@ -14,4 +14,5 @@ def window(i,n,a):
     h,w=a.shape[:2]; m=np.zeros((h,w),np.float32); x0,y0,x1,y1=int(.03*w),int(.18*h),int(1.2*w),int(.845*h); cv2.rectangle(m,(x0+70,y0),(x1,y1),1,-1); cv2.rectangle(m,(x0,y0+70),(x1,y1-70),1,-1)
     for y in (y0+70,y1-70): cv2.circle(m,(x0+70,y),70,1,-1)
     m=cv2.GaussianBlur(m,(0,0),7)[...,None]; l=a.mean(-1,keepdims=True); return a*m+l*np.array([.12,.14,.18],np.float32)*(1-m)
-GRADE={"tunnel16":window,"panel16":move("panel16",slow(1.04,1.38,.56,.55),broken),"button16":move("button16",slow(1.05,1.3,.53,.52),short),"papers16":move("papers16",slow(1.03,1.22,.55,.45)),"switch16":move("switch16",slow(1.04,1.3,.55,.45),pressed),"radio16":move("radio16",slow(1.03,1.24,.52,.45,.012))}
+GRADE={"tunnel16":lambda A: [window(i,len(A),x.astype(np.float32)).clip(0,255).astype(np.uint8) for i,x in enumerate(A)],"panel16":move("panel16",slow(1.04,1.38,.56,.55),broken),"button16":move("button16",slow(1.05,1.3,.53,.52),short),"papers16":move("papers16",slow(1.03,1.22,.55,.45)),"switch16":move("switch16",slow(1.04,1.3,.55,.45),pressed),"radio16":move("radio16",slow(1.03,1.24,.52,.45,.012))}
+CUT={"qin_ill":(43,52)}   # frames of the take that are left out because the face creases; the pictures on both sides match

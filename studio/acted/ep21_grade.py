@@ -71,5 +71,8 @@ def dusty(i,n,a,q=np.random.default_rng(9).uniform(0,1,(70,4))):
     h,w=a.shape[:2]; m=np.zeros((h,w),np.float32)
     for x,y,s,f in q: cv2.circle(m,(int((x*w+8*np.sin(f*6+i*.06)+i*.3)%w),int((y*h-i*.35)%h)),1+int(s*1.6),float(.3+.7*f),-1,cv2.LINE_AA)
     g=cv2.GaussianBlur(a.mean(-1),(0,0),45)[...,None]/255; return a+cv2.GaussianBlur(m,(0,0),1.2)[...,None]*70*(g+.12)*(1-a/255)
-GRADE={"yu_open21":andback("nd_e21_yu_open21_11",30,56),"palm21":move("palm21",bangcam,bangs),"old21":move("old21",sway(1.02,1.16,.5,.5),torch(lambda t:(.22+.58*t,.66-.20*np.sin(t*3.1)),215),prep=lampsout),"depot21":move("depot21",slow(1.0,1.14,.5,.52),weaklamp),"pin21":move("pin21",slow(1.12,1.34,.62,.55),torch(lambda t:(.18+.5*t,.60-.06*t),250,.10,40)),"shen_door21":move("shen_door21",slow(1.0,1.12,.5,.42),dusty)}
+def phonelight(i,n,a):
+    """the light of the phone wanders: her face brighter and darker, slowly"""
+    return a*(.90+.10*np.sin(i*.16)+.03*np.sin(i*.47))
+GRADE={"yu_lamp21":move("yu_lamp21",sway(1.03,1.15,.5,.34,.009),phonelight),"yu_open21":andback("nd_e21_yu_open21_11",30,56),"palm21":move("palm21",bangcam,bangs),"old21":move("old21",sway(1.02,1.16,.5,.5),torch(lambda t:(.22+.58*t,.66-.20*np.sin(t*3.1)),215),prep=lampsout),"depot21":move("depot21",slow(1.0,1.14,.5,.52),weaklamp),"pin21":move("pin21",slow(1.12,1.34,.62,.55),torch(lambda t:(.18+.5*t,.60-.06*t),250,.10,40)),"shen_door21":move("shen_door21",slow(1.0,1.12,.5,.42),dusty)}
 CUT={}

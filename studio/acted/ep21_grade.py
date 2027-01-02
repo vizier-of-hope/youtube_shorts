@@ -62,7 +62,7 @@ def torch(path,r=190,amb=.05,dust=90):
     return look
 def weaklamp(i,n,a):
     """a single weak lamp above the track flickers"""
-    f=1-.5*(np.sin(i*1.7)*np.sin(i*.53)>.55)-.05*np.sin(i*.9); h,w=a.shape[:2]; Y,X=np.mgrid[0:h,0:w].astype(np.float32); g=.35+.95*np.exp(-np.hypot((X-340)/330,(Y-560)/470)**2); return a*g[...,None]*f
+    f=1-.42*sum(np.exp(-((i-c)/2.6)**2) for c in (14,21,49))-.03*np.sin(i*.4); h,w=a.shape[:2]; Y,X=np.mgrid[0:h,0:w].astype(np.float32); g=.35+.95*np.exp(-np.hypot((X-340)/330,(Y-560)/470)**2); return a*g[...,None]*f
 def bangs(i,n,a):
     """the door trembles under the blows, the light with it"""
     return a*(1-.10*np.exp(-(i%15)/3.))
@@ -87,5 +87,14 @@ def deadlamp(L):
     for x in L:
         a=x.astype(np.float32); m=np.zeros(a.shape[:2],np.float32); m[62:205,:84]=1; m=cv2.GaussianBlur(m,(0,0),7)[...,None]; w=cv2.GaussianBlur(a[40:230,104:124],(0,0),3).mean(1); F=a.copy(); F[40:230,:110]=w[:,None]; n=np.random.default_rng(len(R)).normal(0,1.5,a.shape[:2])[...,None]; R.append((a*(1-m)+(F+n)*m).clip(0,255).astype(np.uint8))
     return R
-GRADE={"yu_sees21":paleear,"yu_depot21":deadlamp,"yu_lamp21":move("yu_lamp21",sway(1.03,1.15,.5,.34,.009),phonelight),"palm21":move("palm21",bangcam,bangs),"old21":move("old21",sway(1.02,1.16,.5,.5),torch(lambda t:(.22+.58*t,.66-.20*np.sin(t*3.1)),215),prep=lampsout),"depot21":move("depot21",slow(1.0,1.14,.5,.52),weaklamp),"pin21":move("pin21",slow(1.12,1.34,.62,.55),torch(lambda t:(.18+.5*t,.60-.06*t),250,.10,40)),"shen_door21":move("shen_door21",slow(1.0,1.12,.5,.42),dusty)}
+def ghost(L):
+    """the reflection next to her head looks like a stranger: the glass is dark there"""
+    m=np.zeros((1280,704),np.float32); cv2.fillPoly(m,[np.array([(30,70),(200,70),(200,150),(196,330),(215,520),(150,640),(30,640)])],1); m=cv2.GaussianBlur(m,(0,0),13)[...,None]*.95
+    R=[]
+    for x in L: a=x.astype(np.float32); w=cv2.GaussianBlur(a[:,2:34],(0,0),12).mean(1)[:,None]; k=np.clip((np.percentile(w.mean(-1)[80:600],20)-28)/25,0,1); w=w*k+np.array([12,10,13],np.float32)*(1-k); R.append((a*(1-m)+w*m).clip(0,255).astype(np.uint8))
+    return R
+def shade(i,n,a):
+    """the lights of the tunnel pass over half of her face"""
+    h,w=a.shape[:2]; X=np.arange(w,dtype=np.float32)[None,:,None]; t=i/max(1,n-1); b=np.exp(-((X-(w*(1.5-1.9*t)))/210)**2); return a*(.88+.45*b)
+GRADE={"yu_think21":ghost,"shen_cold21":move("shen_cold21",slow(1.0,1.20,.49,.36),shade),"yu_sees21":paleear,"yu_depot21":deadlamp,"yu_lamp21":move("yu_lamp21",sway(1.03,1.15,.5,.34,.009),phonelight),"palm21":move("palm21",bangcam,bangs),"old21":move("old21",sway(1.02,1.16,.5,.5),torch(lambda t:(.22+.58*t,.66-.20*np.sin(t*3.1)),215),prep=lampsout),"depot21":move("depot21",slow(1.0,1.14,.5,.52),weaklamp),"pin21":move("pin21",slow(1.12,1.34,.62,.55),torch(lambda t:(.18+.5*t,.60-.06*t),250,.10,40)),"shen_door21":move("shen_door21",slow(1.0,1.12,.5,.42),dusty)}
 CUT={}

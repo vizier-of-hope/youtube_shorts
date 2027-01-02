@@ -1,4 +1,13 @@
-# 《23:59的我》 · Me at 23:59
+# Two Mandarin suspense micro-dramas
+
+Both are 30 episodes, ready to post on YouTube Shorts, TikTok and Douyin.
+
+| Series | Where |
+|---|---|
+| 《23:59的我》 Me at 23:59 | this folder, described below |
+| 《末班车守则》 Rules of the Last Train | [`lasttrain/`](lasttrain/README.md) |
+
+## 《23:59的我》 · Me at 23:59
 
 A 30-episode Mandarin suspense micro-drama for YouTube Shorts, TikTok and Douyin. Each episode is one day of a 30-day countdown.
 
@@ -29,7 +38,7 @@ The whole series is plain text in `story/part1.py` to `part3.py`. Each line hold
 Y("你的头发，怎么在门口？", "Why is your hair by the door?", e="cold", bg="corridor", glare=1), FX("heart"),
 ```
 
-Run the setup once. It fetches the models and fonts (about 450 MB) plus Python packages. You also need `ffmpeg`; on Linux, install `libegl1 libgl1 libgles2` too.
+Run the setup once. It fetches the models and fonts (about 800 MB) plus Python packages. You also need `ffmpeg`; on Linux, install `libegl1 libgl1 libgles2` too.
 
 ```bash
 ./setup.sh

@@ -49,5 +49,5 @@ def lightsout(i,n,a):
     Y,X=np.mgrid[0:H,0:W].astype(np.float32); r=np.hypot(X-640*W/704,Y-620*H/1280)/(W/704); R=30*(1200/30)**np.clip((t-.25)/.5,0,1) if t>.25 else 0
     d=1/(1+np.exp(-(R-r)/(18+.12*r)))[...,None]; cold=a.mean(-1,keepdims=True)*np.array([.075,.095,.13],np.float32)+a*.03
     return (a*(1-d)+cold*d)*f
-GRADE={"eyes19":move("eyes19",slow(1.0,1.16,.5,.5)),"phone19":move("phone19",slow(1.02,1.12,.53,.45)),"dark19":move("dark19",slow(1.02,1.08,.8,.49),lightsout)}
+GRADE={"eyes19":move("eyes19",slow(1.0,1.16,.5,.5)),"phone19":move("phone19",slow(1.02,1.12,.53,.45)),"dark19":move("dark19",slow(1.02,1.08,.8,.49),lightsout),"listen19":andback("nd_e19_listen19_11",8,31),"tao_listen19":andback("nd_e19_tao_listen19_11",8,38),"yu_heard19":andback("nd_e19_yu_heard19_11",8,58)}
 CUT={}

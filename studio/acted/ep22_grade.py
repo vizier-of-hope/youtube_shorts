@@ -62,5 +62,20 @@ def phonelight(i,n,a):
 def tremble(i,n,a):
     """only the light of the lamps trembles"""
     return a*(1-.05*np.sin(i*.5)-.20*sum(np.exp(-((i-c)/2.6)**2) for c in (22,30)))
-GRADE={"qing_voice22":move("qing_voice22",slow(1.02,1.16,.56,.36),phonelight),"tao_open22":andback("nd_e22_tao_open22_12",14,40),"silent22":move("silent22",slow(1.0,1.10,.55,.55),tremble),"knuckles22":move("knuckles22",sway(1.12,1.34,.60,.44,.006),fading),"door22":move("door22",knockcam,knocks)}
+def paleear(L):
+    """light shines red through his ear: skin colour instead"""
+    R=[]
+    for x in L:
+        a=x.astype(np.float32); Y,X=np.mgrid[0:a.shape[0],0:a.shape[1]].astype(np.float32); k=np.exp(-(np.hypot((X-115)/75,(Y-510)/135))**4); r,g,b=a[...,0],a[...,1],a[...,2]
+        m=cv2.GaussianBlur((np.clip((r-g*1.45-10)/25,0,1)*k).astype(np.float32),(0,0),3)[...,None]; l=(.3*r+.45*g+.25*b)[...,None]; R.append((a*(1-m)+l*1.25*np.array([1.22,.92,.80],np.float32)*m).clip(0,255).astype(np.uint8))
+    return R
+def smoothcheek(L):
+    """the shadow on his cheek is blotchy and pitted: smoother skin there, with fine grain"""
+    R=[]
+    for i,x in enumerate(L):
+        a=x.astype(np.float32); Y,X=np.mgrid[0:a.shape[0],0:a.shape[1]].astype(np.float32); m=np.exp(-(np.hypot((X-235)/82,(Y-635)/100))**4)[...,None]
+        b=cv2.medianBlur(x,31); b=cv2.GaussianBlur(b,(0,0),9).astype(np.float32); n=cv2.GaussianBlur(np.random.default_rng(i).normal(0,4,a.shape[:2]).astype(np.float32),(0,0),.8)[...,None]
+        R.append((a*(1-.8*m)+(b+n)*.8*m).clip(0,255).astype(np.uint8))
+    return R
+GRADE={"bei_last22":lambda L:smoothcheek(paleear(L)),"qing_voice22":move("qing_voice22",slow(1.02,1.16,.56,.36),phonelight),"tao_open22":andback("nd_e22_tao_open22_12",14,40),"silent22":move("silent22",slow(1.0,1.10,.55,.55),tremble),"knuckles22":move("knuckles22",sway(1.12,1.34,.60,.44,.006),fading),"door22":move("door22",knockcam,knocks)}
 CUT={}

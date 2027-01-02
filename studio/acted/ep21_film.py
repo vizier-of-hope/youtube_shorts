@@ -2,7 +2,7 @@
 import sys,json; W="/tmp/claude-0/s/943993868521/scratchpad/wan/"; sys.path[:0]=[W]; from hq import q
 NEED={'yu_open21': 53, 'palm21': 57, 'yu_quiet21': 49, 'yu_lamp21': 89, 'old21': 77, 'depot21': 65, 'yu_depot21': 61, 'yu_dream21': 97, 'qing_crouch21': 85, 'qing_hear21': 73, 'yu_sees21': 57, 'pin21': 81, 'yu_cry21': 33, 'yu_she21': 41, 'shen_say21': 97, 'yu_think21': 81, 'shen_door21': 69, 'qing_up21': 57, 'shen_cold21': 57}
 OBJ=('palm21', 'old21', 'depot21', 'pin21')   # objects and small figures
-V2=(); V3=()   # shots with a second direction (_2)
+V2=("yu_quiet21","yu_lamp21","yu_dream21","qing_up21"); V3=()   # shots with a second direction (_2)
 V=sys.argv if __name__=='__main__' else ['','none','0','0']
 what,seed,prio=V[1],int(V[2]),float(V[3]); N=V[4:] or list(NEED); t=0
 for i,n in enumerate(N if what in ('dd','nd') else []):

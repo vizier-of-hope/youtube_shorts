@@ -14,7 +14,7 @@ def calmblue(a,k=.55):
 def dim(a,x0,y0,x1,y1,top=34,g=14):
     """lights in a window that should be dark: nothing in this box is brighter than top"""
     m=np.zeros(a.shape[:2],np.float32); m[max(0,y0):max(0,y1),max(0,x0):x1]=1; m=cv2.GaussianBlur(m,(0,0),g)[...,None]; l=a.mean(-1,keepdims=True); b=cv2.GaussianBlur(l[...,0],(0,0),2)[...,None]; n=l*np.minimum(1,(top*.6+b*.12)/np.maximum(b,1))*np.array([.92,1,1.12],np.float32); return a*(1-m)+n*m
-DIM={'yu_knock22': [(290, -60, 780, 345, 40, 16)], 'yu_same22': [(-40, 30, 150, 200, 30), (-40, 380, 160, 560, 40), (655, 80, 780, 330, 40), (-40, 560, 90, 760, 40)], 'yu_why22': [(-40, -40, 130, 330, 30)], 'yu_sorry22': [(-40, -40, 110, 300, 30), (-40, 655, 110, 745, 40)], 'yu_slide22': [(640, -40, 780, 480, 40)], 'qing_voice22': [(85, -40, 230, 560, 70, 30)], 'qing_smile22': [(420, 20, 780, 160, 36)]}
+DIM={'yu_same22': [(-40, 30, 150, 200, 30), (-40, 380, 160, 560, 40), (655, 80, 780, 330, 40), (-40, 560, 90, 760, 40)], 'yu_why22': [(-40, -40, 130, 330, 30)], 'yu_sorry22': [(-40, -40, 110, 300, 30), (-40, 655, 110, 745, 40)], 'yu_slide22': [(640, -40, 780, 480, 40)], 'qing_voice22': [(85, -40, 230, 560, 70, 30)], 'qing_smile22': [(420, 20, 780, 160, 36)]}
 def blood(a):
     """a smear of dried blood on the yellow cuff, soaked in and uneven"""
     r=np.random.default_rng(5); h,w=a.shape[:2]; m=np.zeros((h,w),np.float32)
@@ -36,8 +36,12 @@ if __name__=="__main__":
         for p in SIGNS.get(n,[]): a=plain(a,p,4)
         if n not in WARM: a=neutral(a)
         if n in CAB: a=calmblue(a,.7)
-        if n.startswith("yu_"): a=to(a,hair(a),900)
+        if n.startswith("yu_") and n!="yu_knock22": a=to(a,hair(a),900)
         for b in DIM.get(n,[]): a=dim(a,*b)
+        if n=='yu_knock22':
+            m=np.zeros(a.shape[:2],np.float32); cv2.fillPoly(m,[np.array([(296,-20),(730,-20),(730,215),(640,128),(560,120),(470,82),(400,74),(330,92),(296,125)])],1); m=cv2.GaussianBlur(m,(0,0),7)[...,None]; a=a*(1-m)+np.array([24,26,34],np.float32)*m
+            b=np.zeros(a.shape[:2],np.float32); b[:330,296:]=1; h=cv2.GaussianBlur((np.clip((a[...,2]-a[...,0]-14)/30,0,1)*b).astype(np.float32),(0,0),2.5)[...,None]; a=a*(1-h)+np.array([26,26,34],np.float32)*h
+            f=np.zeros(a.shape[:2],np.float32); cv2.fillPoly(f,[np.array([(200,312),(300,318),(300,420),(330,560),(262,545),(232,420)])],1); f=cv2.GaussianBlur(f,(0,0),14)[...,None]*np.clip((a.mean(-1,keepdims=True)-45)/30,0,1); l=a.mean(-1,keepdims=True); a=a*(1-f*.75)+l*np.array([1.14,.97,.93],np.float32)*f*.75
         if n=='gu_wait22':
             m=np.zeros(a.shape[:2],np.float32); m[225:330,585:700]=1; r=cv2.GaussianBlur((np.clip((a[...,0]-a[...,1]-10)/20,0,1)*m).astype(np.float32),(0,0),4)[...,None]; r=np.clip(r*1.8,0,1); a=a*(1-r)+np.array([168,170,182],np.float32)*r
         if n in RIM:

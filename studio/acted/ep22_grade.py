@@ -56,5 +56,8 @@ def knockcam(i,n):
 def fading(i,n,a):
     """the light on the hand grows weaker"""
     return a*(1.05-.22*i/max(1,n-1))
-GRADE={"knuckles22":move("knuckles22",sway(1.12,1.34,.60,.44,.006),fading),"door22":move("door22",knockcam,knocks)}
+def tremble(i,n,a):
+    """only the light of the lamps trembles"""
+    return a*(1-.05*np.sin(i*.5)-.20*sum(np.exp(-((i-c)/2.6)**2) for c in (22,30)))
+GRADE={"silent22":move("silent22",slow(1.0,1.10,.55,.55),tremble),"knuckles22":move("knuckles22",sway(1.12,1.34,.60,.44,.006),fading),"door22":move("door22",knockcam,knocks)}
 CUT={}

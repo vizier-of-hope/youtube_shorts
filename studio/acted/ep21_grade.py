@@ -74,5 +74,18 @@ def dusty(i,n,a,q=np.random.default_rng(9).uniform(0,1,(70,4))):
 def phonelight(i,n,a):
     """the light of the phone wanders: her face brighter and darker, slowly"""
     return a*(.90+.10*np.sin(i*.16)+.03*np.sin(i*.47))
-GRADE={"yu_lamp21":move("yu_lamp21",sway(1.03,1.15,.5,.34,.009),phonelight),"yu_open21":andback("nd_e21_yu_open21_11",30,56),"palm21":move("palm21",bangcam,bangs),"old21":move("old21",sway(1.02,1.16,.5,.5),torch(lambda t:(.22+.58*t,.66-.20*np.sin(t*3.1)),215),prep=lampsout),"depot21":move("depot21",slow(1.0,1.14,.5,.52),weaklamp),"pin21":move("pin21",slow(1.12,1.34,.62,.55),torch(lambda t:(.18+.5*t,.60-.06*t),250,.10,40)),"shen_door21":move("shen_door21",slow(1.0,1.12,.5,.42),dusty)}
+def paleear(L):
+    """light shines red through her ear: skin colour instead"""
+    R=[]
+    for x in L:
+        a=x.astype(np.float32); Y,X=np.mgrid[0:a.shape[0],0:a.shape[1]].astype(np.float32); k=np.exp(-(np.hypot((X-122)/75,(Y-440)/105))**4); r,g,b=a[...,0],a[...,1],a[...,2]
+        m=cv2.GaussianBlur((np.clip((r-g*1.45-10)/25,0,1)*k).astype(np.float32),(0,0),3)[...,None]; l=(.3*r+.45*g+.25*b)[...,None]; R.append((a*(1-m)+l*1.25*np.array([1.22,.92,.80],np.float32)*m).clip(0,255).astype(np.uint8))
+    return R
+def deadlamp(L):
+    """no lamp burns on a train that has stood in a shed for three years: the wall next to it covers it"""
+    R=[]
+    for x in L:
+        a=x.astype(np.float32); m=np.zeros(a.shape[:2],np.float32); m[62:205,:84]=1; m=cv2.GaussianBlur(m,(0,0),7)[...,None]; w=cv2.GaussianBlur(a[40:230,104:124],(0,0),3).mean(1); F=a.copy(); F[40:230,:110]=w[:,None]; n=np.random.default_rng(len(R)).normal(0,1.5,a.shape[:2])[...,None]; R.append((a*(1-m)+(F+n)*m).clip(0,255).astype(np.uint8))
+    return R
+GRADE={"yu_sees21":paleear,"yu_depot21":deadlamp,"yu_lamp21":move("yu_lamp21",sway(1.03,1.15,.5,.34,.009),phonelight),"palm21":move("palm21",bangcam,bangs),"old21":move("old21",sway(1.02,1.16,.5,.5),torch(lambda t:(.22+.58*t,.66-.20*np.sin(t*3.1)),215),prep=lampsout),"depot21":move("depot21",slow(1.0,1.14,.5,.52),weaklamp),"pin21":move("pin21",slow(1.12,1.34,.62,.55),torch(lambda t:(.18+.5*t,.60-.06*t),250,.10,40)),"shen_door21":move("shen_door21",slow(1.0,1.12,.5,.42),dusty)}
 CUT={}

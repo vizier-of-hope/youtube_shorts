@@ -75,5 +75,5 @@ def shutlight(i,n,a):
     """the strip of light on the inside of the door grows narrow and is gone"""
     h,w=a.shape[:2]; t=i/(n-1); u=np.clip((t-.08)/.42,0,1); wd=(1-u*u)*330; X=np.arange(w,dtype=np.float32); k=1/(1+np.exp((np.abs(X-380)-wd)/(4+wd*.08))) if u<1 else X*0; l=a.mean(-1,keepdims=True)
     return a*(k[None,:,None]*1.15)+l*np.array([.11,.13,.17],np.float32)*(1-k[None,:,None])
-GRADE={"shen_lure":andback("nd_e20_shen_lure_11",27,65),"gu_doubt20":andback("nd_e20_gu_doubt20_12",8,48),"shen_blame":andback("nd_e20_shen_blame_11",8,40),"yu_accused20":andback("nd_e20_yu_accused20_11",8,32),"door20":doorslide(slow(1.25,1.75,.56,.5)),"black20":move("black20",slow(1.05,1.25,.5,.52),prep=lampsoff),"hole20":move("hole20",slow(1.15,1.5,.49,.45)),"shine20":move("shine20",slow(1.0,1.35,.6,.42),twinkle,prep=glint),"shut20":move("shut20",slow(1.0,1.05,.5,.5),shutlight)}
+GRADE={"shen_lure":andback("nd_e20_shen_lure_11",40,64),"gu_doubt20":andback("nd_e20_gu_doubt20_12",8,48),"shen_blame":andback("nd_e20_shen_blame_11",8,40),"yu_accused20":andback("nd_e20_yu_accused20_11",8,32),"door20":doorslide(slow(1.25,1.75,.56,.5)),"black20":move("black20",slow(1.05,1.25,.5,.52),prep=lampsoff),"hole20":move("hole20",slow(1.15,1.5,.49,.45)),"shine20":move("shine20",slow(1.0,1.35,.6,.42),twinkle,prep=glint),"shut20":move("shut20",slow(1.0,1.05,.5,.5),shutlight)}
 CUT={}

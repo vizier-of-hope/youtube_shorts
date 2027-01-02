@@ -23,5 +23,19 @@ def greycoat(y0):
     def g(x):
         a=x.astype(np.float32); k=np.clip((a[...,0]-a[...,2]-4)/10,0,1); k[:y0]*=0; k=cv2.GaussianBlur(k,(0,0),5)[...,None]; l=a.mean(-1,keepdims=True); return (a*(1-k)+l*np.array([1.03,.985,.985],np.float32)*k).clip(0,255).astype(np.uint8)
     return lambda A: [g(x) for x in A]
-GRADE={"yu_beg18":greycoat(560),"others18":move("others18",slow(1.10,1.18,.5,.40)),"glass18":move("glass18",slow(1.04,1.34,.48,.43))}
+def andback(take,a,b):
+    """only the good first half of a take, forward and then back again: a shouting mouth looks natural in both directions"""
+    def go(L):
+        from sr import rd
+        F=rd(f"/tmp/claude-0/s/943993868521/scratchpad/wan/out/{take}.mp4")[a:b]; S=list(range(len(F)))+list(range(len(F)-2,-1,-1)); return [F[S[i%len(S)]] for i in range(len(L))]
+    return go
+def notuft(L):
+    """a dark reflection above Bei's head looks like a knot of hair: wall colour over it"""
+    R=[]
+    for x in L:
+        a=x.astype(np.float32); s=cv2.GaussianBlur(a,(0,0),3); k=np.zeros(a.shape[:2],np.uint8); cv2.fillPoly(k,[np.array([(226,322),(226,246),(258,206),(300,212),(322,244),(306,256),(282,262),(256,284),(240,306)])],255); F=a.copy(); r=s[214,330]
+        for y in range(196,330): t=np.clip((np.arange(704)-222)/100,0,1)[:,None]; F[y]=s[y,218]*(1-t)+r*.95*t
+        m=cv2.GaussianBlur(k.astype(np.float32)/255,(0,0),4)[...,None]; R.append((a*(1-m)+F*m).clip(0,255).astype(np.uint8))
+    return R
+GRADE={"gu_accuse18":andback("nd_e18_gu_accuse18_12",8,34),"grab18":andback("nd_e18_grab18_11",8,30),"bei_deny":notuft,"cut18":move("cut18",slow(1.03,1.22,.55,.52)),"yu_beg18":greycoat(560),"others18":move("others18",slow(1.10,1.18,.5,.40)),"glass18":move("glass18",slow(1.04,1.34,.48,.43))}
 CUT={}   # frames of the take that are left out because the face creases; the pictures on both sides match

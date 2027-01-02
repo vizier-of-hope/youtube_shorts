@@ -37,5 +37,11 @@ def notuft(L):
         for y in range(196,330): t=np.clip((np.arange(704)-222)/100,0,1)[:,None]; F[y]=s[y,218]*(1-t)+r*.95*t
         m=cv2.GaussianBlur(k.astype(np.float32)/255,(0,0),4)[...,None]; R.append((a*(1-m)+F*m).clip(0,255).astype(np.uint8))
     return R
-GRADE={"gu_accuse18":andback("nd_e18_gu_accuse18_12",8,34),"grab18":andback("nd_e18_grab18_11",8,30),"bei_deny":notuft,"cut18":move("cut18",slow(1.03,1.22,.55,.52)),"yu_beg18":greycoat(560),"others18":move("others18",slow(1.10,1.18,.5,.40)),"glass18":move("glass18",slow(1.04,1.34,.48,.43))}
+def nostreak(L,y0=120,y1=860,r=5):
+    """white streaks that flash over dark hair for a picture or two: where a dark spot suddenly lights up, the middle value of its neighbours in time"""
+    A=np.stack([x[y0:y1] for x in L]); G=A.mean(-1); R=[x.copy() for x in L]
+    for i in range(len(L)):
+        a,b=max(0,i-r),min(len(L),i+r+1); m=np.percentile(A[a:b],35,axis=0); g=m.mean(-1); k=((G[i]-g>7)&(g<62)).astype(np.uint8); k=cv2.morphologyEx(k,cv2.MORPH_OPEN,np.ones((3,3),np.uint8)); k=cv2.GaussianBlur(cv2.dilate(k,np.ones((9,9),np.uint8)).astype(np.float32),(0,0),2)[...,None]*(cv2.GaussianBlur((g<75).astype(np.float32),(0,0),2)[...,None]); R[i][y0:y1]=(A[i]*(1-k)+m*k).clip(0,255).astype(np.uint8)
+    return R
+GRADE={"whisper18":nostreak,"gu_accuse18":andback("nd_e18_gu_accuse18_12",8,34),"grab18":andback("nd_e18_grab18_11",8,30),"bei_deny":notuft,"cut18":move("cut18",slow(1.03,1.22,.55,.52)),"yu_beg18":greycoat(560),"others18":move("others18",slow(1.10,1.18,.5,.40)),"glass18":move("glass18",slow(1.04,1.34,.48,.43))}
 CUT={}   # frames of the take that are left out because the face creases; the pictures on both sides match
